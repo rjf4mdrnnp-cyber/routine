@@ -28,7 +28,10 @@
   .date-title{text-align:center;flex:1}
   .date-title .day{font-size:18px;font-weight:600;text-transform:capitalize}
   .date-title .sub{font-size:12px;color:var(--dim);margin-top:2px}
-  .today-btn{display:block;margin:0 auto 8px;font-size:12px;color:var(--blue);background:none;border:none;padding:8px;cursor:pointer}
+  
+  .card{background:var(--card);border-radius:16px;padding:16px;margin:12px 0;border:1px solid var(--line)}
+  .card-title{font-size:14px;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:6px;}
+  .card-text{font-size:13px;color:var(--dim);line-height:1.4;}
   
   .frog{background:linear-gradient(135deg,#3a2a1a,#2a1f14);border:1px solid #5a4a2a;border-radius:16px;padding:16px;margin:12px 0;animation:frogPulse 2.5s infinite}
   .frog.late{background:linear-gradient(135deg,#3a1a1a,#2a1414);border-color:#5a2a2a;animation:none}
@@ -39,34 +42,35 @@
   .frog-sub{font-size:13px;color:var(--dim);margin-top:2px}
   .frog-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
   
-  .btn{border:none;border-radius:10px;padding:10px 14px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit}
+  .btn{border:none;border-radius:10px;padding:10px 14px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;display:inline-block;text-align:center;}
   .btn.green{background:var(--green);color:#0a2a14}
   .btn.ghost{background:var(--card2);color:var(--text)}
   .btn.blue{background:var(--blue);color:#0a1a2a}
   .btn.purple{background:var(--purple);color:#fff}
+  .btn.full{width:100%;margin-top:8px;}
   
   .progress-wrap{margin:16px 0 8px}
   .progress-label{display:flex;justify-content:space-between;font-size:12px;color:var(--dim);margin-bottom:6px}
   .progress-bar{height:6px;background:var(--card2);border-radius:3px;overflow:hidden}
   .progress-bar>div{height:100%;background:var(--green);border-radius:3px;transition:width .3s}
-  .nudge-btn{width:100%;margin:4px 0 0}
   
-  .stats-card{background:var(--card);border-radius:12px;padding:14px;margin:12px 0;display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);}
-  .stat-item{text-align:center}
+  .stats-card{display:flex;justify-content:space-between;align-items:center;background:var(--card);border-radius:12px;padding:14px;margin:12px 0;border:1px solid var(--line);}
+  .stat-item{text-align:center;width:33%;}
   .stat-val{font-size:18px;font-weight:700;color:var(--green)}
   .stat-label{font-size:11px;color:var(--dim);text-transform:uppercase;margin-top:2px}
   
   .section{margin:20px 0}
   .section-title{font-size:11px;font-weight:700;letter-spacing:1.5px;color:var(--dim);text-transform:uppercase;margin-bottom:8px;padding-left:4px}
-  .task{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:12px;padding:12px 14px;margin-bottom:8px;transition:opacity .2s}
-  .task.done{opacity:.55}
+  .task{display:flex;align-items:flex-start;gap:12px;background:var(--card);border-radius:12px;padding:12px 14px;margin-bottom:8px;transition:opacity .2s}
+  .task.done{opacity:.75}
   .task.active{outline:2px solid var(--green)}
-  .task-check{width:24px;height:24px;border-radius:8px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer;font-size:14px;color:var(--green);font-weight:700}
+  .task-check{width:24px;height:24px;border-radius:8px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer;font-size:14px;color:var(--green);font-weight:700;margin-top:2px;}
   .task.done .task-check{background:var(--green);border-color:var(--green);color:#0a2a14}
   .task-main{flex:1;min-width:0}
   .task-title{font-size:15px;font-weight:500}
-  .task.done .task-title{text-decoration:line-through}
+  .task.done .task-title{text-decoration:line-through; color:var(--dim);}
   .task-meta{font-size:12px;color:var(--dim);margin-top:2px}
+  .task-note{font-size:12px;color:var(--blue);margin-top:6px;font-style:italic;background:rgba(96,165,250,0.1);padding:6px 8px;border-radius:6px;}
   .measured{color:var(--green)}
   .declared{color:var(--amber)}
   .task-btn{background:var(--card2);border:none;color:var(--text);width:36px;height:36px;border-radius:10px;font-size:14px;cursor:pointer;flex-shrink:0}
@@ -88,18 +92,14 @@
   @keyframes up{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
   .modal-title{font-size:16px;font-weight:600;margin-bottom:4px}
   .modal-sub{font-size:13px;color:var(--dim);margin-bottom:16px}
-  .dur-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}
+  .dur-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
   .dur-btn{background:var(--card2);border:none;color:var(--text);padding:14px 0;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit}
   .dur-btn:active{background:var(--green);color:#0a2a14}
+  .custom-input{width:100%;background:var(--card2);border:1px solid var(--line);color:var(--text);padding:12px;border-radius:12px;font-size:15px;margin-bottom:12px;font-family:inherit;outline:none;}
   .modal-cancel{width:100%;background:none;border:none;color:var(--dim);padding:12px;font-size:14px;cursor:pointer;font-family:inherit}
   
   .add-row{display:flex;gap:8px;margin-top:8px}
   .add-row input{flex:1;background:var(--card);border:1px solid var(--line);color:var(--text);padding:12px;border-radius:10px;font-size:14px;font-family:inherit;outline:none;min-width:0}
-  .add-row input:focus{border-color:var(--blue)}
-  
-  .sleep-box{background:linear-gradient(135deg,#1a1a3a,#14142a);border:1px solid #2a2a4a;border-radius:12px;padding:14px;margin:24px 0 12px;display:flex;justify-content:space-between;align-items:center;}
-  .sleep-box b{color:var(--purple);display:block;font-size:14px;margin-bottom:4px;}
-  .sleep-box span{font-size:12px;color:var(--dim);}
 </style>
 </head>
 <body>
@@ -113,19 +113,19 @@ const DAY_NAMES = ['dimanche','lundi','mardi','mercredi','jeudi','vendredi','sam
 const MONTHS = ['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
 
 const DEF = {
-  spi:      { icon:'🐸', title:'Spiritualité',          cat:'ancre',  type:'seance', range:[15,90], def:30 },
-  godot:    { icon:'🎮', title:'Godot',                 cat:'créatif',type:'seance', range:[30,45], def:30 },
-  da:       { icon:'🎨', title:'Direction artistique',  cat:'créatif',type:'seance', range:[25,30], def:30 },
-  design:   { icon:'🎨', title:'Design / infographie',  cat:'créatif',type:'seance', range:[15,25], def:20 },
-  designL:  { icon:'🎨', title:'Design léger',          cat:'créatif',type:'seance', range:[15,20], def:20 },
-  scenario: { icon:'✍🏽', title:'Scénarisation',        cat:'créatif',type:'seance', range:[15,30], def:15 },
-  scenarioL:{ icon:'✍🏽', title:'Scénarisation légère', cat:'créatif',type:'seance', range:[10,15], def:15 },
-  montage:  { icon:'🎬', title:'Montage',               cat:'créatif',type:'seance', range:[45,60], def:45 },
-  etudes:   { icon:'📚', title:'Études',                cat:'étude',  type:'seance', range:[20,30], def:25 },
-  photo:    { icon:'🎥📷', title:'Prise de vue',         cat:'créatif',type:'seance', range:[45,60], def:45 },
-  prep:     { icon:'📚', title:'Préparation',           cat:'étude',  type:'seance', range:[20,30], def:20 },
-  buffer:   { icon:'🔁', title:'Buffer — rattraper 1',  cat:'créatif',type:'seance', range:[15,30], def:20 },
-  salle:    { icon:'🏛', title:'Salle du Royaume',      cat:'event',  type:'event' },
+  spi:      { icon:'🐸', title:'Spiritualité',          cat:'ancre',  type:'seance', range:[15,120], def:30 },
+  godot:    { icon:'🎮', title:'Godot',                 cat:'créatif',type:'seance', range:[30,120], def:45 },
+  da:       { icon:'🎨', title:'Direction artistique',  cat:'créatif',type:'seance', range:[25,120], def:30 },
+  design:   { icon:'🎨', title:'Design / infographie',  cat:'créatif',type:'seance', range:[15,120], def:20 },
+  designL:  { icon:'🎨', title:'Design léger',          cat:'créatif',type:'seance', range:[15,60],  def:20 },
+  scenario: { icon:'✍🏽', title:'Scénarisation',        cat:'créatif',type:'seance', range:[15,120], def:15 },
+  scenarioL:{ icon:'✍🏽', title:'Scénarisation légère', cat:'créatif',type:'seance', range:[10,60],  def:15 },
+  montage:  { icon:'🎬', title:'Montage',               cat:'créatif',type:'seance', range:[45,120], def:60 },
+  etudes:   { icon:'📚', title:'Études',                cat:'étude',  type:'seance', range:[20,120], def:25 },
+  photo:    { icon:'🎥📷', title:'Prise de vue',         cat:'créatif',type:'seance', range:[45,120], def:60 },
+  prep:     { icon:'📚', title:'Préparation',           cat:'étude',  type:'seance', range:[20,120], def:20 },
+  buffer:   { icon:'🔁', title:'Buffer — rattraper 1',  cat:'créatif',type:'seance', range:[15,120], def:20 },
+  salle:    { icon:'🏛', title:'Salle du Royaume',      cat:'event',  type:'seance', range:[60,180], def:105 },
   dessin:   { icon:'🎨', title:'Dessin',                cat:'bonus',  type:'bonus' },
   detente:  { icon:'😌', title:'Détente',               cat:'bonus',  type:'bonus' },
   repos:    { icon:'😌', title:'Repos',                 cat:'bonus',  type:'bonus' },
@@ -202,6 +202,7 @@ function materialize(key){
       done: false,
       minutes: 0,
       sessions: [],
+      note: "", // Nouveau champ pour stocker la note
     };
   });
 }
@@ -291,7 +292,13 @@ function finishTimer(manual){
         minutes, target: targetMin, manual,
       });
       task.minutes += minutes;
-      if (minutes >= targetMin * 0.8) task.done = true;
+      if (minutes >= targetMin * 0.8) {
+        task.done = true;
+        // Demande une note si le temps est très court par rapport à l'objectif
+        if (minutes < targetMin * 0.5) {
+          setTimeout(() => promptNote(task), 300);
+        }
+      }
     }
     beep();
   }
@@ -304,16 +311,69 @@ function toggleDone(taskId){
   const day = getDay(viewKey);
   const task = day.tasks.find(t => t.id === taskId);
   if (!task) return;
-  task.done = !task.done;
-  if (task.cat === 'ancre' && task.done && viewKey === todayKey()){
-    const y = new Date(); y.setDate(y.getDate() - 1);
-    const yKey = keyOf(y);
-    if (state.streak.last === yKey) state.streak.spi += 1;
-    else if (state.streak.last !== viewKey) state.streak.spi = 1;
-    state.streak.last = viewKey;
+  
+  // Si on décoche
+  if (task.done) {
+    task.done = false;
+    save(); render();
+    return;
   }
+  
+  // Si on coche
+  if (task.minutes === 0 && task.cat !== 'bonus' && task.type !== 'bonus') {
+    // Pas de chrono du tout -> On demande la preuve !
+    promptNote(task);
+  } else {
+    // Il y a eu un chrono, ou c'est un bonus
+    task.done = true;
+    if (task.cat === 'ancre' && viewKey === todayKey()){
+      const y = new Date(); y.setDate(y.getDate() - 1);
+      const yKey = keyOf(y);
+      if (state.streak.last === yKey) state.streak.spi += 1;
+      else if (state.streak.last !== viewKey) state.streak.spi = 1;
+      state.streak.last = viewKey;
+    }
+    save(); render();
+  }
+}
+
+function promptNote(task) {
+  const modal = document.createElement('div');
+  modal.className = 'modal-bg';
+  modal.id = 'note-modal';
+  modal.innerHTML = `
+    <div class="modal">
+      <div class="modal-title">✍🏽 Preuve de travail</div>
+      <div class="modal-sub">Tu n'as pas chronométré. Qu'as-tu fait ou appris pendant "${esc(task.title)}" ?</div>
+      <textarea id="note-input" class="custom-input" rows="3" placeholder="Ex: J'ai lu 3 pages, j'ai fait un croquis, j'ai avancé sur le scénario..." style="resize:none;"></textarea>
+      <button class="btn green full" onclick="saveNote('${task.id}')">Valider la tâche</button>
+      <button class="modal-cancel" onclick="document.getElementById('note-modal').remove()">Annuler</button>
+    </div>`;
+  document.body.appendChild(modal);
+  setTimeout(() => document.getElementById('note-input').focus(), 100);
+}
+
+function saveNote(taskId) {
+  const val = document.getElementById('note-input').value.trim();
+  if (!val) { alert("Écris une petite phrase pour valider !"); return; }
+  
+  const day = getDay(viewKey);
+  const task = day.tasks.find(t => t.id === taskId);
+  if (task) {
+    task.note = val;
+    task.done = true;
+    if (task.cat === 'ancre' && viewKey === todayKey()){
+      const y = new Date(); y.setDate(y.getDate() - 1);
+      const yKey = keyOf(y);
+      if (state.streak.last === yKey) state.streak.spi += 1;
+      else if (state.streak.last !== viewKey) state.streak.spi = 1;
+      state.streak.last = viewKey;
+    }
+  }
+  document.getElementById('note-modal').remove();
   save(); render();
 }
+
 function navDay(offset){
   const d = new Date(viewKey + 'T12:00:00');
   d.setDate(d.getDate() + offset);
@@ -330,8 +390,8 @@ function addTask(){
   day.tasks.push({
     id: viewKey + '-custom-' + Date.now(),
     cat: 'custom', icon: '📌', title,
-    type: 'seance', range: [15,30], def: 15,
-    done: false, minutes: 0, sessions: [],
+    type: 'seance', range: [15,120], def: 15,
+    done: false, minutes: 0, sessions: [], note: "",
   });
   save(); render();
 }
@@ -341,7 +401,6 @@ function nudgeMe(){
   const hour = new Date().getHours();
   const spi = day.tasks.find(t => t.cat === 'ancre');
   
-  // Option B Logic
   if (spi && !spi.done) {
     if (hour < 14 || hour >= 20) {
       openPicker(spi.id);
@@ -351,11 +410,9 @@ function nudgeMe(){
   
   const pending = day.tasks.filter(t => t.type === 'seance' && !t.done && t.id !== (spi ? spi.id : ''));
   if (pending.length) {
-    // Pick random pending task to vary
     const randomTask = pending[Math.floor(Math.random() * pending.length)];
     openPicker(randomTask.id);
   } else if (spi && !spi.done) {
-    // Fallback to SPI if nothing else remains
     openPicker(spi.id);
   } else {
     alert("Tout est fait pour aujourd'hui. Repose-toi. 🌿");
@@ -375,6 +432,68 @@ function logSleep(type){
   save(); render();
 }
 
+// --- Coach & Export ---
+function getCoachAdvice(mainTasks, totalMinutes, doneCount) {
+  const hour = new Date().getHours();
+  
+  const tasksWithNotes = mainTasks.filter(t => t.done && t.note && t.minutes === 0);
+  const tasksCheated = mainTasks.filter(t => t.done && t.minutes === 0 && !t.note);
+  
+  if (tasksCheated.length > 0) {
+     return "Prends 1 minute pour noter ce que tu as fait dans tes tâches cochées. C'est prouver à ton cerveau que tu as avancé !";
+  }
+  if (tasksWithNotes.length > 0 && hour >= 17) {
+     return "J'ai lu tes notes de travail. Que ce soit chronométré ou non, tu as avancé, et c'est ce qui compte. Continue !";
+  }
+  if (hour >= 18 && doneCount === 0) {
+    return "La journée est presque finie. Ne culpabilise pas : fais juste 10 minutes de Spiritualité pour garder l'habitude.";
+  }
+  if (totalMinutes > 120) {
+    return "Belle énergie créative aujourd'hui ! N'oublie pas de t'étirer et de boire de l'eau.";
+  }
+  return "Reste concentré sur une chose à la fois. Un petit pas est toujours mieux que rien.";
+}
+
+function exportCalendar() {
+  let ics = "BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//Routine App//FR\n";
+  ics += "BEGIN:VEVENT\n";
+  ics += "SUMMARY:🐸 Spiritualité\n";
+  ics += "RRULE:FREQ=DAILY\n";
+  ics += "DTSTART:" + todayKey().replace(/-/g, '') + "T070000\n";
+  ics += "DTEND:" + todayKey().replace(/-/g, '') + "T073000\n";
+  ics += "BEGIN:VALARM\n";
+  ics += "TRIGGER:-PT0M\n";
+ ics += "ACTION:DISPLAY\n";
+  ics += "DESCRIPTION:C'est l'heure de manger la grenouille !\n";
+  ics += "END:VALARM\n";
+  ics += "END:VEVENT\n";
+  ics += "END:VCALENDAR";
+
+  const blob = new Blob([ics], {type: 'text/calendar;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'Routine_Rappels.ics';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function requestNotif() {
+  if (!("Notification" in window)) {
+    alert("Ton navigateur ne supporte pas les notifications.");
+  } else if (Notification.permission === "granted") {
+    alert("Les notifications sont déjà activées !");
+  } else {
+    Notification.requestPermission().then(permission => {
+      if (permission === "granted") {
+        new Notification("Routine", { body: "Notifications activées ! Je te rappellerai de travailler." });
+      }
+    });
+  }
+}
+
 // ---------- PICKER ----------
 function openPicker(taskId){
   const day = getDay(viewKey);
@@ -383,11 +502,13 @@ function openPicker(taskId){
   let options = [];
   if (task.range){
     const [mn, mx] = task.range;
-    for (let m = mn; m <= mx; m += 5) options.push(m);
+    let step = mx > 60 ? 15 : 5;
+    for (let m = mn; m <= mx; m += step) options.push(m);
     if (!options.includes(mx)) options.push(mx);
     if (!options.includes(mn)) options.unshift(mn);
-  } else options = [15, 20, 30, 45];
-  options = [...new Set(options)].sort((a,b)=>a-b);
+  } else options = [15, 30, 45, 60];
+  
+  options = [...new Set(options)].sort((a,b)=>a-b).slice(0, 8);
 
   const modal = document.createElement('div');
   modal.className = 'modal-bg';
@@ -399,6 +520,10 @@ function openPicker(taskId){
       <div class="modal-sub">Combien de temps ?</div>
       <div class="dur-grid">
         ${options.map(m => `<button class="dur-btn" onclick="startTask('${taskId}', ${m})">${m}<small style="display:block;font-size:11px;font-weight:400">min</small></button>`).join('')}
+      </div>
+      <div style="display:flex; gap:8px; margin-bottom:12px;">
+        <input type="number" id="custom-min" class="custom-input" placeholder="Autre (minutes)..." style="margin-bottom:0;">
+        <button class="btn blue" onclick="startTask('${taskId}', parseInt(document.getElementById('custom-min').value) || 15)">OK</button>
       </div>
       <button class="modal-cancel" onclick="closePicker()">Annuler</button>
     </div>`;
@@ -416,10 +541,14 @@ function taskHtml(t){
   let meta = range;
   if (t.done){
     if (t.minutes > 0) meta += ` · <span class="measured">${t.minutes} min mesurées</span>`;
+    else if (t.note) meta += ` · <span style="color:var(--blue)">validé par note</span>`;
     else meta += ` · <span class="declared">déclaré</span>`;
   } else if (t.minutes > 0){
     meta += ` · <span class="measured">${t.minutes} min mesurées</span>`;
   }
+  
+  let noteHtml = t.note ? `<div class="task-note">"${esc(t.note)}"</div>` : '';
+  
   let btn = '';
   if (t.type === 'seance' && !t.done){
     btn = `<button class="task-btn" onclick="openPicker('${t.id}')">▶</button>`;
@@ -430,6 +559,7 @@ function taskHtml(t){
       <div class="task-main">
         <div class="task-title">${t.icon} ${esc(t.title)}</div>
         <div class="task-meta">${meta}</div>
+        ${noteHtml}
       </div>
       ${btn}
     </div>`;
@@ -481,7 +611,6 @@ function render(){
   const doneCount = mainTasks.filter(t => t.done).length;
   const pct = mainTasks.length ? Math.round(doneCount / mainTasks.length * 100) : 0;
   
-  // Stats: Total minutes
   const totalMinutes = day.tasks.reduce((sum, t) => sum + (t.minutes || 0), 0);
   const targetMinutes = day.tasks.reduce((sum, t) => sum + (t.def || 0), 0);
 
@@ -508,9 +637,9 @@ function render(){
   if (isToday) {
     const sleepData = state.sleep[viewKey] || {};
     if (!sleepData.bed && hour >= 21) {
-      html += `<div class="sleep-box"><div><b>🌙 Il se fait tard</b><span>C'est l'heure de préparer le sommeil.</span></div><button class="btn purple" onclick="logSleep('bed')">Dormir</button></div>`;
+      html += `<div class="card" style="border-color:var(--purple); background:rgba(167,139,250,0.1);"><div class="card-title" style="color:var(--purple)">🌙 Il se fait tard</div><div class="card-text">Prépare ton sommeil pour être en forme demain.</div><button class="btn purple full" onclick="logSleep('bed')">Je vais dormir</button></div>`;
     } else if (sleepData.bed && !sleepData.wake) {
-      html += `<div class="sleep-box"><div><b>☀️ Bonjour !</b><span>Bien dormi ?</span></div><button class="btn ghost" onclick="logSleep('wake')">Réveillé</button></div>`;
+      html += `<div class="card" style="border-color:var(--blue); background:rgba(96,165,250,0.1);"><div class="card-title" style="color:var(--blue)">☀️ Bonjour !</div><div class="card-text">Bien dormi ? Enregistre ton réveil.</div><button class="btn blue full" onclick="logSleep('wake')">Je suis réveillé</button></div>`;
     }
   }
 
@@ -539,25 +668,36 @@ function render(){
     }
   }
 
-  // Progress & Stats
+  // Progress & Stats & Coach
   html += `
     <div class="progress-wrap">
       <div class="progress-label"><span>${isToday ? "Aujourd'hui" : "Journée"}</span><span>${doneCount}/${mainTasks.length}</span></div>
       <div class="progress-bar"><div style="width:${pct}%"></div></div>
     </div>
+    
     <div class="stats-card">
-      <div class="stat-item"><div class="stat-val">${totalMinutes} min</div><div class="stat-label">Mesurées</div></div>
-      <div class="stat-item"><div class="stat-val" style="color:var(--dim)">${targetMinutes} min</div><div class="stat-label">Objectif</div></div>
+      <div class="stat-item"><div class="stat-val">${totalMinutes}m</div><div class="stat-label">Mesuré</div></div>
+      <div class="stat-item"><div class="stat-val" style="color:var(--dim)">${targetMinutes}m</div><div class="stat-label">Objectif</div></div>
+      <div class="stat-item"><div class="stat-val" style="color:var(--purple)">${state.streak.spi}🔥</div><div class="stat-label">Grenouille</div></div>
     </div>`;
+
+  // Coach
+  if (isToday) {
+    const advice = getCoachAdvice(mainTasks, totalMinutes, doneCount);
+    html += `<div class="card" style="border-left: 4px solid var(--blue); padding:12px;">
+      <div class="card-title" style="font-size:13px; color:var(--blue);">🧠 Le Coach</div>
+      <div class="card-text" style="font-size:13px; color:var(--text);">${advice}</div>
+    </div>`;
+  }
 
   if (isToday){
     const nudgeLabel = (!spiDone && (hour < 14 || hour >= 20)) ? "🎯 Manger la grenouille" : "🎯 Propose-moi une chose";
-    html += `<button class="btn blue nudge-btn" onclick="nudgeMe()">${nudgeLabel}</button>`;
+    html += `<button class="btn blue full" style="margin-top:8px; margin-bottom:16px;" onclick="nudgeMe()">${nudgeLabel}</button>`;
   }
 
   // Sections
   if (spi){
-    html += `<div class="section"><div class="section-title">Ancre${state.streak.spi > 0 ? ' · 🔥 ' + state.streak.spi + ' j' : ''}</div>${taskHtml(spi)}</div>`;
+    html += `<div class="section"><div class="section-title">Ancre</div>${taskHtml(spi)}</div>`;
   }
 
   const events = mainTasks.filter(t => t.type === 'event');
@@ -574,13 +714,19 @@ function render(){
     html += `<div class="section"><div class="section-title">Si envie</div>${bonusTasks.map(taskHtml).join('')}</div>`;
   }
 
-  // Add
+  // Add & Settings
   html += `
     <div class="section">
       <div class="add-row">
         <input id="newTaskInput" placeholder="Ajouter une tâche…" onkeydown="if(event.key==='Enter')addTask()">
         <button class="btn blue" onclick="addTask()">+</button>
       </div>
+    </div>
+    
+    <div class="section" style="margin-top:32px; padding-top:16px; border-top:1px solid var(--line);">
+      <div class="section-title">Réglages & Rappels</div>
+      <button class="btn ghost full" onclick="exportCalendar()" style="margin-bottom:8px;">📅 Exporter l'alarme (Calendrier iPhone)</button>
+      <button class="btn ghost full" onclick="requestNotif()">🔔 Activer les notifications</button>
     </div>`;
 
   document.getElementById('app').innerHTML = html;
