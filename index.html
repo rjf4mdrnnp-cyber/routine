@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -161,6 +161,7 @@ function loadState(){
       const s = JSON.parse(raw);
       if (s && s.version === 1) {
         if (!s.sleep) s.sleep = {};
+        if (!s.lastActivity) s.lastActivity = Date.now();
         return s;
       }
     }
@@ -172,14 +173,17 @@ function loadState(){
     days: {},
     sleep: {},
     active: null,
+    lastActivity: Date.now()
   };
 }
 let state = loadState();
 let viewKey = todayKey();
 let tickHandle = null;
 let audioCtx = null;
+let notifInterval = null;
 
 function save(){ try { localStorage.setItem(STORE, JSON.stringify(state)); } catch(e){ console.warn(e); } }
+function logActivity() { state.lastActivity = Date.now(); save(); }
 
 // ---------- MATERIALIZE ----------
 function materialize(key){
@@ -202,7 +206,7 @@ function materialize(key){
       done: false,
       minutes: 0,
       sessions: [],
-      note: "", // Nouveau champ pour stocker la note
+      note: "",
     };
   });
 }
@@ -238,6 +242,7 @@ function currentElapsed(){
 }
 function startTask(taskId, minutes){
   ensureAudio();
+  logActivity();
   state.active = {
     taskId,
     dateKey: viewKey,
@@ -283,6 +288,7 @@ function finishTimer(manual){
   if (tickHandle){ clearInterval(tickHandle); tickHandle = null; }
 
   if (minutes >= 1){
+    logActivity();
     const day = getDay(dateKey);
     const task = day.tasks.find(t => t.id === taskId);
     if (task){
@@ -294,7 +300,6 @@ function finishTimer(manual){
       task.minutes += minutes;
       if (minutes >= targetMin * 0.8) {
         task.done = true;
-        // Demande une note si le temps est très court par rapport à l'objectif
         if (minutes < targetMin * 0.5) {
           setTimeout(() => promptNote(task), 300);
         }
@@ -311,20 +316,17 @@ function toggleDone(taskId){
   const day = getDay(viewKey);
   const task = day.tasks.find(t => t.id === taskId);
   if (!task) return;
+  logActivity();
   
-  // Si on décoche
   if (task.done) {
     task.done = false;
     save(); render();
     return;
   }
   
-  // Si on coche
   if (task.minutes === 0 && task.cat !== 'bonus' && task.type !== 'bonus') {
-    // Pas de chrono du tout -> On demande la preuve !
     promptNote(task);
   } else {
-    // Il y a eu un chrono, ou c'est un bonus
     task.done = true;
     if (task.cat === 'ancre' && viewKey === todayKey()){
       const y = new Date(); y.setDate(y.getDate() - 1);
@@ -345,7 +347,7 @@ function promptNote(task) {
     <div class="modal">
       <div class="modal-title">✍🏽 Preuve de travail</div>
       <div class="modal-sub">Tu n'as pas chronométré. Qu'as-tu fait ou appris pendant "${esc(task.title)}" ?</div>
-      <textarea id="note-input" class="custom-input" rows="3" placeholder="Ex: J'ai lu 3 pages, j'ai fait un croquis, j'ai avancé sur le scénario..." style="resize:none;"></textarea>
+      <textarea id="note-input" class="custom-input" rows="3" placeholder="Ex: J'ai lu 3 pages, j'ai fait un croquis..." style="resize:none;"></textarea>
       <button class="btn green full" onclick="saveNote('${task.id}')">Valider la tâche</button>
       <button class="modal-cancel" onclick="document.getElementById('note-modal').remove()">Annuler</button>
     </div>`;
@@ -357,6 +359,7 @@ function saveNote(taskId) {
   const val = document.getElementById('note-input').value.trim();
   if (!val) { alert("Écris une petite phrase pour valider !"); return; }
   
+  logActivity();
   const day = getDay(viewKey);
   const task = day.tasks.find(t => t.id === taskId);
   if (task) {
@@ -386,6 +389,7 @@ function addTask(){
   if (!input) return;
   const title = input.value.trim();
   if (!title) return;
+  logActivity();
   const day = getDay(viewKey);
   day.tasks.push({
     id: viewKey + '-custom-' + Date.now(),
@@ -397,6 +401,7 @@ function addTask(){
 }
 
 function nudgeMe(){
+  logActivity();
   const day = getDay(todayKey());
   const hour = new Date().getHours();
   const spi = day.tasks.find(t => t.cat === 'ancre');
@@ -420,6 +425,7 @@ function nudgeMe(){
 }
 
 function logSleep(type){
+  logActivity();
   const t = todayKey();
   if (!state.sleep[t]) state.sleep[t] = {};
   if (type === 'bed') {
@@ -432,10 +438,9 @@ function logSleep(type){
   save(); render();
 }
 
-// --- Coach & Export ---
+// --- COACH & RATTRAPAGE ---
 function getCoachAdvice(mainTasks, totalMinutes, doneCount) {
   const hour = new Date().getHours();
-  
   const tasksWithNotes = mainTasks.filter(t => t.done && t.note && t.minutes === 0);
   const tasksCheated = mainTasks.filter(t => t.done && t.minutes === 0 && !t.note);
   
@@ -454,8 +459,43 @@ function getCoachAdvice(mainTasks, totalMinutes, doneCount) {
   return "Reste concentré sur une chose à la fois. Un petit pas est toujours mieux que rien.";
 }
 
+function getMissedTasksThisWeek() {
+  const today = new Date();
+  const dayOfWeek = today.getDay(); // 0 = dim, 1 = lun...
+  let missed = [];
+  // On regarde du lundi jusqu'à hier
+  for (let i = 1; i < dayOfWeek; i++) {
+    const d = new Date(today);
+    d.setDate(today.getDate() - (dayOfWeek - i));
+    const k = keyOf(d);
+    if (state.days[k]) {
+      state.days[k].tasks.forEach(t => {
+        if (!t.done && t.type !== 'bonus' && t.cat !== 'bonus' && t.cat !== 'ancre') {
+          missed.push({ date: k, task: t });
+        }
+      });
+    }
+  }
+  return missed;
+}
+
+function rattraperTask(sourceTask) {
+  const day = getDay(todayKey());
+  day.tasks.push({
+    id: todayKey() + '-rattrapage-' + Date.now(),
+    cat: 'créatif', icon: '🔁', title: 'Rattrapage: ' + sourceTask.title,
+    type: 'seance', range: sourceTask.range || [15, 30], def: sourceTask.def || 15,
+    done: false, minutes: 0, sessions: [], note: "",
+  });
+  save(); render();
+  alert("La tâche a été ajoutée à ta journée d'aujourd'hui !");
+}
+
+// --- EXPORT ICS ---
 function exportCalendar() {
   let ics = "BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//Routine App//FR\n";
+  
+  // Ajout de l'alarme Spiritualité tous les jours à 07:00
   ics += "BEGIN:VEVENT\n";
   ics += "SUMMARY:🐸 Spiritualité\n";
   ics += "RRULE:FREQ=DAILY\n";
@@ -463,10 +503,11 @@ function exportCalendar() {
   ics += "DTEND:" + todayKey().replace(/-/g, '') + "T073000\n";
   ics += "BEGIN:VALARM\n";
   ics += "TRIGGER:-PT0M\n";
- ics += "ACTION:DISPLAY\n";
+  ics += "ACTION:DISPLAY\n";
   ics += "DESCRIPTION:C'est l'heure de manger la grenouille !\n";
   ics += "END:VALARM\n";
   ics += "END:VEVENT\n";
+
   ics += "END:VCALENDAR";
 
   const blob = new Blob([ics], {type: 'text/calendar;charset=utf-8'});
@@ -480,17 +521,31 @@ function exportCalendar() {
   URL.revokeObjectURL(url);
 }
 
+// --- NOTIFICATIONS ---
 function requestNotif() {
   if (!("Notification" in window)) {
-    alert("Ton navigateur ne supporte pas les notifications.");
+    alert("Ton navigateur ne supporte pas les notifications (ou tu es sur iPhone et ce n'est pas supporté sans app native).");
   } else if (Notification.permission === "granted") {
     alert("Les notifications sont déjà activées !");
   } else {
     Notification.requestPermission().then(permission => {
       if (permission === "granted") {
-        new Notification("Routine", { body: "Notifications activées ! Je te rappellerai de travailler." });
+        logActivity();
+        new Notification("Routine", { body: "Notifications activées ! Je te relancerai si tu ne fais rien pendant 1h30." });
       }
     });
+  }
+}
+
+function checkInactivity() {
+  if (!("Notification" in window) || Notification.permission !== "granted") return;
+  
+  const now = Date.now();
+  const diff = now - state.lastActivity;
+  // 1h30 = 5400000 ms
+  if (diff > 5400000 && !state.active) {
+    new Notification("Routine - Tu es là ?", { body: "Ça fait 1h30 que tu n'as rien fait. Lance une petite session de 15 min ?" });
+    logActivity(); // Reset pour ne pas spammer
   }
 }
 
@@ -603,6 +658,7 @@ function render(){
   const isToday = viewKey === todayKey();
   const now = new Date();
   const hour = now.getHours();
+  const dayOfWeek = now.getDay(); // 0 = dim, 6 = sam
   const wk = weekIndex(d);
   const weekTag = wk % 2 === 0 ? 'A' : 'B';
 
@@ -640,6 +696,20 @@ function render(){
       html += `<div class="card" style="border-color:var(--purple); background:rgba(167,139,250,0.1);"><div class="card-title" style="color:var(--purple)">🌙 Il se fait tard</div><div class="card-text">Prépare ton sommeil pour être en forme demain.</div><button class="btn purple full" onclick="logSleep('bed')">Je vais dormir</button></div>`;
     } else if (sleepData.bed && !sleepData.wake) {
       html += `<div class="card" style="border-color:var(--blue); background:rgba(96,165,250,0.1);"><div class="card-title" style="color:var(--blue)">☀️ Bonjour !</div><div class="card-text">Bien dormi ? Enregistre ton réveil.</div><button class="btn blue full" onclick="logSleep('wake')">Je suis réveillé</button></div>`;
+    }
+  }
+
+  // Rattrapage (Samedi ou tâches manquées)
+  if (isToday && (dayOfWeek === 6 || dayOfWeek === 0)) {
+    const missed = getMissedTasksThisWeek();
+    if (missed.length > 0) {
+      html += `<div class="card" style="border-color:var(--amber); background:rgba(251,191,36,0.1);">
+        <div class="card-title" style="color:var(--amber)">🔁 Bilan de la semaine</div>
+        <div class="card-text">Tu as manqué ${missed.length} séance(s). Veux-tu en rattraper une maintenant ?</div>
+        <div style="margin-top:10px; display:flex; flex-direction:column; gap:8px;">
+          ${missed.slice(0, 3).map(m => `<button class="btn ghost" style="text-align:left; padding:10px;" onclick='rattraperTask(${JSON.stringify(m.task).replace(/'/g, "&#39;")})'>+ ${m.task.icon} ${esc(m.task.title)}</button>`).join('')}
+        </div>
+      </div>`;
     }
   }
 
@@ -741,6 +811,10 @@ function init(){
   }
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('sw.js');
+  }
+  // Vérifie l'inactivité toutes les minutes
+  if (!notifInterval) {
+    notifInterval = setInterval(checkInactivity, 60000);
   }
 }
 init();
