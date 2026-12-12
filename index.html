@@ -18,7 +18,7 @@
   body{
     background:var(--bg); color:var(--text);
     font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
-    padding:env(safe-area-inset-top) 0 calc(env(safe-area-inset-bottom) + 140px);
+    padding:env(safe-area-inset-top) 0 calc(env(safe-area-inset-bottom) + 80px);
     -webkit-font-smoothing:antialiased; min-height:100vh;
   }
   .wrap{max-width:520px;margin:0 auto;padding:0 16px}
@@ -76,7 +76,7 @@
   .task-btn{background:var(--card2);border:none;color:var(--text);width:36px;height:36px;border-radius:10px;font-size:14px;cursor:pointer;flex-shrink:0}
   .task-btn:active{background:var(--green);color:#0a2a14}
   
-  .timer-bar{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);padding:14px 16px calc(14px + env(safe-area-inset-bottom));z-index:50}
+  .timer-bar{position:fixed;bottom:60px;left:0;right:0;background:var(--card);border-top:1px solid var(--line);padding:14px 16px;z-index:50}
   .timer-inner{max-width:520px;margin:0 auto;display:flex;align-items:center;gap:14px}
   .timer-info{flex:1;min-width:0}
   .timer-task{font-size:13px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -100,10 +100,21 @@
   
   .add-row{display:flex;gap:8px;margin-top:8px}
   .add-row input{flex:1;background:var(--card);border:1px solid var(--line);color:var(--text);padding:12px;border-radius:10px;font-size:14px;font-family:inherit;outline:none;min-width:0}
+  
+  /* Barre de navigation en bas */
+  .bottom-nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 0 calc(10px + env(safe-area-inset-bottom));z-index:60;}
+  .nav-item{background:none;border:none;color:var(--dim);font-size:20px;display:flex;flex-direction:column;align-items:center;cursor:pointer;font-family:inherit;}
+  .nav-item span{font-size:10px;margin-top:2px;font-weight:600;}
+  .nav-item.active{color:var(--blue);}
 </style>
 </head>
 <body>
 <div class="wrap" id="app"></div>
+<div class="bottom-nav">
+  <button class="nav-item active" onclick="switchTab('today')" id="tab-today">📅<span>Aujourd'hui</span></button>
+  <button class="nav-item" onclick="switchTab('report')" id="tab-report">📊<span>Bilan</span></button>
+  <button class="nav-item" onclick="switchTab('settings')" id="tab-settings">⚙️<span>Réglages</span></button>
+</div>
 <script>
 "use strict";
 
@@ -154,6 +165,8 @@ function weekIndex(d){
 }
 
 // ---------- STATE ----------
+let currentTab = 'today';
+
 function loadState(){
   try {
     const raw = localStorage.getItem(STORE);
@@ -438,6 +451,43 @@ function logSleep(type){
   save(); render();
 }
 
+// --- DATA EXPORT/IMPORT (Synchronisation manuelle) ---
+function exportData() {
+  const dataStr = localStorage.getItem(STORE);
+  if (!dataStr) return alert("Aucune donnée à sauvegarder.");
+  const blob = new Blob([dataStr], {type: "application/json"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `Routine_Backup_${todayKey()}.json`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function importData(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const data = JSON.parse(e.target.result);
+      if (data && data.version === 1) {
+        state = data;
+        save();
+        alert("Données importées avec succès ! L'application va se recharger.");
+        location.reload();
+      } else {
+        alert("Fichier invalide.");
+      }
+    } catch(err) {
+      alert("Erreur lors de la lecture du fichier.");
+    }
+  };
+  reader.readAsText(file);
+}
+
 // --- COACH & RATTRAPAGE ---
 function getCoachAdvice(mainTasks, totalMinutes, doneCount) {
   const hour = new Date().getHours();
@@ -461,9 +511,8 @@ function getCoachAdvice(mainTasks, totalMinutes, doneCount) {
 
 function getMissedTasksThisWeek() {
   const today = new Date();
-  const dayOfWeek = today.getDay(); // 0 = dim, 1 = lun...
+  const dayOfWeek = today.getDay(); 
   let missed = [];
-  // On regarde du lundi jusqu'à hier
   for (let i = 1; i < dayOfWeek; i++) {
     const d = new Date(today);
     d.setDate(today.getDate() - (dayOfWeek - i));
@@ -479,6 +528,30 @@ function getMissedTasksThisWeek() {
   return missed;
 }
 
+function getWeeklyStats() {
+  const today = new Date();
+  const dayOfWeek = today.getDay(); 
+  let totalMin = 0;
+  let doneCount = 0;
+  let missedCount = 0;
+  
+  for (let i = 1; i <= dayOfWeek; i++) {
+    const d = new Date(today);
+    d.setDate(today.getDate() - (dayOfWeek - i));
+    const k = keyOf(d);
+    if (state.days[k]) {
+      state.days[k].tasks.forEach(t => {
+        totalMin += t.minutes || 0;
+        if (t.type !== 'bonus' && t.cat !== 'bonus') {
+          if (t.done) doneCount++;
+          else missedCount++;
+        }
+      });
+    }
+  }
+  return { totalMin, doneCount, missedCount };
+}
+
 function rattraperTask(sourceTask) {
   const day = getDay(todayKey());
   day.tasks.push({
@@ -489,13 +562,12 @@ function rattraperTask(sourceTask) {
   });
   save(); render();
   alert("La tâche a été ajoutée à ta journée d'aujourd'hui !");
+  switchTab('today');
 }
 
 // --- EXPORT ICS ---
 function exportCalendar() {
   let ics = "BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//Routine App//FR\n";
-  
-  // Ajout de l'alarme Spiritualité tous les jours à 07:00
   ics += "BEGIN:VEVENT\n";
   ics += "SUMMARY:🐸 Spiritualité\n";
   ics += "RRULE:FREQ=DAILY\n";
@@ -507,7 +579,6 @@ function exportCalendar() {
   ics += "DESCRIPTION:C'est l'heure de manger la grenouille !\n";
   ics += "END:VALARM\n";
   ics += "END:VEVENT\n";
-
   ics += "END:VCALENDAR";
 
   const blob = new Blob([ics], {type: 'text/calendar;charset=utf-8'});
@@ -521,17 +592,16 @@ function exportCalendar() {
   URL.revokeObjectURL(url);
 }
 
-// --- NOTIFICATIONS ---
 function requestNotif() {
   if (!("Notification" in window)) {
-    alert("Ton navigateur ne supporte pas les notifications (ou tu es sur iPhone et ce n'est pas supporté sans app native).");
+    alert("Ton navigateur ne supporte pas les notifications.");
   } else if (Notification.permission === "granted") {
     alert("Les notifications sont déjà activées !");
   } else {
     Notification.requestPermission().then(permission => {
       if (permission === "granted") {
         logActivity();
-        new Notification("Routine", { body: "Notifications activées ! Je te relancerai si tu ne fais rien pendant 1h30." });
+        new Notification("Routine", { body: "Notifications activées ! Je te relancerai si tu ne fais rien." });
       }
     });
   }
@@ -539,13 +609,11 @@ function requestNotif() {
 
 function checkInactivity() {
   if (!("Notification" in window) || Notification.permission !== "granted") return;
-  
   const now = Date.now();
   const diff = now - state.lastActivity;
-  // 1h30 = 5400000 ms
   if (diff > 5400000 && !state.active) {
     new Notification("Routine - Tu es là ?", { body: "Ça fait 1h30 que tu n'as rien fait. Lance une petite session de 15 min ?" });
-    logActivity(); // Reset pour ne pas spammer
+    logActivity();
   }
 }
 
@@ -652,13 +720,33 @@ function renderTimerBar(){
     </div>`;
 }
 
-function render(){
+function switchTab(tab) {
+  currentTab = tab;
+  document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  render();
+}
+
+function render() {
+  const app = document.getElementById('app');
+  
+  if (currentTab === 'today') {
+    renderToday(app);
+  } else if (currentTab === 'report') {
+    renderReport(app);
+  } else {
+    renderSettings(app);
+  }
+  renderTimerBar();
+}
+
+function renderToday(app) {
   const day = getDay(viewKey);
   const d = new Date(viewKey + 'T12:00:00');
   const isToday = viewKey === todayKey();
   const now = new Date();
   const hour = now.getHours();
-  const dayOfWeek = now.getDay(); // 0 = dim, 6 = sam
+  const dayOfWeek = now.getDay(); 
   const wk = weekIndex(d);
   const weekTag = wk % 2 === 0 ? 'A' : 'B';
 
@@ -689,7 +777,6 @@ function render(){
     html += `<button class="today-btn" onclick="goToday()">← Revenir à aujourd'hui</button>`;
   }
 
-  // Sleep box
   if (isToday) {
     const sleepData = state.sleep[viewKey] || {};
     if (!sleepData.bed && hour >= 21) {
@@ -699,7 +786,6 @@ function render(){
     }
   }
 
-  // Rattrapage (Samedi ou tâches manquées)
   if (isToday && (dayOfWeek === 6 || dayOfWeek === 0)) {
     const missed = getMissedTasksThisWeek();
     if (missed.length > 0) {
@@ -713,7 +799,6 @@ function render(){
     }
   }
 
-  // Frog
   if (isToday && !spiDone && spi){
     const late = hour >= 20;
     const isAfternoon = hour >= 14 && hour < 20;
@@ -738,7 +823,6 @@ function render(){
     }
   }
 
-  // Progress & Stats & Coach
   html += `
     <div class="progress-wrap">
       <div class="progress-label"><span>${isToday ? "Aujourd'hui" : "Journée"}</span><span>${doneCount}/${mainTasks.length}</span></div>
@@ -751,7 +835,6 @@ function render(){
       <div class="stat-item"><div class="stat-val" style="color:var(--purple)">${state.streak.spi}🔥</div><div class="stat-label">Grenouille</div></div>
     </div>`;
 
-  // Coach
   if (isToday) {
     const advice = getCoachAdvice(mainTasks, totalMinutes, doneCount);
     html += `<div class="card" style="border-left: 4px solid var(--blue); padding:12px;">
@@ -765,7 +848,6 @@ function render(){
     html += `<button class="btn blue full" style="margin-top:8px; margin-bottom:16px;" onclick="nudgeMe()">${nudgeLabel}</button>`;
   }
 
-  // Sections
   if (spi){
     html += `<div class="section"><div class="section-title">Ancre</div>${taskHtml(spi)}</div>`;
   }
@@ -784,23 +866,81 @@ function render(){
     html += `<div class="section"><div class="section-title">Si envie</div>${bonusTasks.map(taskHtml).join('')}</div>`;
   }
 
-  // Add & Settings
   html += `
     <div class="section">
       <div class="add-row">
         <input id="newTaskInput" placeholder="Ajouter une tâche…" onkeydown="if(event.key==='Enter')addTask()">
         <button class="btn blue" onclick="addTask()">+</button>
       </div>
-    </div>
-    
-    <div class="section" style="margin-top:32px; padding-top:16px; border-top:1px solid var(--line);">
-      <div class="section-title">Réglages & Rappels</div>
-      <button class="btn ghost full" onclick="exportCalendar()" style="margin-bottom:8px;">📅 Exporter l'alarme (Calendrier iPhone)</button>
-      <button class="btn ghost full" onclick="requestNotif()">🔔 Activer les notifications</button>
     </div>`;
+    
+  app.innerHTML = html;
+}
 
-  document.getElementById('app').innerHTML = html;
-  renderTimerBar();
+function renderReport(app) {
+  const stats = getWeeklyStats();
+  const missed = getMissedTasksThisWeek();
+  
+  app.innerHTML = `
+    <header><div class="date-title"><div class="day">📊 Bilan de la semaine</div><div class="sub">Du lundi à aujourd'hui</div></div></header>
+    
+    <div class="stats-card" style="flex-direction:column; gap:16px; padding:20px;">
+      <div style="display:flex; justify-content:space-around; width:100%;">
+        <div class="stat-item"><div class="stat-val">${stats.totalMin} min</div><div class="stat-label">Temps total</div></div>
+        <div class="stat-item"><div class="stat-val" style="color:var(--green)">${stats.doneCount}</div><div class="stat-label">Tâches faites</div></div>
+        <div class="stat-item"><div class="stat-val" style="color:var(--red)">${stats.missedCount}</div><div class="stat-label">Tâches ratées</div></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Ce que tu as raté</div>
+      ${missed.length === 0 ? '<div class="card-text" style="padding:16px;">Aucune tâche ratée cette semaine. Bravo ! 🎉</div>' : 
+        missed.map(m => `
+          <div class="task" style="margin-bottom:8px;">
+            <div class="task-main">
+              <div class="task-title">${m.task.icon} ${esc(m.task.title)}</div>
+              <div class="task-meta">Raté le ${m.date}</div>
+            </div>
+            <button class="btn blue" onclick='rattraperTask(${JSON.stringify(m.task).replace(/'/g, "&#39;")})'>Rattraper</button>
+          </div>
+        `).join('')
+      }
+    </div>
+  `;
+}
+
+function renderSettings(app) {
+  app.innerHTML = `
+    <header><div class="date-title"><div class="day">⚙️ Réglages</div><div class="sub">Synchro et alarmes</div></div></header>
+    
+    <div class="section">
+      <div class="section-title">Alarmes iPhone</div>
+      <div class="card">
+        <div class="card-text">Exporte tes rappels quotidiens (Spiritualité à 7h) vers l'application Calendrier de ton iPhone.</div>
+        <button class="btn ghost full" onclick="exportCalendar()">📅 Exporter l'alarme (.ics)</button>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Synchronisation (PC ↔ Téléphone)</div>
+      <div class="card">
+        <div class="card-text">Sauvegarde tes données depuis cet appareil, puis charge le fichier sur l'autre appareil pour tout synchroniser.</div>
+        <button class="btn blue full" onclick="exportData()">💾 Sauvegarder mes données</button>
+        <label class="btn ghost full" style="margin-top:8px; cursor:pointer;">
+          📂 Charger une sauvegarde
+          <input type="file" accept=".json" onchange="importData(event)" style="display:none;">
+        </label>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Notifications (PC)</div>
+      <div class="card">
+        <div class="card-text">Active les notifications pour que l'application te relance si tu ne fais rien pendant 1h30.</div>
+        <button class="btn ghost full" onclick="requestNotif()">🔔 Activer les notifications</button>
+      </div>
+    </div>
+  `;
 }
 
 // ---------- INIT ----------
@@ -812,7 +952,6 @@ function init(){
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('sw.js');
   }
-  // Vérifie l'inactivité toutes les minutes
   if (!notifInterval) {
     notifInterval = setInterval(checkInactivity, 60000);
   }
