@@ -11,7 +11,7 @@
   :root{
     --bg:#0f0f1a; --card:#1a1a2e; --card2:#22223a; --line:#2d2d4a;
     --text:#e8e8f0; --dim:#8a8aa0; --green:#4ade80; --amber:#fbbf24;
-    --red:#f87171; --blue:#60a5fa; --purple:#a78bfa;
+    --red:#f87171; --blue:#60a5fa; --purple:#a78bfa; --pink:#f472b6;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0}
@@ -106,10 +106,28 @@
   .nav-item{background:none;border:none;color:var(--dim);font-size:20px;display:flex;flex-direction:column;align-items:center;cursor:pointer;font-family:inherit;}
   .nav-item span{font-size:10px;margin-top:2px;font-weight:600;}
   .nav-item.active{color:var(--blue);}
+
+  /* Nouveaux ajouts : Eau, Mood, Musique */
+  .quick-actions{display:flex; gap:8px; margin:12px 0;}
+  .quick-btn{flex:1; background:var(--card2); border:1px solid var(--line); color:var(--text); padding:10px; border-radius:12px; font-size:13px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:6px;}
+  .quick-btn:active{background:var(--line);}
+  
+  .mood-grid{display:flex; justify-content:space-between; margin-bottom:12px;}
+  .mood-btn{background:var(--card2); border:2px solid transparent; font-size:24px; padding:8px; border-radius:50%; cursor:pointer; transition:all .2s;}
+  .mood-btn.selected{border-color:var(--pink); background:rgba(244,114,182,0.2); transform:scale(1.1);}
+
+  .music-btn{position:fixed; bottom:80px; right:20px; width:50px; height:50px; border-radius:50%; background:var(--purple); color:white; font-size:24px; border:none; box-shadow:0 4px 12px rgba(0,0,0,0.5); z-index:70; cursor:pointer; display:flex; align-items:center; justify-content:center;}
+  .music-btn.playing{animation:pulseMusic 1s infinite;}
+  @keyframes pulseMusic{0%{transform:scale(1)}50%{transform:scale(1.1)}100%{transform:scale(1)}}
 </style>
 </head>
 <body>
 <div class="wrap" id="app"></div>
+
+<!-- Lecteur Audio caché -->
+<audio id="bg-audio" loop></audio>
+<button class="music-btn" id="music-toggle" onclick="toggleMusic()" title="Musique de fond">🎵</button>
+
 <div class="bottom-nav">
   <button class="nav-item active" onclick="switchTab('today')" id="tab-today">📅<span>Aujourd'hui</span></button>
   <button class="nav-item" onclick="switchTab('report')" id="tab-report">📊<span>Bilan</span></button>
@@ -174,6 +192,8 @@ function loadState(){
       const s = JSON.parse(raw);
       if (s && s.version === 1) {
         if (!s.sleep) s.sleep = {};
+        if (!s.water) s.water = {};
+        if (!s.mood) s.mood = {};
         if (!s.lastActivity) s.lastActivity = Date.now();
         return s;
       }
@@ -185,6 +205,8 @@ function loadState(){
     streak: { spi: 0, last: null },
     days: {},
     sleep: {},
+    water: {},
+    mood: {},
     active: null,
     lastActivity: Date.now()
   };
@@ -194,6 +216,7 @@ let viewKey = todayKey();
 let tickHandle = null;
 let audioCtx = null;
 let notifInterval = null;
+let isPomodoroMode = false;
 
 function save(){ try { localStorage.setItem(STORE, JSON.stringify(state)); } catch(e){ console.warn(e); } }
 function logActivity() { state.lastActivity = Date.now(); save(); }
@@ -253,7 +276,7 @@ function currentElapsed(){
   const a = state.active;
   return a.accumulatedMs + (a.paused ? 0 : Date.now() - a.lastResume);
 }
-function startTask(taskId, minutes){
+function startTask(taskId, minutes, pomodoro=false){
   ensureAudio();
   logActivity();
   state.active = {
@@ -263,6 +286,7 @@ function startTask(taskId, minutes){
     accumulatedMs: 0,
     lastResume: Date.now(),
     paused: false,
+    isBreak: false
   };
   save();
   closePicker();
@@ -295,12 +319,13 @@ function finishTimer(manual){
   const targetMin = state.active.targetMin;
   const taskId = state.active.taskId;
   const dateKey = state.active.dateKey;
+  const isBreak = state.active.isBreak;
   const minutes = Math.min(targetMin, Math.max(0, Math.round(elapsed / 60000)));
 
   state.active = null;
   if (tickHandle){ clearInterval(tickHandle); tickHandle = null; }
 
-  if (minutes >= 1){
+  if (minutes >= 1 && !isBreak){
     logActivity();
     const day = getDay(dateKey);
     const task = day.tasks.find(t => t.id === taskId);
@@ -318,8 +343,22 @@ function finishTimer(manual){
         }
       }
     }
-    beep();
   }
+  
+  if (!manual) {
+    beep();
+    // Pomodoro Break logic
+    if (!isBreak && targetMin <= 30 && minutes >= targetMin * 0.9) {
+      setTimeout(() => {
+        alert("🎉 Session terminée ! C'est l'heure de la pause de 5 minutes.");
+        state.active = { taskId: 'break', dateKey, targetMin: 5, accumulatedMs: 0, lastResume: Date.now(), paused: false, isBreak: true };
+        save(); render(); tickHandle = setInterval(tick, 250);
+      }, 500);
+    } else if (isBreak) {
+      setTimeout(() => alert("Pause terminée ! Prêt à reprendre ?"), 500);
+    }
+  }
+  
   save();
   render();
 }
@@ -437,6 +476,7 @@ function nudgeMe(){
   }
 }
 
+// --- NOUVEAUX SUIVIS : Sommeil, Eau, Mood ---
 function logSleep(type){
   logActivity();
   const t = todayKey();
@@ -449,6 +489,64 @@ function logSleep(type){
     alert("Bonjour ! ☀️ Sommeil enregistré.");
   }
   save(); render();
+}
+
+function logWater() {
+  logActivity();
+  const t = todayKey();
+  state.water[t] = (state.water[t] || 0) + 1;
+  save(); render();
+}
+
+function setMood(emoji) {
+  logActivity();
+  const t = todayKey();
+  if (!state.mood[t]) state.mood[t] = { emoji: '', note: '' };
+  state.mood[t].emoji = emoji;
+  save(); render();
+}
+
+function saveMoodNote() {
+  const note = document.getElementById('mood-note-input').value.trim();
+  const t = todayKey();
+  if (!state.mood[t]) state.mood[t] = { emoji: '', note: '' };
+  state.mood[t].note = note;
+  save(); render();
+  alert("Journal enregistré ! 📝");
+}
+
+// --- MUSIQUE ---
+function toggleMusic() {
+  const audio = document.getElementById('bg-audio');
+  const btn = document.getElementById('music-toggle');
+  
+  if (!audio.src) {
+    // Si aucune musique n'est chargée, on demande d'en choisir une
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = 'audio/*';
+    input.onchange = (e) => {
+      const file = e.target.files[0];
+      if (file) {
+        audio.src = URL.createObjectURL(file);
+        audio.play();
+        btn.classList.add('playing');
+        btn.innerHTML = '⏸';
+      }
+    };
+    input.click();
+    return;
+  }
+
+  if (audio.paused) {
+    audio.play();
+    btn.classList.add('playing');
+    btn.innerHTML = '⏸';
+  } else {
+    audio.pause();
+    btn.classList.remove('playing');
+    btn.innerHTML = '🎵';
+  }
 }
 
 // --- DATA EXPORT/IMPORT (Synchronisation manuelle) ---
@@ -697,18 +795,29 @@ function renderTimerBar(){
     el.className = 'timer-bar';
     document.body.appendChild(el);
   }
-  const day = getDay(state.active.dateKey);
-  const task = day.tasks.find(t => t.id === state.active.taskId);
+  
+  let display = '';
+  let taskName = '';
+  
+  if (state.active.isBreak) {
+    taskName = '☕ Pause Pomodoro';
+  } else {
+    const day = getDay(state.active.dateKey);
+    const task = day.tasks.find(t => t.id === state.active.taskId);
+    taskName = task ? task.icon + ' ' + esc(task.title) : '';
+  }
+
   const elapsed = currentElapsed();
   const remaining = Math.max(0, state.active.targetMin * 60000 - elapsed);
   const mm = Math.floor(remaining / 60000);
   const ss = Math.floor((remaining % 60000) / 1000);
-  const display = pad2(mm) + ':' + pad2(ss);
+  display = pad2(mm) + ':' + pad2(ss);
   const warn = remaining < 60000 ? 'warn' : '';
+  
   el.innerHTML = `
     <div class="timer-inner">
       <div class="timer-info">
-        <div class="timer-task">${task ? task.icon + ' ' + esc(task.title) : ''}</div>
+        <div class="timer-task">${taskName}</div>
         <div class="timer-clock ${warn}">${display}</div>
       </div>
       <div class="timer-actions">
@@ -760,6 +869,9 @@ function renderToday(app) {
 
   const spi = day.tasks.find(t => t.cat === 'ancre');
   const spiDone = spi ? spi.done : false;
+  
+  const waterCount = state.water[viewKey] || 0;
+  const moodData = state.mood[viewKey] || { emoji: '', note: '' };
 
   let html = '';
 
@@ -784,6 +896,14 @@ function renderToday(app) {
     } else if (sleepData.bed && !sleepData.wake) {
       html += `<div class="card" style="border-color:var(--blue); background:rgba(96,165,250,0.1);"><div class="card-title" style="color:var(--blue)">☀️ Bonjour !</div><div class="card-text">Bien dormi ? Enregistre ton réveil.</div><button class="btn blue full" onclick="logSleep('wake')">Je suis réveillé</button></div>`;
     }
+    
+    // Suivi de l'eau et pause
+    html += `
+      <div class="quick-actions">
+        <button class="quick-btn" onclick="logWater()">💧 Eau <span style="font-weight:700; color:var(--blue); margin-left:4px;">${waterCount}</span></button>
+        <button class="quick-btn" onclick="alert('Prends 2 minutes pour t\\'étirer, regarder au loin et respirer. 🧘')">🧘 Pause</button>
+      </div>
+    `;
   }
 
   if (isToday && (dayOfWeek === 6 || dayOfWeek === 0)) {
@@ -864,6 +984,27 @@ function renderToday(app) {
 
   if (bonusTasks.length){
     html += `<div class="section"><div class="section-title">Si envie</div>${bonusTasks.map(taskHtml).join('')}</div>`;
+  }
+
+  // Mood Tracker (visible le soir)
+  if (isToday && hour >= 18) {
+    html += `
+      <div class="section" style="margin-top:32px; border-top:1px solid var(--line); padding-top:16px;">
+        <div class="section-title" style="color:var(--pink)">📝 Journal du soir</div>
+        <div class="card" style="border-color:var(--pink);">
+          <div class="card-text" style="margin-bottom:12px;">Comment te sens-tu après cette journée ?</div>
+          <div class="mood-grid">
+            <button class="mood-btn ${moodData.emoji==='😭'?'selected':''}" onclick="setMood('😭')">😭</button>
+            <button class="mood-btn ${moodData.emoji==='😞'?'selected':''}" onclick="setMood('😞')">😞</button>
+            <button class="mood-btn ${moodData.emoji==='😐'?'selected':''}" onclick="setMood('😐')">😐</button>
+            <button class="mood-btn ${moodData.emoji==='🙂'?'selected':''}" onclick="setMood('🙂')">🙂</button>
+            <button class="mood-btn ${moodData.emoji==='🤩'?'selected':''}" onclick="setMood('🤩')">🤩</button>
+          </div>
+          <textarea id="mood-note-input" class="custom-input" rows="2" placeholder="Une petite phrase sur ta journée..." style="resize:none;">${esc(moodData.note)}</textarea>
+          <button class="btn full" style="background:var(--pink); color:#fff;" onclick="saveMoodNote()">Enregistrer</button>
+        </div>
+      </div>
+    `;
   }
 
   html += `
