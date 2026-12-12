@@ -29,6 +29,7 @@
   .date-title .day{font-size:18px;font-weight:600;text-transform:capitalize}
   .date-title .sub{font-size:12px;color:var(--dim);margin-top:2px}
   .today-btn{display:block;margin:0 auto 8px;font-size:12px;color:var(--blue);background:none;border:none;padding:8px;cursor:pointer}
+  
   .frog{background:linear-gradient(135deg,#3a2a1a,#2a1f14);border:1px solid #5a4a2a;border-radius:16px;padding:16px;margin:12px 0;animation:frogPulse 2.5s infinite}
   .frog.late{background:linear-gradient(135deg,#3a1a1a,#2a1414);border-color:#5a2a2a;animation:none}
   @keyframes frogPulse{0%,100%{border-color:#5a4a2a}50%{border-color:#9a7a3a}}
@@ -37,15 +38,24 @@
   .frog-title{font-weight:600;font-size:15px}
   .frog-sub{font-size:13px;color:var(--dim);margin-top:2px}
   .frog-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+  
   .btn{border:none;border-radius:10px;padding:10px 14px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit}
   .btn.green{background:var(--green);color:#0a2a14}
   .btn.ghost{background:var(--card2);color:var(--text)}
   .btn.blue{background:var(--blue);color:#0a1a2a}
+  .btn.purple{background:var(--purple);color:#fff}
+  
   .progress-wrap{margin:16px 0 8px}
   .progress-label{display:flex;justify-content:space-between;font-size:12px;color:var(--dim);margin-bottom:6px}
   .progress-bar{height:6px;background:var(--card2);border-radius:3px;overflow:hidden}
   .progress-bar>div{height:100%;background:var(--green);border-radius:3px;transition:width .3s}
   .nudge-btn{width:100%;margin:4px 0 0}
+  
+  .stats-card{background:var(--card);border-radius:12px;padding:14px;margin:12px 0;display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);}
+  .stat-item{text-align:center}
+  .stat-val{font-size:18px;font-weight:700;color:var(--green)}
+  .stat-label{font-size:11px;color:var(--dim);text-transform:uppercase;margin-top:2px}
+  
   .section{margin:20px 0}
   .section-title{font-size:11px;font-weight:700;letter-spacing:1.5px;color:var(--dim);text-transform:uppercase;margin-bottom:8px;padding-left:4px}
   .task{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:12px;padding:12px 14px;margin-bottom:8px;transition:opacity .2s}
@@ -61,6 +71,7 @@
   .declared{color:var(--amber)}
   .task-btn{background:var(--card2);border:none;color:var(--text);width:36px;height:36px;border-radius:10px;font-size:14px;cursor:pointer;flex-shrink:0}
   .task-btn:active{background:var(--green);color:#0a2a14}
+  
   .timer-bar{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);padding:14px 16px calc(14px + env(safe-area-inset-bottom));z-index:50}
   .timer-inner{max-width:520px;margin:0 auto;display:flex;align-items:center;gap:14px}
   .timer-info{flex:1;min-width:0}
@@ -71,6 +82,7 @@
   .timer-btn{width:44px;height:44px;border-radius:12px;border:none;background:var(--card2);color:var(--text);font-size:16px;cursor:pointer}
   .timer-btn:active{background:var(--line)}
   .timer-btn.stop{background:var(--red);color:#fff}
+  
   .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:100;display:flex;align-items:flex-end;justify-content:center;padding:16px}
   .modal{background:var(--card);border-radius:20px;padding:20px;width:100%;max-width:520px;animation:up .2s ease}
   @keyframes up{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
@@ -80,11 +92,14 @@
   .dur-btn{background:var(--card2);border:none;color:var(--text);padding:14px 0;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit}
   .dur-btn:active{background:var(--green);color:#0a2a14}
   .modal-cancel{width:100%;background:none;border:none;color:var(--dim);padding:12px;font-size:14px;cursor:pointer;font-family:inherit}
+  
   .add-row{display:flex;gap:8px;margin-top:8px}
   .add-row input{flex:1;background:var(--card);border:1px solid var(--line);color:var(--text);padding:12px;border-radius:10px;font-size:14px;font-family:inherit;outline:none;min-width:0}
   .add-row input:focus{border-color:var(--blue)}
-  .sleep-hint{background:linear-gradient(135deg,#1a1a3a,#14142a);border:1px solid #2a2a4a;border-radius:12px;padding:12px 14px;margin:12px 0;font-size:13px;color:var(--dim)}
-  .sleep-hint b{color:var(--purple)}
+  
+  .sleep-box{background:linear-gradient(135deg,#1a1a3a,#14142a);border:1px solid #2a2a4a;border-radius:12px;padding:14px;margin:24px 0 12px;display:flex;justify-content:space-between;align-items:center;}
+  .sleep-box b{color:var(--purple);display:block;font-size:14px;margin-bottom:4px;}
+  .sleep-box span{font-size:12px;color:var(--dim);}
 </style>
 </head>
 <body>
@@ -95,7 +110,6 @@
 // ---------- DATA ----------
 const STORE = 'routine_v1';
 const DAY_NAMES = ['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
-const DAY_SHORT = ['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'];
 const MONTHS = ['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
 
 const DEF = {
@@ -133,8 +147,6 @@ function pad2(n){ return String(n).padStart(2,'0'); }
 function keyOf(d){ return d.getFullYear() + '-' + pad2(d.getMonth()+1) + '-' + pad2(d.getDate()); }
 function todayKey(){ return keyOf(new Date()); }
 function esc(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
-
-// Alternance photo : index de semaine depuis une époque fixe
 function weekIndex(d){
   const epoch = Date.UTC(2026, 0, 1);
   const t = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
@@ -147,7 +159,10 @@ function loadState(){
     const raw = localStorage.getItem(STORE);
     if (raw) {
       const s = JSON.parse(raw);
-      if (s && s.version === 1) return s;
+      if (s && s.version === 1) {
+        if (!s.sleep) s.sleep = {};
+        return s;
+      }
     }
   } catch(e){ console.warn(e); }
   return {
@@ -155,6 +170,7 @@ function loadState(){
     settings: { wake:'07:00', sleepTarget:'23:00' },
     streak: { spi: 0, last: null },
     days: {},
+    sleep: {},
     active: null,
   };
 }
@@ -171,7 +187,6 @@ function materialize(key){
   const dayName = DAY_NAMES[d.getDay()];
   const cats = [...TEMPLATE[dayName]];
   const wk = weekIndex(d);
-  // Vendredi = photo fixe. 2e séance en alternance : Samedi (pair) / Mardi (impair)
   if (dayName === 'samedi' && wk % 2 === 0) cats.splice(1, 0, 'photo');
   if (dayName === 'mardi'  && wk % 2 === 1) cats.splice(2, 0, 'photo');
   return cats.map((c, i) => {
@@ -320,13 +335,44 @@ function addTask(){
   });
   save(); render();
 }
+
 function nudgeMe(){
   const day = getDay(todayKey());
+  const hour = new Date().getHours();
   const spi = day.tasks.find(t => t.cat === 'ancre');
-  if (spi && !spi.done){ openPicker(spi.id); return; }
-  const pending = day.tasks.filter(t => t.type === 'seance' && !t.done);
-  if (pending.length) openPicker(pending[0].id);
-  else alert("Tout est fait pour aujourd'hui. Repose-toi. 🌿");
+  
+  // Option B Logic
+  if (spi && !spi.done) {
+    if (hour < 14 || hour >= 20) {
+      openPicker(spi.id);
+      return;
+    }
+  }
+  
+  const pending = day.tasks.filter(t => t.type === 'seance' && !t.done && t.id !== (spi ? spi.id : ''));
+  if (pending.length) {
+    // Pick random pending task to vary
+    const randomTask = pending[Math.floor(Math.random() * pending.length)];
+    openPicker(randomTask.id);
+  } else if (spi && !spi.done) {
+    // Fallback to SPI if nothing else remains
+    openPicker(spi.id);
+  } else {
+    alert("Tout est fait pour aujourd'hui. Repose-toi. 🌿");
+  }
+}
+
+function logSleep(type){
+  const t = todayKey();
+  if (!state.sleep[t]) state.sleep[t] = {};
+  if (type === 'bed') {
+    state.sleep[t].bed = new Date().toISOString();
+    alert("Bonne nuit ! 🌙 L'application enregistre ton heure de coucher.");
+  } else {
+    state.sleep[t].wake = new Date().toISOString();
+    alert("Bonjour ! ☀️ Sommeil enregistré.");
+  }
+  save(); render();
 }
 
 // ---------- PICKER ----------
@@ -434,13 +480,16 @@ function render(){
   const bonusTasks = day.tasks.filter(t => t.type === 'bonus');
   const doneCount = mainTasks.filter(t => t.done).length;
   const pct = mainTasks.length ? Math.round(doneCount / mainTasks.length * 100) : 0;
+  
+  // Stats: Total minutes
+  const totalMinutes = day.tasks.reduce((sum, t) => sum + (t.minutes || 0), 0);
+  const targetMinutes = day.tasks.reduce((sum, t) => sum + (t.def || 0), 0);
 
   const spi = day.tasks.find(t => t.cat === 'ancre');
   const spiDone = spi ? spi.done : false;
 
   let html = '';
 
-  // Header
   html += `
     <header>
       <div class="date-nav"><button onclick="navDay(-1)">‹</button></div>
@@ -455,41 +504,55 @@ function render(){
     html += `<button class="today-btn" onclick="goToday()">← Revenir à aujourd'hui</button>`;
   }
 
-  // Sleep hint
-  if (isToday && hour >= 22){
-    html += `<div class="sleep-hint">🌙 Il est ${hour}h. Coupe les écrans, prépare le sommeil. <b>Demain se gagne ce soir.</b></div>`;
+  // Sleep box
+  if (isToday) {
+    const sleepData = state.sleep[viewKey] || {};
+    if (!sleepData.bed && hour >= 21) {
+      html += `<div class="sleep-box"><div><b>🌙 Il se fait tard</b><span>C'est l'heure de préparer le sommeil.</span></div><button class="btn purple" onclick="logSleep('bed')">Dormir</button></div>`;
+    } else if (sleepData.bed && !sleepData.wake) {
+      html += `<div class="sleep-box"><div><b>☀️ Bonjour !</b><span>Bien dormi ?</span></div><button class="btn ghost" onclick="logSleep('wake')">Réveillé</button></div>`;
+    }
   }
 
   // Frog
   if (isToday && !spiDone && spi){
     const late = hour >= 20;
-    html += `
-      <div class="frog ${late ? 'late' : ''}">
-        <div class="frog-row">
-          <span class="frog-icon">🐸</span>
-          <div>
-            <div class="frog-title">${late ? "Ta grenouille n'est toujours pas mangée." : "Ta grenouille t'attend."}</div>
-            <div class="frog-sub">${late
-              ? "Il est " + hour + "h. Fais-la maintenant — même 10 min comptent."
-              : "Première chose de la journée. Pas après le reste."}</div>
+    const isAfternoon = hour >= 14 && hour < 20;
+    
+    if (!isAfternoon) {
+      html += `
+        <div class="frog ${late ? 'late' : ''}">
+          <div class="frog-row">
+            <span class="frog-icon">🐸</span>
+            <div>
+              <div class="frog-title">${late ? "Dernière chance pour la grenouille." : "Ta grenouille t'attend."}</div>
+              <div class="frog-sub">${late
+                ? "Il est " + hour + "h. Fais-la maintenant — même 10 min comptent."
+                : "Première chose de la journée. Pas après le reste."}</div>
+            </div>
           </div>
-        </div>
-        <div class="frog-actions">
-          <button class="btn green" onclick="openPicker('${spi.id}')">Manger la grenouille</button>
-          <button class="btn ghost" onclick="toggleDone('${spi.id}')">Déjà fait ✓</button>
-        </div>
-      </div>`;
+          <div class="frog-actions">
+            <button class="btn green" onclick="openPicker('${spi.id}')">Manger la grenouille</button>
+            <button class="btn ghost" onclick="toggleDone('${spi.id}')">Déjà fait ✓</button>
+          </div>
+        </div>`;
+    }
   }
 
-  // Progress + nudge
+  // Progress & Stats
   html += `
     <div class="progress-wrap">
       <div class="progress-label"><span>${isToday ? "Aujourd'hui" : "Journée"}</span><span>${doneCount}/${mainTasks.length}</span></div>
       <div class="progress-bar"><div style="width:${pct}%"></div></div>
+    </div>
+    <div class="stats-card">
+      <div class="stat-item"><div class="stat-val">${totalMinutes} min</div><div class="stat-label">Mesurées</div></div>
+      <div class="stat-item"><div class="stat-val" style="color:var(--dim)">${targetMinutes} min</div><div class="stat-label">Objectif</div></div>
     </div>`;
 
   if (isToday){
-    html += `<button class="btn blue nudge-btn" onclick="nudgeMe()">🎯 Propose-moi une chose</button>`;
+    const nudgeLabel = (!spiDone && (hour < 14 || hour >= 20)) ? "🎯 Manger la grenouille" : "🎯 Propose-moi une chose";
+    html += `<button class="btn blue nudge-btn" onclick="nudgeMe()">${nudgeLabel}</button>`;
   }
 
   // Sections
@@ -530,12 +593,11 @@ function init(){
   if (state.active && tickHandle === null){
     tickHandle = setInterval(tick, 250);
   }
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js');
+  }
 }
 init();
-
- if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('sw.js');
- } 
 </script>
 </body>
 </html>
