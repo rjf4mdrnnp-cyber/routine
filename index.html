@@ -220,18 +220,17 @@ function calculateAge(dobString) {
   return age;
 }
 
-// --- RPG LOGIC (ÉQUILIBRÉE) ---
 const TITLES = ["Invocatrice Novice", "Invocatrice Créative", "Stratège Digitale", "Architecte de Mondes", "Maîtresse du Temps", "Légende Vivante"];
 
 function getLevelData(xp) {
   let level = 1;
-  let xpNeeded = 500; // Niveau 1 -> 2 demande 500 XP
+  let xpNeeded = 500;
   let currentXp = xp;
   
   while (currentXp >= xpNeeded) {
     currentXp -= xpNeeded;
     level++;
-    xpNeeded = 500 + (level * 250); // Niveau 2 -> 3 demande 750, etc.
+    xpNeeded = 500 + (level * 250);
   }
   
   let titleIndex = Math.min(Math.floor((level - 1) / 3), TITLES.length - 1);
@@ -246,24 +245,24 @@ function loadState(){
     const raw = localStorage.getItem(STORE);
     if (raw) {
       const s = JSON.parse(raw);
-      // MIGRATION v1 -> v2
+      
       if (s.version === 1) {
         s.version = 2;
         s.settings.school = "Bachelor 2 Marketing Digital / Business International";
         if (!s.skips) s.skips = {};
         if (!s.streaks) s.streaks = {};
         s.xp = 0;
-        // CALCUL RÉTROACTIF DE L'XP
         for (const dateKey in s.days) {
           s.days[dateKey].tasks.forEach(t => {
             if (t.done) {
               s.xp += 20;
-              if (t.cat === 'ancre') s.xp += 30; // Total 50
+              if (t.cat === 'ancre') s.xp += 30;
             }
-            if (t.minutes) s.xp += t.minutes; // 1 XP par minute
+            if (t.minutes) s.xp += t.minutes;
           });
         }
       }
+      
       if (s.version === 2) {
         if (!s.sleep) s.sleep = {};
         if (!s.water) s.water = {};
@@ -275,12 +274,31 @@ function loadState(){
         if (!s.settings.dob) s.settings.dob = '2006-11-08';
         if (!s.settings.wakeTime) s.settings.wakeTime = '07:00';
         if (!s.settings.school) s.settings.school = "";
+        
+        // Migration pour les records de streak et nettoyage des "undefined"
+        for (const code in s.streaks) {
+          if (code === 'undefined') {
+            delete s.streaks[code];
+            continue;
+          }
+          if (!s.streaks[code].record) s.streaks[code].record = s.streaks[code].count;
+          if (!s.streaks[code].title) {
+            if (DEF[code]) s.streaks[code].title = DEF[code].title;
+            else if (code === 'custom') s.streaks[code].title = 'Tâche personnalisée';
+            else if (code === 'frog_custom') s.streaks[code].title = 'Priorité ajoutée';
+            else s.streaks[code].title = code;
+          }
+          if (!s.streaks[code].icon) {
+            if (DEF[code]) s.streaks[code].icon = DEF[code].icon;
+            else s.streaks[code].icon = '⭐';
+          }
+        }
+        
         return s;
       }
     }
   } catch(e){ console.warn(e); }
   
-  // NOUVEAU STATE VIERGE
   return {
     version: 2,
     settings: { wake:'07:00', sleepTarget:'23:00', notifInterval: 90, name: 'Megane', dob: '2006-11-08', wakeTime: '07:00', school: "Bachelor 2 Marketing Digital / Business International" },
@@ -306,7 +324,6 @@ let notifInterval = null;
 function save(){ try { localStorage.setItem(STORE, JSON.stringify(state)); } catch(e){ console.warn(e); } }
 function logActivity() { state.lastActivity = Date.now(); save(); }
 
-// Ajout de XP avec affichage du gain
 function addXP(amount, reason) {
   state.xp += amount;
   save();
@@ -384,7 +401,8 @@ function materialize(key){
       sessions: [],
       note: "",
       scheduledTime: "",
-      notified: false
+      notified: false,
+      isAutoPriorityPrompted: false
     };
   });
 }
@@ -393,7 +411,6 @@ function getDay(key){
   return state.days[key];
 }
 
-// MUSIQUE
 function toggleMusic() {
   const audio = document.getElementById('bg-audio');
   const btn = document.getElementById('music-toggle');
@@ -534,12 +551,10 @@ function finishTimer(manual){
       });
       task.minutes += minutes;
       
-      // XP POUR LE TEMPS (1 XP / MIN)
       addXP(minutes, "Temps de focus");
 
       if (minutes >= targetMin * 0.8) {
         task.done = true;
-        // XP POUR LA TÂCHE TERMINÉE
         if (task.cat === 'ancre') addXP(50, "Grenouille mangée !");
         else addXP(20, "Quête accomplie");
         
@@ -589,25 +604,56 @@ function startBreak() {
   save(); render(); tickHandle = setInterval(tick, 250);
 }
 
+function getPreviousScheduledDay(taskCode, currentDateStr) {
+  let d = new Date(currentDateStr + 'T12:00:00');
+  for (let i = 1; i <= 7; i++) {
+    d.setDate(d.getDate() - 1);
+    const dayName = DAY_NAMES[d.getDay()];
+    const wk = weekIndex(d);
+    let scheduled = [...TEMPLATE[dayName]];
+    if (dayName === 'samedi' && wk % 2 === 0) scheduled.push('photo');
+    if (dayName === 'mardi' && wk % 2 === 1) scheduled.push('photo');
+    
+    if (scheduled.includes(taskCode) || taskCode.includes('custom')) {
+      return keyOf(d);
+    }
+  }
+  return null;
+}
+
 function checkStreaks(task) {
   const code = task.taskCode;
-  if (!state.streaks[code]) state.streaks[code] = { count: 0, last: null };
+  
+  if (!state.streaks[code]) {
+    state.streaks[code] = { count: 0, last: null, record: 0, title: task.title, icon: task.icon };
+  } else {
+    state.streaks[code].title = task.title;
+    state.streaks[code].icon = task.icon;
+  }
   
   const today = todayKey();
-  const yesterday = new Date(); yesterday.setDate(yesterday.getDate() - 1);
-  const yKey = keyOf(yesterday);
-
+  
   if (state.streaks[code].last === today) return;
   
-  if (state.streaks[code].last === yKey) state.streaks[code].count++;
-  else state.streaks[code].count = 1;
+  const prevScheduled = getPreviousScheduledDay(code, today);
+  
+  if (prevScheduled && state.streaks[code].last === prevScheduled) {
+    state.streaks[code].count++;
+  } else {
+    state.streaks[code].count = 1;
+  }
   
   state.streaks[code].last = today;
+  
+  if (state.streaks[code].count > state.streaks[code].record) {
+    state.streaks[code].record = state.streaks[code].count;
+  }
+  
   const count = state.streaks[code].count;
 
   if ([3, 7, 14, 30, 60].includes(count)) {
     let msg = "";
-    if (count === 3) msg = "3 JOURS ! Tu prends ton rythme.";
+    if (count === 3) msg = "3 SÉRIES ! Tu prends ton rythme.";
     if (count === 7) msg = "1 SEMAINE ! Tu es sur une superbe lancée.";
     if (count === 14) msg = "2 SEMAINES ! C'est en train de devenir une habitude.";
     if (count === 30) msg = "1 MOIS ! Incroyable constance.";
@@ -627,6 +673,71 @@ function checkStreaks(task) {
       document.body.appendChild(modal);
     }, 1000);
   }
+}
+
+function checkAutoPriority(task) {
+  if (task.done || task.skipped || task.cat === 'ancre' || task.isAutoPriorityPrompted) return;
+  if (task.type === 'bonus' || task.cat === 'bonus') return;
+  
+  let missedCount = 0;
+  let d = new Date();
+  for (let i = 1; i <= 7; i++) {
+    d.setDate(d.getDate() - 1);
+    const k = keyOf(d);
+    const dayName = DAY_NAMES[d.getDay()];
+    const wk = weekIndex(d);
+    let scheduled = [...TEMPLATE[dayName]];
+    if (dayName === 'samedi' && wk % 2 === 0) scheduled.push('photo');
+    if (dayName === 'mardi' && wk % 2 === 1) scheduled.push('photo');
+    
+    if (scheduled.includes(task.taskCode)) {
+      const pastDay = state.days[k];
+      if (pastDay) {
+        const pastTask = pastDay.tasks.find(t => t.taskCode === task.taskCode);
+        if (pastTask) {
+          if (pastTask.done) {
+            break;
+          }
+          if (!pastTask.done && !pastTask.skipped) {
+            missedCount++;
+          }
+        }
+      }
+    }
+    if (missedCount >= 2) break;
+  }
+  
+  if (missedCount >= 2) {
+    task.isAutoPriorityPrompted = true;
+    save();
+    
+    const modal = document.createElement('div');
+    modal.className = 'modal-bg';
+    modal.id = 'auto-priority-modal';
+    modal.innerHTML = `
+      <div class="modal" style="border: 2px solid var(--orange);">
+        <div style="font-size:40px; margin-bottom:12px;">🧠</div>
+        <div class="modal-title">Le Coach a remarqué...</div>
+        <div class="modal-sub">Megane, tu as reporté <strong>${esc(task.title)}</strong> 2 fois de suite. Aujourd'hui, je te propose d'en faire ta priorité pour te libérer l'esprit.</div>
+        <button class="btn orange full" onclick="acceptAutoPriority('${task.id}')">Oui, en faire une priorité 🐸</button>
+        <button class="btn ghost full" onclick="document.getElementById('auto-priority-modal').remove()">Non, je gère</button>
+      </div>
+    `;
+    setTimeout(() => document.body.appendChild(modal), 1500);
+  }
+}
+
+function acceptAutoPriority(taskId) {
+  const day = getDay(todayKey());
+  const task = day.tasks.find(t => t.id === taskId);
+  if (task) {
+    task.cat = 'ancre';
+    task.icon = '🐸';
+    task.autoPriority = true;
+  }
+  document.getElementById('auto-priority-modal').remove();
+  save(); render();
+  showToast("Tâche ajoutée aux priorités !");
 }
 
 function toggleDone(taskId){
@@ -764,8 +875,8 @@ function addTask(){
   const day = getDay(viewKey);
   day.tasks.push({
     id: viewKey + '-custom-' + Date.now(),
-    taskCode: 'custom',
-    cat: 'custom', icon: '📌', title,
+    taskCode: 'custom_' + Date.now(), // ID unique pour ce type de tâche
+    cat: 'custom', icon: '📌', title: title,
     type: 'seance', range: [15,120], def: 15,
     done: false, skipped: false, minutes: 0, sessions: [], note: "", scheduledTime: "",
   });
@@ -778,7 +889,7 @@ function addFrog(){
   const day = getDay(viewKey);
   day.tasks.push({
     id: viewKey + '-frog-' + Date.now(),
-    taskCode: 'frog_custom',
+    taskCode: 'frog_' + Date.now(), // ID unique pour cette priorité
     cat: 'ancre', icon: '🐸', title: title,
     type: 'seance', range: [15,120], def: 30,
     done: false, skipped: false, minutes: 0, sessions: [], note: "", scheduledTime: "",
@@ -1306,6 +1417,12 @@ function renderToday(app) {
   const moodData = state.mood[viewKey] || { emoji: '', note: '' };
   const energyLevel = state.energy[viewKey] || null;
 
+  if (isToday) {
+    mainTasks.forEach(t => {
+      if (!t.done && !t.skipped) checkAutoPriority(t);
+    });
+  }
+
   let nextTask = null;
   let minDiff = Infinity;
   const currentMins = now.getHours() * 60 + now.getMinutes();
@@ -1338,7 +1455,6 @@ function renderToday(app) {
     }
   }
 
-  // RPG HEADER
   html += `
     <div class="rpg-header" onclick="showXPInfoModal()">
       <div class="rpg-title">${levelData.title}</div>
@@ -1532,6 +1648,28 @@ function renderReport(app) {
   const todayDone = todayTasks.filter(t => t.done).length;
   const todayMin = day.tasks.reduce((sum, t) => sum + (t.minutes || 0), 0);
   
+  let streaksHtml = '';
+  let hasStreaks = false;
+  for (const code in state.streaks) {
+    const s = state.streaks[code];
+    if (s.count > 0) {
+      hasStreaks = true;
+      
+      let displayTitle = s.title || (DEF[code] ? DEF[code].title : code);
+      let displayIcon = s.icon || (DEF[code] ? DEF[code].icon : '⭐');
+      
+      if (displayTitle.includes('custom')) displayTitle = 'Tâche personnalisée';
+      
+      streaksHtml += `
+        <div class="task" style="margin-bottom:8px;">
+          <div class="task-main">
+            <div class="task-title">${displayIcon} ${esc(displayTitle)}</div>
+            <div class="task-meta">Série : <span style="color:var(--orange); font-weight:bold;">${s.count} j</span> · Record : ${s.record || s.count} j</div>
+          </div>
+        </div>`;
+    }
+  }
+  
   app.innerHTML = `
     <header><div class="date-title"><div class="day">📊 Bilans</div><div class="sub">Aujourd'hui & Cette semaine</div></div></header>
     
@@ -1550,6 +1688,11 @@ function renderReport(app) {
         <div class="stat-item"><div class="stat-val" style="color:var(--green)">${weeklyStats.doneCount}</div><div class="stat-label">Tâches faites</div></div>
         <div class="stat-item"><div class="stat-val" style="color:var(--red)">${weeklyStats.missedCount}</div><div class="stat-label">Tâches ratées</div></div>
       </div>
+    </div>
+
+    <div class="section" style="margin-top:32px;">
+      <div class="section-title">🔥 Mes Séries (Streaks)</div>
+      ${!hasStreaks ? '<div class="card-text" style="padding:16px;">Commence une activité aujourd\'hui pour lancer ta première série !</div>' : streaksHtml}
     </div>
 
     <div class="section">
