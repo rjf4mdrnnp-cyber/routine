@@ -8,26 +8,13 @@
 <meta name="theme-color" content="#0A0E17">
 <title>Routine de Megane</title>
 <style>
-  /* RÈGLE 60-30-10 */
   :root{
-    /* 60% Bleu Nuit (Fond) */
-    --bg: #0A0E17; 
-    --card: #141A26; 
-    --line: #1F2937;
-    
-    /* 30% Beige/Orange (Textes et Boutons) */
-    --beige: #F3E5D8;
-    --beige-dim: #A69C92;
-    --orange: #FF8A00;
-    --orange-light: #FFB347;
-    
-    /* 10% Vert Menthe (Succès) */
-    --green: #34D399; 
-    --green-bg: rgba(52, 211, 153, 0.1);
-    
-    --red: #F87171;
-    --purple: #A78BFA;
-    --pink: #F472B6;
+    --bg: #0A0E17; --card: #141A26; --line: #1F2937;
+    --beige: #F3E5D8; --beige-dim: #A69C92;
+    --orange: #FF8A00; --orange-light: #FFB347;
+    --green: #34D399; --green-bg: rgba(52, 211, 153, 0.1);
+    --red: #F87171; --purple: #A78BFA; --pink: #F472B6;
+    --gold: #FBBF24;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0}
@@ -38,11 +25,20 @@
     -webkit-font-smoothing:antialiased; min-height:100vh;
   }
   .wrap{max-width:520px;margin:0 auto;padding:0 16px}
-  header{display:flex;align-items:center;justify-content:space-between;padding:16px 0 8px}
+  
+  /* RPG HEADER */
+  .rpg-header { background: linear-gradient(135deg, #141A26, #1a2235); border: 1px solid var(--orange); border-radius: 16px; padding: 16px; margin: 16px 0; position: relative; overflow: hidden;}
+  .rpg-header::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: var(--orange); }
+  .rpg-title { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--orange-light); font-weight: bold;}
+  .rpg-name { font-size: 20px; font-weight: bold; margin: 2px 0 8px 0; color: var(--beige);}
+  .xp-bar-bg { width: 100%; height: 8px; background: #0A0E17; border-radius: 4px; overflow: hidden; margin-bottom: 6px;}
+  .xp-bar-fill { height: 100%; background: linear-gradient(90deg, var(--orange), var(--gold)); width: 0%; transition: width 0.5s ease;}
+  .xp-text { display: flex; justify-content: space-between; font-size: 11px; color: var(--beige-dim);}
+
+  header{display:flex;align-items:center;justify-content:space-between;padding:8px 0}
   .date-nav button{background:none;border:none;color:var(--beige-dim);font-size:22px;padding:8px;cursor:pointer}
-  .date-nav button:active{color:var(--beige)}
   .date-title{text-align:center;flex:1}
-  .date-title .day{font-size:18px;font-weight:600;text-transform:capitalize}
+  .date-title .day{font-size:18px;font-weight:600;text-transform:capitalize;color:var(--beige);}
   .date-title .sub{font-size:12px;color:var(--beige-dim);margin-top:2px}
   
   .card{background:var(--card);border-radius:16px;padding:16px;margin:12px 0;border:1px solid var(--line)}
@@ -105,26 +101,19 @@
   .timer-clock.warn{color:var(--red)}
   .timer-actions{display:flex;gap:8px}
   .timer-btn{width:44px;height:44px;border-radius:12px;border:none;background:var(--line);color:var(--beige);font-size:16px;cursor:pointer}
-  .timer-btn:active{background:var(--line)}
   .timer-btn.stop{background:var(--green);color:#0A0E17;font-weight:bold;}
   
-  .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:100;display:flex;align-items:flex-end;justify-content:center;padding:16px}
-  .modal{background:var(--card);border-radius:20px;padding:20px;width:100%;max-width:520px;animation:up .2s ease;border:1px solid var(--line);}
-  @keyframes up{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
-  .modal-title{font-size:16px;font-weight:600;margin-bottom:4px;color:var(--beige);}
-  .modal-sub{font-size:13px;color:var(--beige-dim);margin-bottom:16px}
+  .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:100;display:flex;align-items:center;justify-content:center;padding:16px; backdrop-filter: blur(4px);}
+  .modal{background:var(--card);border-radius:20px;padding:24px;width:100%;max-width:520px;animation:zoomIn .3s ease;border:1px solid var(--line); text-align:center;}
+  @keyframes zoomIn{from{transform:scale(0.9);opacity:0}to{transform:scale(1);opacity:1}}
+  .modal-title{font-size:18px;font-weight:700;margin-bottom:8px;color:var(--beige);}
+  .modal-sub{font-size:14px;color:var(--beige-dim);margin-bottom:20px}
   .dur-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
   .dur-btn{background:var(--line);border:none;color:var(--beige);padding:14px 0;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit}
   .dur-btn:active{background:var(--orange);color:#0A0E17}
   .custom-input{width:100%;background:var(--line);border:1px solid var(--line);color:var(--beige);padding:12px;border-radius:12px;font-size:15px;margin-bottom:12px;font-family:inherit;outline:none;}
   .custom-input:focus{border-color:var(--orange);}
-  .modal-cancel{width:100%;background:none;border:none;color:var(--beige-dim);padding:12px;font-size:14px;cursor:pointer;font-family:inherit}
   
-  .add-row{display:flex;gap:8px;margin-top:8px}
-  .add-row input{flex:1;background:var(--card);border:1px solid var(--line);color:var(--beige);padding:12px;border-radius:10px;font-size:14px;font-family:inherit;outline:none;min-width:0}
-  .add-row input:focus{border-color:var(--orange);}
-  
-  /* Barre de navigation en bas */
   .bottom-nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 0 calc(10px + env(safe-area-inset-bottom));z-index:60;}
   .nav-item{background:none;border:none;color:var(--beige-dim);font-size:20px;display:flex;flex-direction:column;align-items:center;cursor:pointer;font-family:inherit;}
   .nav-item span{font-size:10px;margin-top:2px;font-weight:600;}
@@ -132,7 +121,6 @@
 
   .quick-actions{display:flex; gap:8px; margin:12px 0;}
   .quick-btn{flex:1; background:var(--card); border:1px solid var(--line); color:var(--beige); padding:10px; border-radius:12px; font-size:13px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:6px;}
-  .quick-btn:active{background:var(--line);}
   
   .mood-grid{display:flex; justify-content:space-between; margin-bottom:12px;}
   .mood-btn{background:var(--line); border:2px solid transparent; font-size:24px; padding:8px; border-radius:50%; cursor:pointer; transition:all .2s;}
@@ -142,12 +130,8 @@
   .music-btn.playing{animation:pulseMusic 1s infinite;}
   @keyframes pulseMusic{0%{transform:scale(1)}50%{transform:scale(1.1)}100%{transform:scale(1)}}
 
-  .coach-card { background: linear-gradient(135deg, #141A26, #0e131c); border-left: 4px solid var(--orange); }
+  .coach-card { background: linear-gradient(135deg, #141A26, #0e131c); border-left: 4px solid var(--orange); text-align: left;}
   .coach-tip { background: rgba(255, 138, 0, 0.1); padding: 8px; border-radius: 8px; margin-top: 8px; font-size: 12px; color: var(--orange-light); }
-  
-  .greeting { text-align: center; padding: 10px 0 20px 0; }
-  .greeting h2 { font-size: 20px; font-weight: 600; margin: 0; color: var(--beige); }
-  .greeting p { font-size: 13px; color: var(--beige-dim); margin: 4px 0 0 0; }
   
   #toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-100px); background: var(--green); color: #0A0E17; padding: 12px 24px; border-radius: 30px; font-weight: bold; box-shadow: 0 4px 12px rgba(0,0,0,0.3); z-index: 200; transition: transform 0.3s ease; display: flex; align-items: center; gap: 8px; max-width: 90%; text-align: center;}
   #toast.show { transform: translateX(-50%) translateY(0); }
@@ -235,6 +219,26 @@ function calculateAge(dobString) {
   return age;
 }
 
+// --- RPG LOGIC ---
+const XP_PER_LEVEL_BASE = 200;
+const TITLES = ["Invocatrice Novice", "Invocatrice Créative", "Stratège Digitale", "Architecte de Mondes", "Maîtresse du Temps", "Légende Vivante"];
+
+function getLevelData(xp) {
+  let level = 1;
+  let xpNeeded = XP_PER_LEVEL_BASE;
+  let currentXp = xp;
+  
+  while (currentXp >= xpNeeded) {
+    currentXp -= xpNeeded;
+    level++;
+    xpNeeded = XP_PER_LEVEL_BASE + (level * 100); // Progression
+  }
+  
+  let titleIndex = Math.min(Math.floor((level - 1) / 3), TITLES.length - 1);
+  
+  return { level, currentXp, xpNeeded, title: TITLES[titleIndex] };
+}
+
 let currentTab = 'today';
 
 function loadState(){
@@ -242,25 +246,33 @@ function loadState(){
     const raw = localStorage.getItem(STORE);
     if (raw) {
       const s = JSON.parse(raw);
-      if (s && s.version === 1) {
+      // MIGRATION v1 -> v2
+      if (s.version === 1) {
+        s.version = 2;
+        s.xp = 0;
+        s.settings.school = "Bachelor 2 Marketing Digital / Business International";
+        if (!s.skips) s.skips = {};
+        if (!s.streaks) s.streaks = {};
+      }
+      if (s.version === 2) {
         if (!s.sleep) s.sleep = {};
         if (!s.water) s.water = {};
         if (!s.mood) s.mood = {};
         if (!s.energy) s.energy = {};
-        if (!s.streaks) s.streaks = {}; // Nouveau: Suivi des streaks par tâche
-        if (!s.skips) s.skips = {};     // Nouveau: Suivi des "pas aujourd'hui"
         if (!s.lastActivity) s.lastActivity = Date.now();
         if (!s.settings.notifInterval) s.settings.notifInterval = 90;
         if (!s.settings.name) s.settings.name = 'Megane';
         if (!s.settings.dob) s.settings.dob = '2006-11-08';
         if (!s.settings.wakeTime) s.settings.wakeTime = '07:00';
+        if (!s.settings.school) s.settings.school = "";
         return s;
       }
     }
   } catch(e){ console.warn(e); }
   return {
-    version: 1,
-    settings: { wake:'07:00', sleepTarget:'23:00', notifInterval: 90, name: 'Megane', dob: '2006-11-08', wakeTime: '07:00' },
+    version: 2,
+    settings: { wake:'07:00', sleepTarget:'23:00', notifInterval: 90, name: 'Megane', dob: '2006-11-08', wakeTime: '07:00', school: "Bachelor 2 Marketing Digital / Business International" },
+    xp: 0,
     streak: { spi: 0, last: null },
     days: {},
     sleep: {},
@@ -282,6 +294,35 @@ let notifInterval = null;
 function save(){ try { localStorage.setItem(STORE, JSON.stringify(state)); } catch(e){ console.warn(e); } }
 function logActivity() { state.lastActivity = Date.now(); save(); }
 
+function addXP(amount, reason) {
+  state.xp += amount;
+  save();
+  
+  const oldLevel = getLevelData(state.xp - amount).level;
+  const newLevelData = getLevelData(state.xp);
+  
+  if (newLevelData.level > oldLevel) {
+    showLevelUpModal(newLevelData.level, newLevelData.title);
+  } else {
+    showToast(`+${amount} XP (${reason})`);
+  }
+}
+
+function showLevelUpModal(level, title) {
+  const modal = document.createElement('div');
+  modal.className = 'modal-bg';
+  modal.id = 'levelup-modal';
+  modal.innerHTML = `
+    <div class="modal" style="border: 2px solid var(--gold); box-shadow: 0 0 30px rgba(251, 191, 36, 0.3);">
+      <div style="font-size:60px; margin-bottom:16px; animation: pulseMusic 1s infinite;">⭐</div>
+      <div class="modal-title" style="color:var(--gold); font-size:24px; text-transform:uppercase; letter-spacing:1px;">Niveau Supérieur !</div>
+      <div class="modal-sub" style="color:var(--beige); font-size:18px; font-weight:bold; margin-top:12px;">Niveau ${level} atteint</div>
+      <div class="card-text" style="margin-bottom:24px;">Félicitations ${state.settings.name} ! Tu es maintenant <strong>${title}</strong>. Ton investissement porte ses fruits.</div>
+      <button class="btn orange full" onclick="document.getElementById('levelup-modal').remove()">Continuer l'aventure</button>
+    </div>`;
+  document.body.appendChild(modal);
+}
+
 function materialize(key){
   const d = new Date(key + 'T12:00:00');
   const dayName = DAY_NAMES[d.getDay()];
@@ -293,7 +334,7 @@ function materialize(key){
     const def = DEF[c];
     return {
       id: key + '-' + i + '-' + c,
-      taskCode: c, // pour les streaks
+      taskCode: c,
       cat: def.cat,
       icon: def.icon,
       title: def.title,
@@ -315,7 +356,6 @@ function getDay(key){
   return state.days[key];
 }
 
-// MUSIQUE
 function toggleMusic() {
   const audio = document.getElementById('bg-audio');
   const btn = document.getElementById('music-toggle');
@@ -362,7 +402,6 @@ function toggleMusic() {
   }
 }
 
-// TIMER LOGIC
 function ensureAudio(){
   if (!audioCtx) { try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){} }
   if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
@@ -405,7 +444,6 @@ function startTask(taskId, minutes){
   if (tickHandle) clearInterval(tickHandle);
   tickHandle = setInterval(tick, 250);
 
-  // Si c'est une tâche créative, proposer la musique
   const day = getDay(viewKey);
   const task = day.tasks.find(t => t.id === taskId);
   if (task && task.cat === 'créatif') {
@@ -457,9 +495,16 @@ function finishTimer(manual){
         minutes, target: targetMin, manual,
       });
       task.minutes += minutes;
+      
+      // XP POUR LE TEMPS
+      addXP(minutes * 2, "Temps de focus");
+
       if (minutes >= targetMin * 0.8) {
         task.done = true;
-        showToast("Génial " + state.settings.name + " ! Une chose de faite.");
+        // XP POUR LA TÂCHE TERMINÉE
+        if (task.cat === 'ancre') addXP(100, "Grenouille mangée !");
+        else addXP(50, "Quête accomplie");
+        
         checkStreaks(task);
       }
     }
@@ -490,12 +535,12 @@ function showPomodoroBreak() {
   modal.className = 'modal-bg';
   modal.id = 'pomodoro-modal';
   modal.innerHTML = `
-    <div class="modal" style="text-align:center;">
+    <div class="modal">
       <div style="font-size:48px; margin-bottom:12px;">☕</div>
       <div class="modal-title" style="font-size:20px;">C'est l'heure de la pause ${state.settings.name} !</div>
       <div class="modal-sub" style="margin-top:8px;">Tu as bien travaillé. Repose tes yeux et étire-toi.</div>
       <button class="btn orange full" onclick="startBreak()">Lancer 5 min de pause</button>
-      <button class="modal-cancel" onclick="document.getElementById('pomodoro-modal').remove()">Ignorer</button>
+      <button class="btn ghost full" onclick="document.getElementById('pomodoro-modal').remove()">Ignorer</button>
     </div>`;
   document.body.appendChild(modal);
 }
@@ -514,34 +559,31 @@ function checkStreaks(task) {
   const yesterday = new Date(); yesterday.setDate(yesterday.getDate() - 1);
   const yKey = keyOf(yesterday);
 
-  if (state.streaks[code].last === today) return; // Déjà compté aujourd'hui
+  if (state.streaks[code].last === today) return;
   
-  if (state.streaks[code].last === yKey) {
-    state.streaks[code].count++;
-  } else {
-    state.streaks[code].count = 1;
-  }
+  if (state.streaks[code].last === yKey) state.streaks[code].count++;
+  else state.streaks[code].count = 1;
+  
   state.streaks[code].last = today;
-
-  // Vérifier les paliers (7, 14, 30, 100 jours)
   const count = state.streaks[code].count;
-  if ([7, 14, 30, 100].includes(count)) {
+
+  if ([3, 7, 14, 30, 60].includes(count)) {
     let msg = "";
+    if (count === 3) msg = "3 JOURS ! Tu prends ton rythme.";
     if (count === 7) msg = "1 SEMAINE ! Tu es sur une superbe lancée.";
     if (count === 14) msg = "2 SEMAINES ! C'est en train de devenir une habitude.";
     if (count === 30) msg = "1 MOIS ! Incroyable constance.";
-    if (count === 100) msg = "100 JOURS ! Tu es une légende.";
+    if (count === 60) msg = "60 JOURS ! Tu es une légende.";
     
     setTimeout(() => {
       const modal = document.createElement('div');
       modal.className = 'modal-bg';
       modal.id = 'streak-modal';
       modal.innerHTML = `
-        <div class="modal" style="text-align:center; border: 2px solid var(--orange);">
+        <div class="modal" style="border: 2px solid var(--gold);">
           <div style="font-size:50px; margin-bottom:12px;">🏆</div>
-          <div class="modal-title" style="font-size:20px; color:var(--orange);">Défi réussi ${state.settings.name} !</div>
-          <div class="modal-sub" style="margin-top:8px; color:var(--beige); font-weight:bold;">${task.icon} ${task.title} : ${msg}</div>
-          <div class="card-text" style="margin-bottom:16px;">Tu es sur une série de ${count} jours. Continue comme ça !</div>
+          <div class="modal-title" style="color:var(--gold);">Série atteinte !</div>
+          <div class="modal-sub" style="color:var(--beige); font-weight:bold;">${task.icon} ${task.title} : ${msg}</div>
           <button class="btn orange full" onclick="document.getElementById('streak-modal').remove()">Continuer</button>
         </div>`;
       document.body.appendChild(modal);
@@ -549,7 +591,6 @@ function checkStreaks(task) {
   }
 }
 
-// ACTIONS
 function toggleDone(taskId){
   const day = getDay(viewKey);
   const task = day.tasks.find(t => t.id === taskId);
@@ -566,7 +607,9 @@ function toggleDone(taskId){
     promptNote(task);
   } else {
     task.done = true;
-    showToast("Bravo " + state.settings.name + " ! 🌟");
+    if (task.cat === 'ancre') addXP(100, "Grenouille mangée !");
+    else addXP(50, "Tâche validée");
+    
     checkStreaks(task);
     if (task.cat === 'ancre' && viewKey === todayKey()){
       const y = new Date(); y.setDate(y.getDate() - 1);
@@ -609,7 +652,7 @@ function promptNote(task) {
       <textarea id="note-input" class="custom-input" rows="2" placeholder="Ex: J'ai lu 3 pages..." style="resize:none; margin-bottom:8px;"></textarea>
       <input type="number" id="note-minutes" class="custom-input" placeholder="Temps passé (en minutes, ex: 30)">
       <button class="btn green full" onclick="saveNote('${task.id}')">Valider la tâche</button>
-      <button class="modal-cancel" onclick="document.getElementById('note-modal').remove()">Annuler</button>
+      <button class="btn ghost full" onclick="document.getElementById('note-modal').remove()">Annuler</button>
     </div>`;
   document.body.appendChild(modal);
   setTimeout(() => document.getElementById('note-input').focus(), 100);
@@ -627,7 +670,11 @@ function saveNote(taskId) {
     task.note = val;
     task.minutes = mins;
     task.done = true;
-    showToast("C'est noté " + state.settings.name + " ! 📝");
+    
+    if (mins > 0) addXP(mins * 2, "Temps de focus");
+    if (task.cat === 'ancre') addXP(100, "Grenouille mangée !");
+    else addXP(50, "Tâche validée");
+    
     checkStreaks(task);
     if (task.cat === 'ancre' && viewKey === todayKey()){
       const y = new Date(); y.setDate(y.getDate() - 1);
@@ -730,7 +777,6 @@ function nudgeMe(){
   }
 }
 
-// SUIVIS
 function logSleep(type){
   logActivity();
   const t = todayKey();
@@ -740,13 +786,12 @@ function logSleep(type){
     state.sleep[t].bed = new Date().toISOString();
     save(); 
     
-    // BILAN DE FIN DE JOURNÉE
     const day = getDay(t);
     const mainTasks = day.tasks.filter(t => t.type !== 'bonus');
     const doneCount = mainTasks.filter(t => t.done).length;
     const totalMin = day.tasks.reduce((sum, t) => sum + (t.minutes || 0), 0);
     
-    let msg = `Tu as terminé ${doneCount} tâche(s) pour un total de ${totalMin} minutes de concentration.`;
+    let msg = `Tu as terminé ${doneCount} tâche(s) pour un total de ${totalMin} minutes.`;
     if (doneCount === mainTasks.length) msg = "Tu as TOUT terminé aujourd'hui. Tu es incroyable !";
     else if (doneCount === 0) msg = "Ce n'est pas grave si tu n'as rien coché aujourd'hui. Demain est un nouveau jour.";
     
@@ -754,7 +799,7 @@ function logSleep(type){
     modal.className = 'modal-bg';
     modal.id = 'endday-modal';
     modal.innerHTML = `
-      <div class="modal" style="text-align:center;">
+      <div class="modal">
         <div style="font-size:48px; margin-bottom:12px;">🌙</div>
         <div class="modal-title" style="font-size:20px;">Bilan de la journée</div>
         <div class="modal-sub" style="margin-top:8px; color:var(--beige); font-weight:bold;">${msg}</div>
@@ -794,7 +839,6 @@ function saveMoodNote() {
   showToast("Journal enregistré 📝");
 }
 
-// DATA EXPORT/IMPORT
 function exportData() {
   const dataStr = localStorage.getItem(STORE);
   if (!dataStr) return alert("Aucune donnée à sauvegarder.");
@@ -816,8 +860,13 @@ function importData(event) {
   reader.onload = function(e) {
     try {
       const data = JSON.parse(e.target.result);
-      if (data && data.version === 1) {
+      if (data && (data.version === 1 || data.version === 2)) {
         state = data;
+        if(state.version === 1) {
+            state.version = 2; 
+            state.xp = 0;
+            state.settings.school = "Bachelor 2 Marketing Digital / Business International";
+        }
         save();
         alert("Données importées avec succès ! L'application va se recharger.");
         location.reload();
@@ -831,7 +880,6 @@ function importData(event) {
   reader.readAsText(file);
 }
 
-// SMART COACH
 function getSmartAdvice() {
   const today = new Date();
   const hour = today.getHours();
@@ -859,20 +907,19 @@ function getSmartAdvice() {
 
   let analysis = "";
   
-  if (energyLevel === 'low' && doneCount < mainTasks.length) {
-    analysis = name + ", tu as dit être fatiguée ce matin. Ne te force pas à faire de longues sessions. Fais juste 10-15 minutes de quelque chose que tu aimes pour te mettre en route.";
-  } else if (hour >= 18 && doneCount === 0) {
-    analysis = "La journée est presque finie " + name + ". Ne culpabilise pas, mais fais juste 10 minutes de Spiritualité pour ne pas perdre l'habitude.";
-  } else if (yesterdayMissed.length > 0 && hour < 16) {
-    analysis = name + ", hier tu as raté : " + yesterdayMissed.slice(0, 2).join(", ") + ". Aujourd'hui, essaie de rattraper une de ces tâches via l'onglet Bilan.";
-  } else if (totalMinutes > 120) {
-    analysis = "Belle énergie créative aujourd'hui " + name + " ! Tu as dépassé les 2 heures de focus. N'oublie pas de t'étirer.";
-  } else if (hour >= 14 && doneCount < mainTasks.length / 2 && doneCount > 0) {
-    analysis = "La moitié de la journée est passée " + name + " et tu as fait moins de la moitié de tes tâches. Concentre-toi sur UNE seule tâche importante pour le reste de l'après-midi.";
+  // Analyse de la journée en cours
+  if (doneCount > 0 && doneCount < mainTasks.length && hour >= 14 && hour < 18) {
+    analysis = `Tu as déjà accompli ${doneCount} quête(s) sur ${mainTasks.length} aujourd'hui ${name}. C'est un bon rythme, continue !`;
   } else if (doneCount === mainTasks.length && mainTasks.length > 0) {
-    analysis = "Incroyable " + name + " ! Tu as tout terminé pour aujourd'hui. C'est le moment de vraiment déconnecter et de te reposer.";
+    analysis = `Incroyable ${name} ! Tu as terminé TOUTES tes quêtes du jour. Tu peux être fière de toi.`;
+  } else if (energyLevel === 'low' && doneCount < mainTasks.length) {
+    analysis = `${name}, tu as dit être fatiguée ce matin. Ne te force pas. Fais juste 10-15 minutes d'une activité douce pour te mettre en route.`;
+  } else if (hour >= 18 && doneCount === 0) {
+    analysis = `La journée est presque finie ${name}. Ne culpabilise pas, mais essaie de faire juste 10 minutes de Spiritualité pour ne pas perdre l'habitude.`;
+  } else if (yesterdayMissed.length > 0 && hour < 14) {
+    analysis = `${name}, hier tu as raté : ${yesterdayMissed.slice(0, 2).join(", ")}. Aujourd'hui, essaie de rattraper une de ces quêtes via l'onglet Bilan.`;
   } else {
-    analysis = "Tu es sur la bonne voie " + name + ". Reste concentrée sur une chose à la fois, et n'oublie pas de prendre des pauses.";
+    analysis = `Tu es sur la bonne voie ${name}. Reste concentrée sur une chose à la fois, et n'oublie pas de prendre des pauses.`;
   }
 
   return analysis;
@@ -883,7 +930,6 @@ function getRandomTip() {
   return SCIENTIFIC_TIPS[dayOfYear % SCIENTIFIC_TIPS.length];
 }
 
-// BILAN
 function getMissedTasksThisWeek() {
   const today = new Date();
   let missed = [];
@@ -942,7 +988,6 @@ function rattraperTask(sourceTask) {
 function exportCalendar() {
   let ics = "BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//Routine App//FR\n";
   
-  // 1. Alarme Spiritualité par défaut
   ics += "BEGIN:VEVENT\n";
   ics += "SUMMARY:🐸 Spiritualité\n";
   ics += "RRULE:FREQ=DAILY\n";
@@ -951,7 +996,6 @@ function exportCalendar() {
  ics += "BEGIN:VALARM\nTRIGGER:-PT0M\nACTION:DISPLAY\nDESCRIPTION:C'est l'heure de manger la grenouille !\nEND:VALARM\n";
   ics += "END:VEVENT\n";
 
-  // 2. Tâches planifiées d'aujourd'hui
   const day = getDay(todayKey());
   day.tasks.forEach(t => {
     if (t.scheduledTime && !t.done && !t.skipped) {
@@ -976,7 +1020,7 @@ function exportCalendar() {
   a.click();
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
-  showToast("Calendrier généré ! Ouvre-le dans ton iPhone.");
+  showToast("Calendrier généré !");
 }
 
 function requestNotif() {
@@ -1020,10 +1064,9 @@ function checkInactivity() {
   const diff = now - state.lastActivity;
   const intervalMs = (state.settings.notifInterval || 90) * 60000;
   
-  // Night Owl Check (Si > 23h et pas couché)
   const hour = new Date().getHours();
   if (hour >= 23 && hour < 4 && !state.active && !state.sleep[todayKey()]?.bed) {
-    if (Math.random() < 0.3) { // Ne pas spammer toutes les minutes
+    if (Math.random() < 0.3) {
        new Notification("Megane, tu es encore debout ?", { body: "Pense à te coucher, tu te lèves tôt demain !" });
        logActivity();
        return;
@@ -1036,7 +1079,6 @@ function checkInactivity() {
   }
 }
 
-// PICKER
 function openPicker(taskId){
   const day = getDay(viewKey);
   const task = day.tasks.find(t => t.id === taskId);
@@ -1067,7 +1109,7 @@ function openPicker(taskId){
         <input type="number" id="custom-min" class="custom-input" placeholder="Autre (minutes)..." style="margin-bottom:0;">
         <button class="btn orange" onclick="startTask('${taskId}', parseInt(document.getElementById('custom-min').value) || 15)">OK</button>
       </div>
-      <button class="modal-cancel" onclick="closePicker()">Annuler</button>
+      <button class="btn ghost full" onclick="closePicker()">Annuler</button>
     </div>`;
   document.body.appendChild(modal);
 }
@@ -1076,7 +1118,6 @@ function closePicker(){
   if (m) m.remove();
 }
 
-// RENDER
 function taskHtml(t){
   const isActive = state.active && state.active.taskId === t.id;
   const range = t.range ? (t.range[0] === t.range[1] ? `${t.range[0]} min` : `${t.range[0]}–${t.range[1]} min`) : '';
@@ -1096,7 +1137,6 @@ function taskHtml(t){
   
   let noteHtml = t.note ? `<div class="task-note">"${esc(t.note)}"</div>` : '';
   
-  // Streak badge
   let streakHtml = "";
   if (state.streaks && state.streaks[t.taskCode] && state.streaks[t.taskCode].count > 1) {
     streakHtml = `<span class="badge">🔥 ${state.streaks[t.taskCode].count} j</span>`;
@@ -1206,7 +1246,8 @@ function renderToday(app) {
   const dayOfWeek = now.getDay(); 
   const wk = weekIndex(d);
   const weekTag = wk % 2 === 0 ? 'A' : 'B';
-
+  const levelData = getLevelData(state.xp);
+  
   const mainTasks = day.tasks.filter(t => t.type !== 'bonus');
   const bonusTasks = day.tasks.filter(t => t.type === 'bonus');
   const doneCount = mainTasks.filter(t => t.done).length;
@@ -1247,9 +1288,19 @@ function renderToday(app) {
         <div style="font-size:14px; margin-top:8px;">Aujourd'hui, c'est TA journée. Profite à fond !</div>
       </div>`;
     } else {
-      html += `<div class="greeting"><h2>${getGreeting()}</h2></div>`;
+      html += `<div style="text-align:center; margin: 8px 0 16px 0;"><h2 style="font-size:20px; margin:0; color:var(--beige);">${getGreeting()}</h2></div>`;
     }
   }
+
+  // RPG HEADER
+  html += `
+    <div class="rpg-header">
+      <div class="rpg-title">${levelData.title}</div>
+      <div class="rpg-name">Niveau ${levelData.level} · ${state.settings.name}</div>
+      <div class="xp-bar-bg"><div class="xp-bar-fill" style="width:${(levelData.currentXp / levelData.xpNeeded) * 100}%"></div></div>
+      <div class="xp-text"><span>${levelData.currentXp} XP</span><span>${levelData.xpNeeded} XP</span></div>
+    </div>
+  `;
 
   html += `
     <header>
@@ -1262,7 +1313,7 @@ function renderToday(app) {
     </header>`;
 
   if (!isToday){
-    html += `<button class="today-btn" onclick="goToday()">← Revenir à aujourd'hui</button>`;
+    html += `<button class="btn ghost full" onclick="goToday()">← Revenir à aujourd'hui</button>`;
   }
 
   if (isToday) {
@@ -1289,7 +1340,6 @@ function renderToday(app) {
 
     const sleepData = state.sleep[viewKey] || {};
     
-    // Mode Night Owl (Chouette)
     if (hour >= 23 && !sleepData.bed) {
        html += `<div class="card" style="border-color:var(--purple); background:rgba(167,139,250,0.1);"><div class="card-title" style="color:var(--purple)">🌙 Tu es encore debout ${state.settings.name} ?</div><div class="card-text">Tu te lèves tôt demain, mais si tu es en pleine création, profite !</div><div style="display:flex; gap:8px; margin-top:12px;"><button class="btn purple" style="flex:1;" onclick="nudgeMe()">Je travaille encore</button><button class="btn ghost" style="flex:1;" onclick="logSleep('bed')">Je vais dormir</button></div></div>`;
     } else if (!sleepData.bed && hour >= 21) {
@@ -1492,9 +1542,14 @@ function renderSettings(app) {
           <button class="btn orange" onclick="saveDob()">OK</button>
         </div>
         <div class="card-text">Heure de lever habituelle :</div>
-        <div style="display:flex; gap:8px; margin-top:8px;">
+        <div style="display:flex; gap:8px; margin:8px 0 16px 0;">
           <input type="time" id="wake-input" class="custom-input" value="${state.settings.wakeTime}" style="margin-bottom:0;">
           <button class="btn orange" onclick="saveWake()">OK</button>
+        </div>
+        <div class="card-text">Formation / École :</div>
+        <div style="display:flex; gap:8px; margin-top:8px;">
+          <input type="text" id="school-input" class="custom-input" value="${esc(state.settings.school || '')}" placeholder="Ex: Bachelor 2..." style="margin-bottom:0;">
+          <button class="btn orange" onclick="saveSchool()">OK</button>
         </div>
       </div>
     </div>
@@ -1561,6 +1616,14 @@ function saveWake() {
   state.settings.wakeTime = val;
   save();
   showToast("Heure de lever enregistrée !");
+  render();
+}
+
+function saveSchool() {
+  const val = document.getElementById('school-input').value.trim();
+  state.settings.school = val;
+  save();
+  showToast("Formation enregistrée !");
   render();
 }
 
