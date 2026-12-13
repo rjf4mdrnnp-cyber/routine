@@ -27,7 +27,7 @@
   .wrap{max-width:520px;margin:0 auto;padding:0 16px}
   
   /* RPG HEADER */
-  .rpg-header { background: linear-gradient(135deg, #141A26, #1a2235); border: 1px solid var(--orange); border-radius: 16px; padding: 16px; margin: 16px 0; position: relative; overflow: hidden; cursor: pointer; transition: transform 0.2s;}
+  .rpg-header { background: linear-gradient(135deg, #141A26, #1a2235); border: 1px solid var(--orange); border-radius: 16px; padding: 16px; margin: 16px 0 8px 0; position: relative; overflow: hidden; cursor: pointer; transition: transform 0.2s;}
   .rpg-header:active { transform: scale(0.98); }
   .rpg-header::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: var(--orange); }
   .rpg-title { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--orange-light); font-weight: bold;}
@@ -35,6 +35,13 @@
   .xp-bar-bg { width: 100%; height: 8px; background: #0A0E17; border-radius: 4px; overflow: hidden; margin-bottom: 6px;}
   .xp-bar-fill { height: 100%; background: linear-gradient(90deg, var(--orange), var(--gold)); width: 0%; transition: width 0.5s ease;}
   .xp-text { display: flex; justify-content: space-between; font-size: 11px; color: var(--beige-dim);}
+
+  /* QUESTS CARD */
+  .quest-card { background: linear-gradient(135deg, #1a2235, #141A26); border: 1px solid var(--purple); border-radius: 12px; padding: 12px; margin-bottom: 16px; }
+  .quest-item { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .quest-item:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+  .quest-text { font-size: 13px; font-weight: 500; }
+  .quest-progress { font-size: 11px; color: var(--purple); font-weight: bold; background: rgba(167,139,250,0.2); padding: 2px 6px; border-radius: 4px;}
 
   header{display:flex;align-items:center;justify-content:space-between;padding:8px 0}
   .date-nav button{background:none;border:none;color:var(--beige-dim);font-size:22px;padding:8px;cursor:pointer}
@@ -145,7 +152,7 @@
 <div class="wrap" id="app"></div>
 
 <audio id="bg-audio" loop></audio>
-<button class="music-btn" id="music-toggle" onclick="toggleMusic()" title="Musique de fond">🎵</button>
+<button class="music-btn" id="music-toggle" onclick="openMusicMenu()" title="Musique de fond">🎵</button>
 
 <div class="bottom-nav">
   <button class="nav-item active" onclick="switchTab('today')" id="tab-today">📅<span>Aujourd'hui</span></button>
@@ -274,11 +281,11 @@ function loadState(){
         if (!s.settings.dob) s.settings.dob = '2006-11-08';
         if (!s.settings.wakeTime) s.settings.wakeTime = '07:00';
         if (!s.settings.school) s.settings.school = "";
+        if (!s.settings.music) s.settings.music = { creat: "", focus: "", relax: "" };
+        if (!s.quests) s.quests = {};
         
-        // RÉPARATION DES ANCIENS STREAKS
         for (const code in s.streaks) {
           if (code === 'undefined' || code === 'custom' || code === 'frog_custom') {
-            // On cherche le vrai nom dans l'historique
             let found = false;
             for (const dateKey in s.days) {
               const task = s.days[dateKey].tasks.find(t => t.taskCode === code && t.done);
@@ -312,7 +319,7 @@ function loadState(){
   
   return {
     version: 2,
-    settings: { wake:'07:00', sleepTarget:'23:00', notifInterval: 90, name: 'Megane', dob: '2006-11-08', wakeTime: '07:00', school: "Bachelor 2 Marketing Digital / Business International" },
+    settings: { wake:'07:00', sleepTarget:'23:00', notifInterval: 90, name: 'Megane', dob: '2006-11-08', wakeTime: '07:00', school: "Bachelor 2 Marketing Digital / Business International", music: { creat: "", focus: "", relax: "" } },
     xp: 0,
     streak: { spi: 0, last: null },
     days: {},
@@ -322,6 +329,7 @@ function loadState(){
     energy: {},
     streaks: {},
     skips: {},
+    quests: {},
     active: null,
     lastActivity: Date.now()
   };
@@ -331,6 +339,7 @@ let viewKey = todayKey();
 let tickHandle = null;
 let audioCtx = null;
 let notifInterval = null;
+let currentMusicMode = 'focus';
 
 function save(){ try { localStorage.setItem(STORE, JSON.stringify(state)); } catch(e){ console.warn(e); } }
 function logActivity() { state.lastActivity = Date.now(); save(); }
@@ -422,50 +431,135 @@ function getDay(key){
   return state.days[key];
 }
 
-function toggleMusic() {
-  const audio = document.getElementById('bg-audio');
-  const btn = document.getElementById('music-toggle');
+// --- NOUVEAU : GESTION DES QUÊTES ---
+function getQuests() {
+  const t = todayKey();
+  const w = weekIndex(new Date());
   
-  if (!audio.src || audio.src === window.location.href) {
-    const choice = prompt("Comment veux-tu ajouter de la musique ?\n1. Charger un fichier audio.\n2. Coller un lien internet (URL MP3).");
+  // Initialisation ou réinitialisation
+  if (!state.quests) state.quests = {};
+  if (!state.quests[t]) {
+    const dPool = [
+      { id: 'd1', text: "Manger la grenouille (Priorité)", type: 'frog', target: 1, xp: 50 },
+      { id: 'd2', text: "Faire 15 min de focus", type: 'minutes', target: 15, xp: 30 },
+      { id: 'd3', text: "Terminer 1 tâche créative", type: 'creat', target: 1, xp: 40 }
+    ];
+    state.quests[t] = { daily: JSON.parse(JSON.stringify(dPool[Math.floor(Math.random() * dPool.length)])), dailyProgress: 0, dailyDone: false };
+  }
+  
+  if (!state.quests.week || state.quests.week.w !== w) {
+    const wPool = [
+      { id: 'w1', text: "Accumuler 150 min de focus", type: 'minutes', target: 150, xp: 150 },
+      { id: 'w2', text: "Terminer 5 tâches", type: 'tasks', target: 5, xp: 100 },
+      { id: 'w3', text: "3 séances de Design", type: 'design', target: 3, xp: 120 }
+    ];
+    state.quests.week = { w: w, quest: JSON.parse(JSON.stringify(wPool[Math.floor(Math.random() * wPool.length)])), progress: 0, done: false };
+  }
+  
+  return { daily: state.quests[t], week: state.quests.week };
+}
+
+function updateQuestsOnComplete(task, minutes) {
+  const q = getQuests();
+  
+  // Progression Quotidienne
+  if (!q.daily.dailyDone) {
+    let inc = 0;
+    if (q.daily.daily.type === 'frog' && task.cat === 'ancre') inc = 1;
+    if (q.daily.daily.type === 'minutes') inc = minutes;
+    if (q.daily.daily.type === 'creat' && task.cat === 'créatif') inc = 1;
     
-    if (choice === '1') {
-      const input = document.createElement('input');
-      input.type = 'file';
-      input.accept = 'audio/*';
-      input.onchange = (e) => {
-        const file = e.target.files[0];
-        if (file) {
-          audio.src = URL.createObjectURL(file);
-          audio.play().catch(e => alert("Erreur de lecture."));
-          btn.classList.add('playing');
-          btn.innerHTML = '⏸';
-          showToast("Musique lancée !");
-        }
-      };
-      input.click();
-    } else if (choice === '2') {
-      const url = prompt("Colle le lien de la musique (ex: https://exemple.com/musique.mp3)");
-      if (url) {
-        audio.src = url;
-        audio.play().catch(e => alert("Impossible de lire ce lien."));
-        btn.classList.add('playing');
-        btn.innerHTML = '⏸';
-        showToast("Musique lancée !");
-      }
+    q.daily.dailyProgress += inc;
+    if (q.daily.dailyProgress >= q.daily.daily.target) {
+      q.daily.dailyDone = true;
+      addXP(q.daily.daily.xp, "Quête Quotidienne !");
+      showToast("🏆 Quête Quotidienne réussie !");
     }
+  }
+  
+  // Progression Hebdomadaire
+  if (!q.week.done) {
+    let inc = 0;
+    if (q.week.quest.type === 'minutes') inc = minutes;
+    if (q.week.quest.type === 'tasks') inc = 1;
+    if (q.week.quest.type === 'design' && (task.taskCode === 'design' || task.taskCode === 'designL')) inc = 1;
+    
+    q.week.progress += inc;
+    if (q.week.progress >= q.week.quest.target) {
+      q.week.done = true;
+      addXP(q.week.quest.xp, "Quête Hebdomadaire !");
+      showToast("👑 Quête Hebdomadaire réussie !");
+    }
+  }
+  
+  save();
+}
+
+// --- LECTEUR DE MUSIQUE ---
+function openMusicMenu() {
+  const audio = document.getElementById('bg-audio');
+  const isPlaying = !audio.paused && audio.src;
+  
+  const modal = document.createElement('div');
+  modal.className = 'modal-bg';
+  modal.id = 'music-modal';
+  modal.innerHTML = `
+    <div class="modal">
+      <div class="modal-title">🎵 Ambiances</div>
+      <div class="modal-sub">Choisis une ambiance. Tu peux coller un lien MP3 pour chaque mode.</div>
+      
+      <button class="btn ${currentMusicMode==='creat'?'orange':'ghost'} full" style="text-align:left; padding-left:20px;" onclick="setMusic('creat')">🎨 Créativité (Dessin, DA)</button>
+      <button class="btn ${currentMusicMode==='focus'?'orange':'ghost'} full" style="text-align:left; padding-left:20px;" onclick="setMusic('focus')">🧠 Focus (Études, Godot)</button>
+      <button class="btn ${currentMusicMode==='relax'?'orange':'ghost'} full" style="text-align:left; padding-left:20px;" onclick="setMusic('relax')">☁️ Détente</button>
+      
+      <div style="margin: 16px 0; border-top: 1px solid var(--line); padding-top:16px;">
+        <div class="card-text" style="margin-bottom:8px;">Lien MP3 pour l'ambiance "${currentMusicMode}" :</div>
+        <input type="text" id="music-url" class="custom-input" placeholder="https://..." value="${state.settings.music[currentMusicMode] || ''}">
+        <button class="btn green full" onclick="saveMusicUrl()">Enregistrer le lien</button>
+      </div>
+      
+      ${isPlaying ? `<button class="btn red full" style="background:var(--red); color:white; margin-top:12px;" onclick="stopMusic()">⏸ Arrêter la musique</button>` : ''}
+      <button class="btn ghost full" onclick="document.getElementById('music-modal').remove()">Fermer</button>
+    </div>`;
+  document.body.appendChild(modal);
+}
+
+function setMusic(mode) {
+  currentMusicMode = mode;
+  const audio = document.getElementById('bg-audio');
+  const url = state.settings.music[mode];
+  
+  if (!url) {
+    alert("Aucun lien MP3 pour cette ambiance. Colle un lien ci-dessous !");
+    openMusicMenu();
     return;
   }
-
-  if (audio.paused) {
-    audio.play().catch(e => alert("Erreur de lecture."));
-    btn.classList.add('playing');
-    btn.innerHTML = '⏸';
-  } else {
-    audio.pause();
-    btn.classList.remove('playing');
-    btn.innerHTML = '🎵';
+  
+  if (audio.src !== url) {
+    audio.src = url;
   }
+  audio.play().then(() => {
+    document.getElementById('music-toggle').classList.add('playing');
+    document.getElementById('music-toggle').innerHTML = '⏸';
+    document.getElementById('music-modal').remove();
+    showToast("Ambiance " + mode + " lancée !");
+  }).catch(e => alert("Erreur de lecture. Vérifie le lien MP3."));
+}
+
+function saveMusicUrl() {
+  const url = document.getElementById('music-url').value.trim();
+  state.settings.music[currentMusicMode] = url;
+  save();
+  showToast("Lien enregistré !");
+  document.getElementById('music-modal').remove();
+}
+
+function stopMusic() {
+  const audio = document.getElementById('bg-audio');
+  audio.pause();
+  document.getElementById('music-toggle').classList.remove('playing');
+  document.getElementById('music-toggle').innerHTML = '🎵';
+  document.getElementById('music-modal').remove();
 }
 
 function ensureAudio(){
@@ -510,13 +604,12 @@ function startTask(taskId, minutes){
   if (tickHandle) clearInterval(tickHandle);
   tickHandle = setInterval(tick, 250);
 
+  // Lance la musique auto si dispo
   const day = getDay(viewKey);
   const task = day.tasks.find(t => t.id === taskId);
-  if (task && task.cat === 'créatif') {
-    const audio = document.getElementById('bg-audio');
-    if (audio.paused && !audio.src) {
-       setTimeout(() => { showToast("💡 Astuce : Clique sur 🎵 en bas pour mettre ta musique !"); }, 1500);
-    }
+  if (task && state.settings.music.focus && !document.getElementById('bg-audio').src) {
+      currentMusicMode = 'focus';
+      setMusic('focus');
   }
 }
 function tick(){
@@ -570,6 +663,7 @@ function finishTimer(manual){
         else addXP(20, "Quête accomplie");
         
         checkStreaks(task);
+        updateQuestsOnComplete(task, minutes);
       }
     }
   }
@@ -639,7 +733,6 @@ function checkStreaks(task) {
     state.streaks[code] = { count: 0, last: null, record: 0 };
   }
   
-  // L'IMPORTANT EST ICI : On enregistre TOUJOURS le vrai titre et la vraie icône
   state.streaks[code].title = task.title;
   state.streaks[code].icon = task.icon;
   
@@ -772,6 +865,8 @@ function toggleDone(taskId){
     else addXP(20, "Tâche validée");
     
     checkStreaks(task);
+    updateQuestsOnComplete(task, task.minutes || 0);
+    
     if (task.cat === 'ancre' && viewKey === todayKey()){
       const y = new Date(); y.setDate(y.getDate() - 1);
       const yKey = keyOf(y);
@@ -837,6 +932,8 @@ function saveNote(taskId) {
     else addXP(20, "Tâche validée");
     
     checkStreaks(task);
+    updateQuestsOnComplete(task, mins);
+    
     if (task.cat === 'ancre' && viewKey === todayKey()){
       const y = new Date(); y.setDate(y.getDate() - 1);
       const yKey = keyOf(y);
@@ -885,8 +982,6 @@ function addTask(){
   if (!title) return;
   logActivity();
   const day = getDay(viewKey);
-  
-  // Utilisation d'un ID unique pour cette tâche précise
   const uniqueCode = 'custom_' + Date.now();
   
   day.tasks.push({
@@ -903,8 +998,6 @@ function addFrog(){
   const title = prompt("Quelle est cette priorité absolue pour aujourd'hui " + state.settings.name + " ?");
   if (!title) return;
   const day = getDay(viewKey);
-  
-  // Utilisation d'un ID unique pour cette priorité précise
   const uniqueCode = 'frog_' + Date.now();
   
   day.tasks.push({
@@ -924,26 +1017,76 @@ function setEnergy(level) {
   save(); render();
 }
 
+// --- LE COACH INTELLIGENT (NUDGE V2) ---
 function nudgeMe(){
   logActivity();
   const day = getDay(todayKey());
   const hour = new Date().getHours();
-  const spi = day.tasks.find(t => t.cat === 'ancre' && !t.done && !t.skipped);
+  const energy = state.energy[todayKey()];
   
-  if (spi) {
-    if (hour < 14 || hour >= 20) {
-      openPicker(spi.id);
-      return;
-    }
+  // 1. Vérifier les Grenouilles (Priorités)
+  const spi = day.tasks.find(t => t.cat === 'ancre' && !t.done && !t.skipped);
+  if (spi && (hour < 14 || hour >= 20)) {
+    openPicker(spi.id);
+    return;
   }
   
-  const pending = day.tasks.filter(t => t.type === 'seance' && !t.done && !t.skipped);
-  if (pending.length) {
-    const randomTask = pending[Math.floor(Math.random() * pending.length)];
-    openPicker(randomTask.id);
+  // 2. Tâches en attente
+  let pending = day.tasks.filter(t => t.type === 'seance' && !t.done && !t.skipped);
+  
+  if (pending.length > 0) {
+    let chosen = null;
+    let reason = "";
+    
+    // Si fatiguée, on cherche une tâche courte (<= 15 min)
+    if (energy === 'low') {
+      const shorts = pending.filter(t => t.range && t.range[0] <= 15);
+      if (shorts.length > 0) {
+        chosen = shorts[Math.floor(Math.random() * shorts.length)];
+        reason = "Comme tu es fatiguée, je te propose une petite session courte pour te lancer.";
+      }
+    }
+    
+    // Si on a pas trouvé, on cherche les tâches reportées
+    if (!chosen) {
+      const skippedOnes = pending.filter(t => state.skips[t.taskCode] > 0);
+      if (skippedOnes.length > 0) {
+        chosen = skippedOnes[0];
+        reason = "Tu as reporté cette tâche récemment. On s'en débarrasse maintenant ?";
+      }
+    }
+    
+    // Sinon on prend au hasard
+    if (!chosen) {
+      chosen = pending[Math.floor(Math.random() * pending.length)];
+      reason = "Voici une activité pour avancer aujourd'hui.";
+    }
+    
+    showNudgeModal(chosen, reason);
   } else {
     alert("Tout est fait pour aujourd'hui " + state.settings.name + ". Repose-toi. 🌿");
   }
+}
+
+function showNudgeModal(task, reason) {
+  const modal = document.createElement('div');
+  modal.className = 'modal-bg';
+  modal.id = 'nudge-modal';
+  modal.innerHTML = `
+    <div class="modal">
+      <div style="font-size:40px; margin-bottom:12px;">🧠</div>
+      <div class="modal-title">Suggestion du Coach</div>
+      <div class="modal-sub">${reason}</div>
+      <div class="task" style="text-align:left; margin-bottom:20px;">
+        <div class="task-main">
+          <div class="task-title">${task.icon} ${esc(task.title)}</div>
+          <div class="task-meta">${task.range ? task.range[0]+'–'+task.range[1]+' min' : ''}</div>
+        </div>
+      </div>
+      <button class="btn orange full" onclick="document.getElementById('nudge-modal').remove(); openPicker('${task.id}')">C'est parti !</button>
+      <button class="btn ghost full" onclick="document.getElementById('nudge-modal').remove()">Plus tard</button>
+    </div>`;
+  document.body.appendChild(modal);
 }
 
 function logSleep(type){
@@ -1436,6 +1579,9 @@ function renderToday(app) {
   const waterCount = state.water[viewKey] || 0;
   const moodData = state.mood[viewKey] || { emoji: '', note: '' };
   const energyLevel = state.energy[viewKey] || null;
+  
+  // --- CHARGEMENT DES QUÊTES ---
+  const quests = getQuests();
 
   if (isToday) {
     mainTasks.forEach(t => {
@@ -1483,6 +1629,28 @@ function renderToday(app) {
       <div class="xp-text"><span>${levelData.currentXp} XP</span><span>${levelData.xpNeeded} XP</span></div>
     </div>
   `;
+
+  if (isToday) {
+    html += `
+      <div class="quest-card">
+        <div style="font-size:11px; font-weight:bold; color:var(--purple); margin-bottom:8px; text-transform:uppercase;">📜 Quêtes</div>
+        
+        <div class="quest-item">
+          <div>
+            <div class="quest-text" style="${quests.daily.dailyDone ? 'text-decoration:line-through; color:var(--beige-dim)' : ''}">${quests.daily.daily.text}</div>
+            <div class="quest-progress">${quests.daily.dailyDone ? 'Terminé ! +'+quests.daily.daily.xp+' XP' : quests.daily.dailyProgress + '/' + quests.daily.daily.target}</div>
+          </div>
+        </div>
+
+        <div class="quest-item">
+          <div>
+            <div class="quest-text" style="${quests.week.done ? 'text-decoration:line-through; color:var(--beige-dim)' : ''}">${quests.week.quest.text}</div>
+            <div class="quest-progress">${quests.week.done ? 'Terminé ! +'+quests.week.quest.xp+' XP' : quests.week.progress + '/' + quests.week.quest.target}</div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
 
   html += `
     <header>
@@ -1674,8 +1842,6 @@ function renderReport(app) {
     const s = state.streaks[code];
     if (s.count > 0) {
       hasStreaks = true;
-      
-      // On utilise directement le titre enregistré
       let displayTitle = s.title;
       let displayIcon = s.icon;
       
