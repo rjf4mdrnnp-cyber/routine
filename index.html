@@ -27,7 +27,8 @@
   .wrap{max-width:520px;margin:0 auto;padding:0 16px}
   
   /* RPG HEADER */
-  .rpg-header { background: linear-gradient(135deg, #141A26, #1a2235); border: 1px solid var(--orange); border-radius: 16px; padding: 16px; margin: 16px 0; position: relative; overflow: hidden;}
+  .rpg-header { background: linear-gradient(135deg, #141A26, #1a2235); border: 1px solid var(--orange); border-radius: 16px; padding: 16px; margin: 16px 0; position: relative; overflow: hidden; cursor: pointer; transition: transform 0.2s;}
+  .rpg-header:active { transform: scale(0.98); }
   .rpg-header::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: var(--orange); }
   .rpg-title { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--orange-light); font-weight: bold;}
   .rpg-name { font-size: 20px; font-weight: bold; margin: 2px 0 8px 0; color: var(--beige);}
@@ -219,19 +220,18 @@ function calculateAge(dobString) {
   return age;
 }
 
-// --- RPG LOGIC ---
-const XP_PER_LEVEL_BASE = 200;
+// --- RPG LOGIC (ÉQUILIBRÉE) ---
 const TITLES = ["Invocatrice Novice", "Invocatrice Créative", "Stratège Digitale", "Architecte de Mondes", "Maîtresse du Temps", "Légende Vivante"];
 
 function getLevelData(xp) {
   let level = 1;
-  let xpNeeded = XP_PER_LEVEL_BASE;
+  let xpNeeded = 500; // Niveau 1 -> 2 demande 500 XP
   let currentXp = xp;
   
   while (currentXp >= xpNeeded) {
     currentXp -= xpNeeded;
     level++;
-    xpNeeded = XP_PER_LEVEL_BASE + (level * 100); // Progression
+    xpNeeded = 500 + (level * 250); // Niveau 2 -> 3 demande 750, etc.
   }
   
   let titleIndex = Math.min(Math.floor((level - 1) / 3), TITLES.length - 1);
@@ -249,10 +249,20 @@ function loadState(){
       // MIGRATION v1 -> v2
       if (s.version === 1) {
         s.version = 2;
-        s.xp = 0;
         s.settings.school = "Bachelor 2 Marketing Digital / Business International";
         if (!s.skips) s.skips = {};
         if (!s.streaks) s.streaks = {};
+        s.xp = 0;
+        // CALCUL RÉTROACTIF DE L'XP
+        for (const dateKey in s.days) {
+          s.days[dateKey].tasks.forEach(t => {
+            if (t.done) {
+              s.xp += 20;
+              if (t.cat === 'ancre') s.xp += 30; // Total 50
+            }
+            if (t.minutes) s.xp += t.minutes; // 1 XP par minute
+          });
+        }
       }
       if (s.version === 2) {
         if (!s.sleep) s.sleep = {};
@@ -269,6 +279,8 @@ function loadState(){
       }
     }
   } catch(e){ console.warn(e); }
+  
+  // NOUVEAU STATE VIERGE
   return {
     version: 2,
     settings: { wake:'07:00', sleepTarget:'23:00', notifInterval: 90, name: 'Megane', dob: '2006-11-08', wakeTime: '07:00', school: "Bachelor 2 Marketing Digital / Business International" },
@@ -294,6 +306,7 @@ let notifInterval = null;
 function save(){ try { localStorage.setItem(STORE, JSON.stringify(state)); } catch(e){ console.warn(e); } }
 function logActivity() { state.lastActivity = Date.now(); save(); }
 
+// Ajout de XP avec affichage du gain
 function addXP(amount, reason) {
   state.xp += amount;
   save();
@@ -319,6 +332,30 @@ function showLevelUpModal(level, title) {
       <div class="modal-sub" style="color:var(--beige); font-size:18px; font-weight:bold; margin-top:12px;">Niveau ${level} atteint</div>
       <div class="card-text" style="margin-bottom:24px;">Félicitations ${state.settings.name} ! Tu es maintenant <strong>${title}</strong>. Ton investissement porte ses fruits.</div>
       <button class="btn orange full" onclick="document.getElementById('levelup-modal').remove()">Continuer l'aventure</button>
+    </div>`;
+  document.body.appendChild(modal);
+}
+
+function showXPInfoModal() {
+  const levelData = getLevelData(state.xp);
+  const modal = document.createElement('div');
+  modal.className = 'modal-bg';
+  modal.id = 'xp-info-modal';
+  modal.innerHTML = `
+    <div class="modal">
+      <div style="font-size:40px; margin-bottom:12px;">✨</div>
+      <div class="modal-title">À quoi servent les XP ?</div>
+      <div class="card-text" style="text-align:left; margin: 16px 0;">
+        Les XP (Points d'Expérience) récompensent chaque effort que tu fournis, peu importe sa taille :
+        <ul style="padding-left:20px; margin-top:8px; margin-bottom:16px;">
+          <li>1 minute de focus = 1 XP</li>
+          <li>1 tâche normale terminée = 20 XP</li>
+          <li>1 priorité (Grenouille) mangée = 50 XP</li>
+        </ul>
+        Ils te permettent de changer de <strong>Titre</strong>. Tu es actuellement <strong>${levelData.title}</strong>.<br>
+        Continue à accumuler de l'XP pour débloquer les titres suivants comme "Stratège Digitale" ou "Maîtresse du Temps" !
+      </div>
+      <button class="btn orange full" onclick="document.getElementById('xp-info-modal').remove()">J'ai compris</button>
     </div>`;
   document.body.appendChild(modal);
 }
@@ -356,6 +393,7 @@ function getDay(key){
   return state.days[key];
 }
 
+// MUSIQUE
 function toggleMusic() {
   const audio = document.getElementById('bg-audio');
   const btn = document.getElementById('music-toggle');
@@ -496,14 +534,14 @@ function finishTimer(manual){
       });
       task.minutes += minutes;
       
-      // XP POUR LE TEMPS
-      addXP(minutes * 2, "Temps de focus");
+      // XP POUR LE TEMPS (1 XP / MIN)
+      addXP(minutes, "Temps de focus");
 
       if (minutes >= targetMin * 0.8) {
         task.done = true;
         // XP POUR LA TÂCHE TERMINÉE
-        if (task.cat === 'ancre') addXP(100, "Grenouille mangée !");
-        else addXP(50, "Quête accomplie");
+        if (task.cat === 'ancre') addXP(50, "Grenouille mangée !");
+        else addXP(20, "Quête accomplie");
         
         checkStreaks(task);
       }
@@ -607,8 +645,8 @@ function toggleDone(taskId){
     promptNote(task);
   } else {
     task.done = true;
-    if (task.cat === 'ancre') addXP(100, "Grenouille mangée !");
-    else addXP(50, "Tâche validée");
+    if (task.cat === 'ancre') addXP(50, "Grenouille mangée !");
+    else addXP(20, "Tâche validée");
     
     checkStreaks(task);
     if (task.cat === 'ancre' && viewKey === todayKey()){
@@ -671,9 +709,9 @@ function saveNote(taskId) {
     task.minutes = mins;
     task.done = true;
     
-    if (mins > 0) addXP(mins * 2, "Temps de focus");
-    if (task.cat === 'ancre') addXP(100, "Grenouille mangée !");
-    else addXP(50, "Tâche validée");
+    if (mins > 0) addXP(mins, "Temps de focus");
+    if (task.cat === 'ancre') addXP(50, "Grenouille mangée !");
+    else addXP(20, "Tâche validée");
     
     checkStreaks(task);
     if (task.cat === 'ancre' && viewKey === todayKey()){
@@ -864,8 +902,17 @@ function importData(event) {
         state = data;
         if(state.version === 1) {
             state.version = 2; 
-            state.xp = 0;
             state.settings.school = "Bachelor 2 Marketing Digital / Business International";
+            state.xp = 0;
+            for (const dateKey in state.days) {
+              state.days[dateKey].tasks.forEach(t => {
+                if (t.done) {
+                  state.xp += 20;
+                  if (t.cat === 'ancre') state.xp += 30;
+                }
+                if (t.minutes) state.xp += t.minutes;
+              });
+            }
         }
         save();
         alert("Données importées avec succès ! L'application va se recharger.");
@@ -907,7 +954,6 @@ function getSmartAdvice() {
 
   let analysis = "";
   
-  // Analyse de la journée en cours
   if (doneCount > 0 && doneCount < mainTasks.length && hour >= 14 && hour < 18) {
     analysis = `Tu as déjà accompli ${doneCount} quête(s) sur ${mainTasks.length} aujourd'hui ${name}. C'est un bon rythme, continue !`;
   } else if (doneCount === mainTasks.length && mainTasks.length > 0) {
@@ -1294,7 +1340,7 @@ function renderToday(app) {
 
   // RPG HEADER
   html += `
-    <div class="rpg-header">
+    <div class="rpg-header" onclick="showXPInfoModal()">
       <div class="rpg-title">${levelData.title}</div>
       <div class="rpg-name">Niveau ${levelData.level} · ${state.settings.name}</div>
       <div class="xp-bar-bg"><div class="xp-bar-fill" style="width:${(levelData.currentXp / levelData.xpNeeded) * 100}%"></div></div>
