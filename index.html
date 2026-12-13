@@ -123,7 +123,7 @@
   .custom-input:focus{border-color:var(--orange);}
   
   .bottom-nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 0 calc(10px + env(safe-area-inset-bottom));z-index:60;}
-  .nav-item{background:none;border:none;color:var(--beige-dim);font-size:20px;display:flex;flex-direction:column;align-items:center;cursor:pointer;font-family:inherit;}
+  .nav-item{background:none;border:none;color:var(--beige-dim);font-size:20px;display:flex;flex-direction:column;align-items:center;cursor:pointer;font-family:inherit; width:25%;}
   .nav-item span{font-size:10px;margin-top:2px;font-weight:600;}
   .nav-item.active{color:var(--orange);}
 
@@ -145,6 +145,11 @@
   #toast.show { transform: translateX(-50%) translateY(0); }
 
   .badge { display: inline-block; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: bold; margin-left: 6px; background: var(--orange); color: #0A0E17; vertical-align: middle;}
+
+  .stat-bar-container { margin-bottom: 12px; }
+  .stat-bar-label { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; }
+  .stat-bar-bg { width: 100%; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .stat-bar-fill { height: 100%; background: var(--orange); border-radius: 4px; }
 </style>
 </head>
 <body>
@@ -157,6 +162,7 @@
 <div class="bottom-nav">
   <button class="nav-item active" onclick="switchTab('today')" id="tab-today">📅<span>Aujourd'hui</span></button>
   <button class="nav-item" onclick="switchTab('report')" id="tab-report">📊<span>Bilan</span></button>
+  <button class="nav-item" onclick="switchTab('victories')" id="tab-victories">🏆<span>Victoires</span></button>
   <button class="nav-item" onclick="switchTab('settings')" id="tab-settings">⚙️<span>Réglages</span></button>
 </div>
 <script>
@@ -275,6 +281,7 @@ function loadState(){
         if (!s.water) s.water = {};
         if (!s.mood) s.mood = {};
         if (!s.energy) s.energy = {};
+        if (!s.victories) s.victories = [];
         if (!s.lastActivity) s.lastActivity = Date.now();
         if (!s.settings.notifInterval) s.settings.notifInterval = 90;
         if (!s.settings.name) s.settings.name = 'Megane';
@@ -330,6 +337,7 @@ function loadState(){
     streaks: {},
     skips: {},
     quests: {},
+    victories: [],
     active: null,
     lastActivity: Date.now()
   };
@@ -344,6 +352,16 @@ let currentMusicMode = 'focus';
 function save(){ try { localStorage.setItem(STORE, JSON.stringify(state)); } catch(e){ console.warn(e); } }
 function logActivity() { state.lastActivity = Date.now(); save(); }
 
+function addVictory(title, desc, icon) {
+  state.victories.unshift({
+    date: todayKey(),
+    title: title,
+    desc: desc,
+    icon: icon || '🏆'
+  });
+  save();
+}
+
 function addXP(amount, reason) {
   state.xp += amount;
   save();
@@ -353,6 +371,7 @@ function addXP(amount, reason) {
   
   if (newLevelData.level > oldLevel) {
     showLevelUpModal(newLevelData.level, newLevelData.title);
+    addVictory("Niveau " + newLevelData.level + " atteint !", "Tu es maintenant " + newLevelData.title, "⭐");
   } else {
     showToast(`+${amount} XP (${reason})`);
   }
@@ -431,12 +450,11 @@ function getDay(key){
   return state.days[key];
 }
 
-// --- NOUVEAU : GESTION DES QUÊTES ---
+// --- GESTION DES QUÊTES ---
 function getQuests() {
   const t = todayKey();
   const w = weekIndex(new Date());
   
-  // Initialisation ou réinitialisation
   if (!state.quests) state.quests = {};
   if (!state.quests[t]) {
     const dPool = [
@@ -462,7 +480,6 @@ function getQuests() {
 function updateQuestsOnComplete(task, minutes) {
   const q = getQuests();
   
-  // Progression Quotidienne
   if (!q.daily.dailyDone) {
     let inc = 0;
     if (q.daily.daily.type === 'frog' && task.cat === 'ancre') inc = 1;
@@ -474,10 +491,10 @@ function updateQuestsOnComplete(task, minutes) {
       q.daily.dailyDone = true;
       addXP(q.daily.daily.xp, "Quête Quotidienne !");
       showToast("🏆 Quête Quotidienne réussie !");
+      addVictory("Quête Quotidienne réussie", q.daily.daily.text, "📜");
     }
   }
   
-  // Progression Hebdomadaire
   if (!q.week.done) {
     let inc = 0;
     if (q.week.quest.type === 'minutes') inc = minutes;
@@ -489,6 +506,7 @@ function updateQuestsOnComplete(task, minutes) {
       q.week.done = true;
       addXP(q.week.quest.xp, "Quête Hebdomadaire !");
       showToast("👑 Quête Hebdomadaire réussie !");
+      addVictory("Quête Hebdomadaire réussie", q.week.quest.text, "👑");
     }
   }
   
@@ -604,7 +622,6 @@ function startTask(taskId, minutes){
   if (tickHandle) clearInterval(tickHandle);
   tickHandle = setInterval(tick, 250);
 
-  // Lance la musique auto si dispo
   const day = getDay(viewKey);
   const task = day.tasks.find(t => t.id === taskId);
   if (task && state.settings.music.focus && !document.getElementById('bg-audio').src) {
@@ -776,6 +793,7 @@ function checkStreaks(task) {
           <button class="btn orange full" onclick="document.getElementById('streak-modal').remove()">Continuer</button>
         </div>`;
       document.body.appendChild(modal);
+      addVictory("Série de " + count + " jours", task.title, "🔥");
     }, 1000);
   }
 }
@@ -1017,28 +1035,24 @@ function setEnergy(level) {
   save(); render();
 }
 
-// --- LE COACH INTELLIGENT (NUDGE V2) ---
 function nudgeMe(){
   logActivity();
   const day = getDay(todayKey());
   const hour = new Date().getHours();
   const energy = state.energy[todayKey()];
   
-  // 1. Vérifier les Grenouilles (Priorités)
   const spi = day.tasks.find(t => t.cat === 'ancre' && !t.done && !t.skipped);
   if (spi && (hour < 14 || hour >= 20)) {
     openPicker(spi.id);
     return;
   }
   
-  // 2. Tâches en attente
   let pending = day.tasks.filter(t => t.type === 'seance' && !t.done && !t.skipped);
   
   if (pending.length > 0) {
     let chosen = null;
     let reason = "";
     
-    // Si fatiguée, on cherche une tâche courte (<= 15 min)
     if (energy === 'low') {
       const shorts = pending.filter(t => t.range && t.range[0] <= 15);
       if (shorts.length > 0) {
@@ -1047,7 +1061,6 @@ function nudgeMe(){
       }
     }
     
-    // Si on a pas trouvé, on cherche les tâches reportées
     if (!chosen) {
       const skippedOnes = pending.filter(t => state.skips[t.taskCode] > 0);
       if (skippedOnes.length > 0) {
@@ -1056,7 +1069,6 @@ function nudgeMe(){
       }
     }
     
-    // Sinon on prend au hasard
     if (!chosen) {
       chosen = pending[Math.floor(Math.random() * pending.length)];
       reason = "Voici une activité pour avancer aujourd'hui.";
@@ -1289,6 +1301,80 @@ function getWeeklyStats() {
     }
   }
   return { totalMin, doneCount, missedCount };
+}
+
+// --- NOUVEAU : STATISTIQUES PAR DOMAINE ---
+function getDomainStats() {
+  const today = new Date();
+  let domainMap = {};
+  
+  for (let i = 0; i <= 6; i++) {
+    const d = new Date(today);
+    d.setDate(today.getDate() - i);
+    const k = keyOf(d);
+    if (state.days[k]) {
+      state.days[k].tasks.forEach(t => {
+        if (t.minutes > 0) {
+          const code = t.taskCode;
+          if (!domainMap[code]) {
+            domainMap[code] = { title: t.title, icon: t.icon, minutes: 0 };
+          }
+          domainMap[code].minutes += t.minutes;
+        }
+      });
+    }
+  }
+  
+  let arr = Object.values(domainMap).filter(d => d.minutes > 0);
+  arr.sort((a,b) => b.minutes - a.minutes);
+  
+  let max = arr.length > 0 ? arr[0].minutes : 1;
+  return { list: arr, max: max };
+}
+
+// --- NOUVEAU : BILAN REFLEXIF ---
+function getReflectiveReview() {
+  const today = new Date();
+  const dayOfWeek = today.getDay(); 
+  if (dayOfWeek !== 6 && dayOfWeek !== 0) return null; // Seulement Sam et Dim
+  
+  let mostDone = {};
+  let mostSkipped = {};
+  
+  for (let i = 1; i <= 6; i++) {
+    const d = new Date(today);
+    d.setDate(today.getDate() - i);
+    const k = keyOf(d);
+    if (state.days[k]) {
+      state.days[k].tasks.forEach(t => {
+        if (t.done) {
+          mostDone[t.title] = (mostDone[t.title] || 0) + 1;
+        }
+        if (t.skipped) {
+          mostSkipped[t.title] = (mostSkipped[t.title] || 0) + 1;
+        }
+      });
+    }
+  }
+  
+  let bestTask = Object.keys(mostDone).sort((a,b) => mostDone[b] - mostDone[a])[0];
+  let worstTask = Object.keys(mostSkipped).sort((a,b) => mostSkipped[b] - mostSkipped[a])[0];
+  
+  if (!bestTask) bestTask = "tes activités";
+  if (!worstTask) worstTask = "certaines tâches";
+  
+  let advice = "";
+  if (worstTask !== "certaines tâches") {
+    advice = `La semaine prochaine, essaie de faire "${worstTask}" le matin, quand tu as plus d'énergie.`;
+  } else {
+    advice = "Continue sur cette belle lancée, tu gères !";
+  }
+  
+  return {
+    success: `Tu as été très régulière sur "${bestTask}" cette semaine.`,
+    difficulty: `J'ai remarqué que tu avais tendance à éviter "${worstTask}".`,
+    advice: advice
+  };
 }
 
 function rattraperTask(sourceTask) {
@@ -1542,6 +1628,8 @@ function render() {
     renderToday(app);
   } else if (currentTab === 'report') {
     renderReport(app);
+  } else if (currentTab === 'victories') {
+    renderVictories(app);
   } else {
     renderSettings(app);
   }
@@ -1580,7 +1668,6 @@ function renderToday(app) {
   const moodData = state.mood[viewKey] || { emoji: '', note: '' };
   const energyLevel = state.energy[viewKey] || null;
   
-  // --- CHARGEMENT DES QUÊTES ---
   const quests = getQuests();
 
   if (isToday) {
@@ -1830,6 +1917,8 @@ function renderToday(app) {
 function renderReport(app) {
   const weeklyStats = getWeeklyStats();
   const missed = getMissedTasksThisWeek();
+  const domainStats = getDomainStats();
+  const review = getReflectiveReview();
   
   const day = getDay(todayKey());
   const todayTasks = day.tasks.filter(t => t.type !== 'bonus');
@@ -1855,9 +1944,36 @@ function renderReport(app) {
     }
   }
   
+  let statsHtml = '';
+  domainStats.list.forEach(d => {
+    const pct = Math.round((d.minutes / domainStats.max) * 100);
+    statsHtml += `
+      <div class="stat-bar-container">
+        <div class="stat-bar-label"><span>${d.icon} ${esc(d.title)}</span><span style="color:var(--orange); font-weight:bold;">${d.minutes} min</span></div>
+        <div class="stat-bar-bg"><div class="stat-bar-fill" style="width:${pct}%"></div></div>
+      </div>
+    `;
+  });
+
+  let reviewHtml = '';
+  if (review) {
+    reviewHtml = `
+      <div class="section" style="margin-top:32px;">
+        <div class="section-title">🧠 Bilan Réflexif du Week-end</div>
+        <div class="card" style="border-left: 4px solid var(--purple);">
+          <div class="card-text" style="margin-bottom:8px;"><strong>🏆 Ta réussite :</strong> ${review.success}</div>
+          <div class="card-text" style="margin-bottom:8px;"><strong>🚧 Ta difficulté :</strong> ${review.difficulty}</div>
+          <div class="card-text"><strong>💡 Conseil :</strong> ${review.advice}</div>
+        </div>
+      </div>
+    `;
+  }
+  
   app.innerHTML = `
     <header><div class="date-title"><div class="day">📊 Bilans</div><div class="sub">Aujourd'hui & Cette semaine</div></div></header>
     
+    ${reviewHtml}
+
     <div class="section-title">Aujourd'hui</div>
     <div class="stats-card" style="flex-direction:column; gap:16px; padding:20px; border-color:var(--orange);">
       <div style="display:flex; justify-content:space-around; width:100%;">
@@ -1866,7 +1982,12 @@ function renderReport(app) {
       </div>
     </div>
 
-    <div class="section-title" style="margin-top:32px;">Cette semaine (7 derniers jours)</div>
+    <div class="section-title" style="margin-top:32px;">Statistiques par Domaine (7j)</div>
+    <div class="card">
+      ${domainStats.list.length === 0 ? '<div class="card-text">Aucune donnée pour l\'instant.</div>' : statsHtml}
+    </div>
+
+    <div class="section-title" style="margin-top:32px;">Cette semaine</div>
     <div class="stats-card" style="flex-direction:column; gap:16px; padding:20px;">
       <div style="display:flex; justify-content:space-around; width:100%;">
         <div class="stat-item"><div class="stat-val">${weeklyStats.totalMin} min</div><div class="stat-label">Temps total</div></div>
@@ -1895,6 +2016,44 @@ function renderReport(app) {
       }
     </div>
   `;
+}
+
+function renderVictories(app) {
+  let listHtml = '';
+  if (!state.victories || state.victories.length === 0) {
+    listHtml = '<div class="card-text" style="padding:16px;">Ton musée est vide pour l\'instant. Accomplis une quête, mange une grenouille ou atteins un nouveau niveau !</div>';
+  } else {
+    state.victories.forEach(v => {
+      listHtml += `
+        <div class="task" style="margin-bottom:8px; align-items:center;">
+          <div style="font-size:24px; margin-right:12px;">${v.icon}</div>
+          <div class="task-main">
+            <div class="task-title">${esc(v.title)}</div>
+            <div class="task-meta">${esc(v.desc)} · ${v.date}</div>
+          </div>
+        </div>
+      `;
+    });
+  }
+
+  app.innerHTML = `
+    <header><div class="date-title"><div class="day">🏆 Musée des Victoires</div><div class="sub">Tes plus beaux exploits</div></div></header>
+    
+    <div style="margin-top:16px; margin-bottom:24px;">
+      <button class="btn orange full" onclick="promptNewVictory()">+ Ajouter une victoire manuellement</button>
+    </div>
+
+    ${listHtml}
+  `;
+}
+
+function promptNewVictory() {
+  const title = prompt("Quel est le titre de ta victoire ? (ex: J'ai fini mon croquis)");
+  if (!title) return;
+  const desc = prompt("Une petite description ? (ex: Le design du personnage principal)") || "";
+  addVictory(title, desc, "⭐");
+  render();
+  showToast("Victoire ajoutée !");
 }
 
 function renderSettings(app) {
