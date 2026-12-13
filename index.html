@@ -5,126 +5,160 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#0f0f1a">
-<title>Routine</title>
+<meta name="theme-color" content="#0A0E17">
+<title>Routine de Megane</title>
 <style>
+  /* RÈGLE 60-30-10 */
   :root{
-    --bg:#0f0f1a; --card:#1a1a2e; --card2:#22223a; --line:#2d2d4a;
-    --text:#e8e8f0; --dim:#8a8aa0; --green:#4ade80; --amber:#fbbf24;
-    --red:#f87171; --blue:#60a5fa; --purple:#a78bfa; --pink:#f472b6;
+    /* 60% Bleu Nuit (Fond) */
+    --bg: #0A0E17; 
+    --card: #141A26; 
+    --line: #1F2937;
+    
+    /* 30% Beige/Orange (Textes et Boutons) */
+    --beige: #F3E5D8;
+    --beige-dim: #A69C92;
+    --orange: #FF8A00;
+    --orange-light: #FFB347;
+    
+    /* 10% Vert Menthe (Succès) */
+    --green: #34D399; 
+    --green-bg: rgba(52, 211, 153, 0.1);
+    
+    --red: #F87171;
+    --purple: #A78BFA;
+    --pink: #F472B6;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0}
   body{
-    background:var(--bg); color:var(--text);
+    background:var(--bg); color:var(--beige);
     font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
     padding:env(safe-area-inset-top) 0 calc(env(safe-area-inset-bottom) + 80px);
     -webkit-font-smoothing:antialiased; min-height:100vh;
   }
   .wrap{max-width:520px;margin:0 auto;padding:0 16px}
   header{display:flex;align-items:center;justify-content:space-between;padding:16px 0 8px}
-  .date-nav button{background:none;border:none;color:var(--dim);font-size:22px;padding:8px;cursor:pointer}
-  .date-nav button:active{color:var(--text)}
+  .date-nav button{background:none;border:none;color:var(--beige-dim);font-size:22px;padding:8px;cursor:pointer}
+  .date-nav button:active{color:var(--beige)}
   .date-title{text-align:center;flex:1}
   .date-title .day{font-size:18px;font-weight:600;text-transform:capitalize}
-  .date-title .sub{font-size:12px;color:var(--dim);margin-top:2px}
+  .date-title .sub{font-size:12px;color:var(--beige-dim);margin-top:2px}
   
   .card{background:var(--card);border-radius:16px;padding:16px;margin:12px 0;border:1px solid var(--line)}
-  .card-title{font-size:14px;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:6px;}
-  .card-text{font-size:13px;color:var(--dim);line-height:1.4;}
+  .card-title{font-size:14px;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:6px;color:var(--orange-light);}
+  .card-text{font-size:13px;color:var(--beige-dim);line-height:1.4;}
   
-  .frog{background:linear-gradient(135deg,#3a2a1a,#2a1f14);border:1px solid #5a4a2a;border-radius:16px;padding:16px;margin:12px 0;animation:frogPulse 2.5s infinite}
+  .frog{background:linear-gradient(135deg,#2a1f14,#1a1410);border:1px solid #4a3a2a;border-radius:16px;padding:16px;margin:12px 0;animation:frogPulse 2.5s infinite}
   .frog.late{background:linear-gradient(135deg,#3a1a1a,#2a1414);border-color:#5a2a2a;animation:none}
-  @keyframes frogPulse{0%,100%{border-color:#5a4a2a}50%{border-color:#9a7a3a}}
+  @keyframes frogPulse{0%,100%{border-color:#4a3a2a}50%{border-color:var(--orange)}}
   .frog-row{display:flex;gap:12px;align-items:flex-start}
   .frog-icon{font-size:28px;line-height:1}
-  .frog-title{font-weight:600;font-size:15px}
-  .frog-sub{font-size:13px;color:var(--dim);margin-top:2px}
+  .frog-title{font-weight:600;font-size:15px;color:var(--beige);}
+  .frog-sub{font-size:13px;color:var(--beige-dim);margin-top:2px}
   .frog-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
   
-  .btn{border:none;border-radius:10px;padding:10px 14px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;display:inline-block;text-align:center;}
-  .btn.green{background:var(--green);color:#0a2a14}
-  .btn.ghost{background:var(--card2);color:var(--text)}
-  .btn.blue{background:var(--blue);color:#0a1a2a}
+  .btn{border:none;border-radius:10px;padding:10px 14px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;display:inline-block;text-align:center;transition:all .2s;}
+  .btn.green{background:var(--green);color:#0A0E17;}
+  .btn.orange{background:var(--orange);color:#0A0E17;}
+  .btn.ghost{background:var(--line);color:var(--beige)}
+  .btn.blue{background:#3B82F6;color:#fff}
   .btn.purple{background:var(--purple);color:#fff}
   .btn.full{width:100%;margin-top:8px;}
   
   .progress-wrap{margin:16px 0 8px}
-  .progress-label{display:flex;justify-content:space-between;font-size:12px;color:var(--dim);margin-bottom:6px}
-  .progress-bar{height:6px;background:var(--card2);border-radius:3px;overflow:hidden}
-  .progress-bar>div{height:100%;background:var(--green);border-radius:3px;transition:width .3s}
+  .progress-label{display:flex;justify-content:space-between;font-size:12px;color:var(--beige-dim);margin-bottom:6px}
+  .progress-bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+  .progress-bar>div{height:100%;background:var(--orange);border-radius:3px;transition:width .3s}
   
   .stats-card{display:flex;justify-content:space-between;align-items:center;background:var(--card);border-radius:12px;padding:14px;margin:12px 0;border:1px solid var(--line);}
-  .stat-item{text-align:center;width:33%;}
-  .stat-val{font-size:18px;font-weight:700;color:var(--green)}
-  .stat-label{font-size:11px;color:var(--dim);text-transform:uppercase;margin-top:2px}
+  .stat-item{text-align:center;width:50%;}
+  .stat-val{font-size:18px;font-weight:700;color:var(--orange-light)}
+  .stat-label{font-size:11px;color:var(--beige-dim);text-transform:uppercase;margin-top:2px}
   
   .section{margin:20px 0}
-  .section-title{font-size:11px;font-weight:700;letter-spacing:1.5px;color:var(--dim);text-transform:uppercase;margin-bottom:8px;padding-left:4px}
-  .task{display:flex;align-items:flex-start;gap:12px;background:var(--card);border-radius:12px;padding:12px 14px;margin-bottom:8px;transition:opacity .2s}
-  .task.done{opacity:.75}
-  .task.active{outline:2px solid var(--green)}
+  .section-title{font-size:11px;font-weight:700;letter-spacing:1.5px;color:var(--beige-dim);text-transform:uppercase;margin-bottom:8px;padding-left:4px}
+  .task{display:flex;align-items:flex-start;gap:12px;background:var(--card);border-radius:12px;padding:12px 14px;margin-bottom:8px;transition:opacity .2s;border-left:3px solid transparent;}
+  .task.done{opacity:.6; border-left-color:var(--green);}
+  .task.skipped{opacity:.4; border-left-color:var(--beige-dim);}
+  .task.active{outline:2px solid var(--orange)}
   .task-check{width:24px;height:24px;border-radius:8px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer;font-size:14px;color:var(--green);font-weight:700;margin-top:2px;}
-  .task.done .task-check{background:var(--green);border-color:var(--green);color:#0a2a14}
+  .task.done .task-check{background:var(--green);border-color:var(--green);color:#0A0E17}
   .task-main{flex:1;min-width:0}
-  .task-title{font-size:15px;font-weight:500}
-  .task.done .task-title{text-decoration:line-through; color:var(--dim);}
-  .task-meta{font-size:12px;color:var(--dim);margin-top:2px}
-  .task-note{font-size:12px;color:var(--blue);margin-top:6px;font-style:italic;background:rgba(96,165,250,0.1);padding:6px 8px;border-radius:6px;}
+  .task-title{font-size:15px;font-weight:500;color:var(--beige);}
+  .task.done .task-title{text-decoration:line-through; color:var(--beige-dim);}
+  .task-meta{font-size:12px;color:var(--beige-dim);margin-top:2px}
+  .task-note{font-size:12px;color:var(--orange-light);margin-top:6px;font-style:italic;background:rgba(255,138,0,0.1);padding:6px 8px;border-radius:6px;}
   .measured{color:var(--green)}
-  .declared{color:var(--amber)}
-  .task-btn{background:var(--card2);border:none;color:var(--text);width:36px;height:36px;border-radius:10px;font-size:14px;cursor:pointer;flex-shrink:0}
-  .task-btn:active{background:var(--green);color:#0a2a14}
+  .declared{color:var(--orange)}
   
-  .timer-bar{position:fixed;bottom:60px;left:0;right:0;background:var(--card);border-top:1px solid var(--line);padding:14px 16px;z-index:50}
+  .task-btns { display:flex; gap:4px; }
+  .task-btn{background:var(--line);border:none;color:var(--beige);width:36px;height:36px;border-radius:10px;font-size:14px;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;}
+  .task-btn:active{background:var(--orange);color:#0A0E17}
+  .task-btn.skip { font-size: 11px; font-weight: bold; color: var(--beige-dim); }
+  
+  .timer-bar{position:fixed;bottom:60px;left:0;right:0;background:var(--card);border-top:1px solid var(--orange);padding:14px 16px;z-index:50;box-shadow:0 -4px 12px rgba(0,0,0,0.3);}
   .timer-inner{max-width:520px;margin:0 auto;display:flex;align-items:center;gap:14px}
   .timer-info{flex:1;min-width:0}
-  .timer-task{font-size:13px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .timer-clock{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
-  .timer-clock.warn{color:var(--amber)}
+  .timer-task{font-size:13px;color:var(--beige-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .timer-clock{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1;color:var(--orange-light);}
+  .timer-clock.warn{color:var(--red)}
   .timer-actions{display:flex;gap:8px}
-  .timer-btn{width:44px;height:44px;border-radius:12px;border:none;background:var(--card2);color:var(--text);font-size:16px;cursor:pointer}
+  .timer-btn{width:44px;height:44px;border-radius:12px;border:none;background:var(--line);color:var(--beige);font-size:16px;cursor:pointer}
   .timer-btn:active{background:var(--line)}
-  .timer-btn.stop{background:var(--red);color:#fff}
+  .timer-btn.stop{background:var(--green);color:#0A0E17;font-weight:bold;}
   
-  .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:100;display:flex;align-items:flex-end;justify-content:center;padding:16px}
-  .modal{background:var(--card);border-radius:20px;padding:20px;width:100%;max-width:520px;animation:up .2s ease}
+  .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:100;display:flex;align-items:flex-end;justify-content:center;padding:16px}
+  .modal{background:var(--card);border-radius:20px;padding:20px;width:100%;max-width:520px;animation:up .2s ease;border:1px solid var(--line);}
   @keyframes up{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
-  .modal-title{font-size:16px;font-weight:600;margin-bottom:4px}
-  .modal-sub{font-size:13px;color:var(--dim);margin-bottom:16px}
+  .modal-title{font-size:16px;font-weight:600;margin-bottom:4px;color:var(--beige);}
+  .modal-sub{font-size:13px;color:var(--beige-dim);margin-bottom:16px}
   .dur-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
-  .dur-btn{background:var(--card2);border:none;color:var(--text);padding:14px 0;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit}
-  .dur-btn:active{background:var(--green);color:#0a2a14}
-  .custom-input{width:100%;background:var(--card2);border:1px solid var(--line);color:var(--text);padding:12px;border-radius:12px;font-size:15px;margin-bottom:12px;font-family:inherit;outline:none;}
-  .modal-cancel{width:100%;background:none;border:none;color:var(--dim);padding:12px;font-size:14px;cursor:pointer;font-family:inherit}
+  .dur-btn{background:var(--line);border:none;color:var(--beige);padding:14px 0;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit}
+  .dur-btn:active{background:var(--orange);color:#0A0E17}
+  .custom-input{width:100%;background:var(--line);border:1px solid var(--line);color:var(--beige);padding:12px;border-radius:12px;font-size:15px;margin-bottom:12px;font-family:inherit;outline:none;}
+  .custom-input:focus{border-color:var(--orange);}
+  .modal-cancel{width:100%;background:none;border:none;color:var(--beige-dim);padding:12px;font-size:14px;cursor:pointer;font-family:inherit}
   
   .add-row{display:flex;gap:8px;margin-top:8px}
-  .add-row input{flex:1;background:var(--card);border:1px solid var(--line);color:var(--text);padding:12px;border-radius:10px;font-size:14px;font-family:inherit;outline:none;min-width:0}
+  .add-row input{flex:1;background:var(--card);border:1px solid var(--line);color:var(--beige);padding:12px;border-radius:10px;font-size:14px;font-family:inherit;outline:none;min-width:0}
+  .add-row input:focus{border-color:var(--orange);}
   
   /* Barre de navigation en bas */
   .bottom-nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 0 calc(10px + env(safe-area-inset-bottom));z-index:60;}
-  .nav-item{background:none;border:none;color:var(--dim);font-size:20px;display:flex;flex-direction:column;align-items:center;cursor:pointer;font-family:inherit;}
+  .nav-item{background:none;border:none;color:var(--beige-dim);font-size:20px;display:flex;flex-direction:column;align-items:center;cursor:pointer;font-family:inherit;}
   .nav-item span{font-size:10px;margin-top:2px;font-weight:600;}
-  .nav-item.active{color:var(--blue);}
+  .nav-item.active{color:var(--orange);}
 
-  /* Nouveaux ajouts : Eau, Mood, Musique */
   .quick-actions{display:flex; gap:8px; margin:12px 0;}
-  .quick-btn{flex:1; background:var(--card2); border:1px solid var(--line); color:var(--text); padding:10px; border-radius:12px; font-size:13px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:6px;}
+  .quick-btn{flex:1; background:var(--card); border:1px solid var(--line); color:var(--beige); padding:10px; border-radius:12px; font-size:13px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:6px;}
   .quick-btn:active{background:var(--line);}
   
   .mood-grid{display:flex; justify-content:space-between; margin-bottom:12px;}
-  .mood-btn{background:var(--card2); border:2px solid transparent; font-size:24px; padding:8px; border-radius:50%; cursor:pointer; transition:all .2s;}
-  .mood-btn.selected{border-color:var(--pink); background:rgba(244,114,182,0.2); transform:scale(1.1);}
+  .mood-btn{background:var(--line); border:2px solid transparent; font-size:24px; padding:8px; border-radius:50%; cursor:pointer; transition:all .2s;}
+  .mood-btn.selected{border-color:var(--orange); background:rgba(255,138,0,0.2); transform:scale(1.1);}
 
-  .music-btn{position:fixed; bottom:80px; right:20px; width:50px; height:50px; border-radius:50%; background:var(--purple); color:white; font-size:24px; border:none; box-shadow:0 4px 12px rgba(0,0,0,0.5); z-index:70; cursor:pointer; display:flex; align-items:center; justify-content:center;}
+  .music-btn{position:fixed; bottom:80px; right:20px; width:50px; height:50px; border-radius:50%; background:var(--orange); color:#0A0E17; font-size:24px; border:none; box-shadow:0 4px 12px rgba(0,0,0,0.5); z-index:70; cursor:pointer; display:flex; align-items:center; justify-content:center; font-weight:bold;}
   .music-btn.playing{animation:pulseMusic 1s infinite;}
   @keyframes pulseMusic{0%{transform:scale(1)}50%{transform:scale(1.1)}100%{transform:scale(1)}}
+
+  .coach-card { background: linear-gradient(135deg, #141A26, #0e131c); border-left: 4px solid var(--orange); }
+  .coach-tip { background: rgba(255, 138, 0, 0.1); padding: 8px; border-radius: 8px; margin-top: 8px; font-size: 12px; color: var(--orange-light); }
+  
+  .greeting { text-align: center; padding: 10px 0 20px 0; }
+  .greeting h2 { font-size: 20px; font-weight: 600; margin: 0; color: var(--beige); }
+  .greeting p { font-size: 13px; color: var(--beige-dim); margin: 4px 0 0 0; }
+  
+  #toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-100px); background: var(--green); color: #0A0E17; padding: 12px 24px; border-radius: 30px; font-weight: bold; box-shadow: 0 4px 12px rgba(0,0,0,0.3); z-index: 200; transition: transform 0.3s ease; display: flex; align-items: center; gap: 8px; max-width: 90%; text-align: center;}
+  #toast.show { transform: translateX(-50%) translateY(0); }
+
+  .badge { display: inline-block; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: bold; margin-left: 6px; background: var(--orange); color: #0A0E17; vertical-align: middle;}
 </style>
 </head>
 <body>
+<div id="toast">🌟 <span id="toast-msg">Génial !</span></div>
 <div class="wrap" id="app"></div>
 
-<!-- Lecteur Audio caché -->
 <audio id="bg-audio" loop></audio>
 <button class="music-btn" id="music-toggle" onclick="toggleMusic()" title="Musique de fond">🎵</button>
 
@@ -136,7 +170,6 @@
 <script>
 "use strict";
 
-// ---------- DATA ----------
 const STORE = 'routine_v1';
 const DAY_NAMES = ['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
 const MONTHS = ['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
@@ -171,7 +204,18 @@ const TEMPLATE = {
   dimanche: ['spi','repos','prep','designL','scenarioL','dessin','detente'],
 };
 
-// ---------- HELPERS ----------
+const SCIENTIFIC_TIPS = [
+  "La loi de Parkinson : le travail s'étale sur le temps disponible. Fixe-toi des limites.",
+  "Pomodoro (25 min focus / 5 min pause) réduit la fatigue mentale.",
+  "L'effet Zeigarnik : commencer une tâche pour 2 min pousse ton cerveau à la finir.",
+  "Deep Work : chaque interruption coûte 23 min de reconcentration.",
+  "Règle des 2 minutes : si ça prend moins de 2 min, fais-le tout de suite.",
+  "Ton cerveau fonctionne par cycles de 90 minutes. Écoute tes pauses.",
+  "Time Blocking : diviser sa journée réduit le stress.",
+  "Le multitâche est un mythe : 40% d'efficacité en moins.",
+  "Eat the Frog : la tâche la plus dure le matin évite qu'elle pèse sur ta journée."
+];
+
 function pad2(n){ return String(n).padStart(2,'0'); }
 function keyOf(d){ return d.getFullYear() + '-' + pad2(d.getMonth()+1) + '-' + pad2(d.getDate()); }
 function todayKey(){ return keyOf(new Date()); }
@@ -181,8 +225,16 @@ function weekIndex(d){
   const t = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
   return Math.floor((t - epoch) / (7 * 86400000));
 }
+function calculateAge(dobString) {
+  if (!dobString) return "";
+  const today = new Date();
+  const birthDate = new Date(dobString);
+  let age = today.getFullYear() - birthDate.getFullYear();
+  const m = today.getMonth() - birthDate.getMonth();
+  if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) age--;
+  return age;
+}
 
-// ---------- STATE ----------
 let currentTab = 'today';
 
 function loadState(){
@@ -194,19 +246,29 @@ function loadState(){
         if (!s.sleep) s.sleep = {};
         if (!s.water) s.water = {};
         if (!s.mood) s.mood = {};
+        if (!s.energy) s.energy = {};
+        if (!s.streaks) s.streaks = {}; // Nouveau: Suivi des streaks par tâche
+        if (!s.skips) s.skips = {};     // Nouveau: Suivi des "pas aujourd'hui"
         if (!s.lastActivity) s.lastActivity = Date.now();
+        if (!s.settings.notifInterval) s.settings.notifInterval = 90;
+        if (!s.settings.name) s.settings.name = 'Megane';
+        if (!s.settings.dob) s.settings.dob = '2006-11-08';
+        if (!s.settings.wakeTime) s.settings.wakeTime = '07:00';
         return s;
       }
     }
   } catch(e){ console.warn(e); }
   return {
     version: 1,
-    settings: { wake:'07:00', sleepTarget:'23:00' },
+    settings: { wake:'07:00', sleepTarget:'23:00', notifInterval: 90, name: 'Megane', dob: '2006-11-08', wakeTime: '07:00' },
     streak: { spi: 0, last: null },
     days: {},
     sleep: {},
     water: {},
     mood: {},
+    energy: {},
+    streaks: {},
+    skips: {},
     active: null,
     lastActivity: Date.now()
   };
@@ -216,12 +278,10 @@ let viewKey = todayKey();
 let tickHandle = null;
 let audioCtx = null;
 let notifInterval = null;
-let isPomodoroMode = false;
 
 function save(){ try { localStorage.setItem(STORE, JSON.stringify(state)); } catch(e){ console.warn(e); } }
 function logActivity() { state.lastActivity = Date.now(); save(); }
 
-// ---------- MATERIALIZE ----------
 function materialize(key){
   const d = new Date(key + 'T12:00:00');
   const dayName = DAY_NAMES[d.getDay()];
@@ -233,6 +293,7 @@ function materialize(key){
     const def = DEF[c];
     return {
       id: key + '-' + i + '-' + c,
+      taskCode: c, // pour les streaks
       cat: def.cat,
       icon: def.icon,
       title: def.title,
@@ -240,9 +301,12 @@ function materialize(key){
       range: def.range ? [...def.range] : null,
       def: def.def || null,
       done: false,
+      skipped: false,
       minutes: 0,
       sessions: [],
       note: "",
+      scheduledTime: "",
+      notified: false
     };
   });
 }
@@ -251,7 +315,54 @@ function getDay(key){
   return state.days[key];
 }
 
-// ---------- TIMER LOGIC ----------
+// MUSIQUE
+function toggleMusic() {
+  const audio = document.getElementById('bg-audio');
+  const btn = document.getElementById('music-toggle');
+  
+  if (!audio.src || audio.src === window.location.href) {
+    const choice = prompt("Comment veux-tu ajouter de la musique ?\n1. Charger un fichier audio.\n2. Coller un lien internet (URL MP3).");
+    
+    if (choice === '1') {
+      const input = document.createElement('input');
+      input.type = 'file';
+      input.accept = 'audio/*';
+      input.onchange = (e) => {
+        const file = e.target.files[0];
+        if (file) {
+          audio.src = URL.createObjectURL(file);
+          audio.play().catch(e => alert("Erreur de lecture."));
+          btn.classList.add('playing');
+          btn.innerHTML = '⏸';
+          showToast("Musique lancée !");
+        }
+      };
+      input.click();
+    } else if (choice === '2') {
+      const url = prompt("Colle le lien de la musique (ex: https://exemple.com/musique.mp3)");
+      if (url) {
+        audio.src = url;
+        audio.play().catch(e => alert("Impossible de lire ce lien."));
+        btn.classList.add('playing');
+        btn.innerHTML = '⏸';
+        showToast("Musique lancée !");
+      }
+    }
+    return;
+  }
+
+  if (audio.paused) {
+    audio.play().catch(e => alert("Erreur de lecture."));
+    btn.classList.add('playing');
+    btn.innerHTML = '⏸';
+  } else {
+    audio.pause();
+    btn.classList.remove('playing');
+    btn.innerHTML = '🎵';
+  }
+}
+
+// TIMER LOGIC
 function ensureAudio(){
   if (!audioCtx) { try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){} }
   if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
@@ -276,7 +387,7 @@ function currentElapsed(){
   const a = state.active;
   return a.accumulatedMs + (a.paused ? 0 : Date.now() - a.lastResume);
 }
-function startTask(taskId, minutes, pomodoro=false){
+function startTask(taskId, minutes){
   ensureAudio();
   logActivity();
   state.active = {
@@ -293,6 +404,16 @@ function startTask(taskId, minutes, pomodoro=false){
   render();
   if (tickHandle) clearInterval(tickHandle);
   tickHandle = setInterval(tick, 250);
+
+  // Si c'est une tâche créative, proposer la musique
+  const day = getDay(viewKey);
+  const task = day.tasks.find(t => t.id === taskId);
+  if (task && task.cat === 'créatif') {
+    const audio = document.getElementById('bg-audio');
+    if (audio.paused && !audio.src) {
+       setTimeout(() => { showToast("💡 Astuce : Clique sur 🎵 en bas pour mettre ta musique !"); }, 1500);
+    }
+  }
 }
 function tick(){
   if (!state.active){ clearInterval(tickHandle); tickHandle = null; return; }
@@ -338,24 +459,18 @@ function finishTimer(manual){
       task.minutes += minutes;
       if (minutes >= targetMin * 0.8) {
         task.done = true;
-        if (minutes < targetMin * 0.5) {
-          setTimeout(() => promptNote(task), 300);
-        }
+        showToast("Génial " + state.settings.name + " ! Une chose de faite.");
+        checkStreaks(task);
       }
     }
   }
   
   if (!manual) {
     beep();
-    // Pomodoro Break logic
-    if (!isBreak && targetMin <= 30 && minutes >= targetMin * 0.9) {
-      setTimeout(() => {
-        alert("🎉 Session terminée ! C'est l'heure de la pause de 5 minutes.");
-        state.active = { taskId: 'break', dateKey, targetMin: 5, accumulatedMs: 0, lastResume: Date.now(), paused: false, isBreak: true };
-        save(); render(); tickHandle = setInterval(tick, 250);
-      }, 500);
+    if (!isBreak && targetMin >= 15 && minutes >= targetMin * 0.8) {
+      setTimeout(() => showPomodoroBreak(), 500);
     } else if (isBreak) {
-      setTimeout(() => alert("Pause terminée ! Prêt à reprendre ?"), 500);
+      setTimeout(() => alert("Pause terminée " + state.settings.name + " ! Prête à reprendre ? 💪"), 500);
     }
   }
   
@@ -363,7 +478,78 @@ function finishTimer(manual){
   render();
 }
 
-// ---------- ACTIONS ----------
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  document.getElementById('toast-msg').innerText = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 3000);
+}
+
+function showPomodoroBreak() {
+  const modal = document.createElement('div');
+  modal.className = 'modal-bg';
+  modal.id = 'pomodoro-modal';
+  modal.innerHTML = `
+    <div class="modal" style="text-align:center;">
+      <div style="font-size:48px; margin-bottom:12px;">☕</div>
+      <div class="modal-title" style="font-size:20px;">C'est l'heure de la pause ${state.settings.name} !</div>
+      <div class="modal-sub" style="margin-top:8px;">Tu as bien travaillé. Repose tes yeux et étire-toi.</div>
+      <button class="btn orange full" onclick="startBreak()">Lancer 5 min de pause</button>
+      <button class="modal-cancel" onclick="document.getElementById('pomodoro-modal').remove()">Ignorer</button>
+    </div>`;
+  document.body.appendChild(modal);
+}
+
+function startBreak() {
+  document.getElementById('pomodoro-modal').remove();
+  state.active = { taskId: 'break', dateKey: todayKey(), targetMin: 5, accumulatedMs: 0, lastResume: Date.now(), paused: false, isBreak: true };
+  save(); render(); tickHandle = setInterval(tick, 250);
+}
+
+function checkStreaks(task) {
+  const code = task.taskCode;
+  if (!state.streaks[code]) state.streaks[code] = { count: 0, last: null };
+  
+  const today = todayKey();
+  const yesterday = new Date(); yesterday.setDate(yesterday.getDate() - 1);
+  const yKey = keyOf(yesterday);
+
+  if (state.streaks[code].last === today) return; // Déjà compté aujourd'hui
+  
+  if (state.streaks[code].last === yKey) {
+    state.streaks[code].count++;
+  } else {
+    state.streaks[code].count = 1;
+  }
+  state.streaks[code].last = today;
+
+  // Vérifier les paliers (7, 14, 30, 100 jours)
+  const count = state.streaks[code].count;
+  if ([7, 14, 30, 100].includes(count)) {
+    let msg = "";
+    if (count === 7) msg = "1 SEMAINE ! Tu es sur une superbe lancée.";
+    if (count === 14) msg = "2 SEMAINES ! C'est en train de devenir une habitude.";
+    if (count === 30) msg = "1 MOIS ! Incroyable constance.";
+    if (count === 100) msg = "100 JOURS ! Tu es une légende.";
+    
+    setTimeout(() => {
+      const modal = document.createElement('div');
+      modal.className = 'modal-bg';
+      modal.id = 'streak-modal';
+      modal.innerHTML = `
+        <div class="modal" style="text-align:center; border: 2px solid var(--orange);">
+          <div style="font-size:50px; margin-bottom:12px;">🏆</div>
+          <div class="modal-title" style="font-size:20px; color:var(--orange);">Défi réussi ${state.settings.name} !</div>
+          <div class="modal-sub" style="margin-top:8px; color:var(--beige); font-weight:bold;">${task.icon} ${task.title} : ${msg}</div>
+          <div class="card-text" style="margin-bottom:16px;">Tu es sur une série de ${count} jours. Continue comme ça !</div>
+          <button class="btn orange full" onclick="document.getElementById('streak-modal').remove()">Continuer</button>
+        </div>`;
+      document.body.appendChild(modal);
+    }, 1000);
+  }
+}
+
+// ACTIONS
 function toggleDone(taskId){
   const day = getDay(viewKey);
   const task = day.tasks.find(t => t.id === taskId);
@@ -380,6 +566,8 @@ function toggleDone(taskId){
     promptNote(task);
   } else {
     task.done = true;
+    showToast("Bravo " + state.settings.name + " ! 🌟");
+    checkStreaks(task);
     if (task.cat === 'ancre' && viewKey === todayKey()){
       const y = new Date(); y.setDate(y.getDate() - 1);
       const yKey = keyOf(y);
@@ -391,6 +579,25 @@ function toggleDone(taskId){
   }
 }
 
+function skipTask(taskId) {
+  const day = getDay(viewKey);
+  const task = day.tasks.find(t => t.id === taskId);
+  if (!task) return;
+
+  if (!state.skips[task.taskCode]) state.skips[task.taskCode] = 0;
+  if (state.skips[task.taskCode] >= 3) {
+    alert("Attention " + state.settings.name + " ! Tu as déjà passé cette tâche 3 fois. Essaie de la faire demain pour ne pas perdre le rythme.");
+    return;
+  }
+
+  if (confirm("Tu es sûre de vouloir passer cette tâche aujourd'hui " + state.settings.name + " ?")) {
+    task.skipped = true;
+    state.skips[task.taskCode] = (state.skips[task.taskCode] || 0) + 1;
+    save(); render();
+    showToast("Tâche passée. Tu peux la rattraper plus tard.");
+  }
+}
+
 function promptNote(task) {
   const modal = document.createElement('div');
   modal.className = 'modal-bg';
@@ -398,8 +605,9 @@ function promptNote(task) {
   modal.innerHTML = `
     <div class="modal">
       <div class="modal-title">✍🏽 Preuve de travail</div>
-      <div class="modal-sub">Tu n'as pas chronométré. Qu'as-tu fait ou appris pendant "${esc(task.title)}" ?</div>
-      <textarea id="note-input" class="custom-input" rows="3" placeholder="Ex: J'ai lu 3 pages, j'ai fait un croquis..." style="resize:none;"></textarea>
+      <div class="modal-sub">${state.settings.name}, tu n'as pas chronométré. Qu'as-tu fait pendant "${esc(task.title)}" et combien de temps ?</div>
+      <textarea id="note-input" class="custom-input" rows="2" placeholder="Ex: J'ai lu 3 pages..." style="resize:none; margin-bottom:8px;"></textarea>
+      <input type="number" id="note-minutes" class="custom-input" placeholder="Temps passé (en minutes, ex: 30)">
       <button class="btn green full" onclick="saveNote('${task.id}')">Valider la tâche</button>
       <button class="modal-cancel" onclick="document.getElementById('note-modal').remove()">Annuler</button>
     </div>`;
@@ -409,6 +617,7 @@ function promptNote(task) {
 
 function saveNote(taskId) {
   const val = document.getElementById('note-input').value.trim();
+  const mins = parseInt(document.getElementById('note-minutes').value) || 0;
   if (!val) { alert("Écris une petite phrase pour valider !"); return; }
   
   logActivity();
@@ -416,7 +625,10 @@ function saveNote(taskId) {
   const task = day.tasks.find(t => t.id === taskId);
   if (task) {
     task.note = val;
+    task.minutes = mins;
     task.done = true;
+    showToast("C'est noté " + state.settings.name + " ! 📝");
+    checkStreaks(task);
     if (task.cat === 'ancre' && viewKey === todayKey()){
       const y = new Date(); y.setDate(y.getDate() - 1);
       const yKey = keyOf(y);
@@ -429,6 +641,27 @@ function saveNote(taskId) {
   save(); render();
 }
 
+function scheduleTask(taskId) {
+  const day = getDay(viewKey);
+  const task = day.tasks.find(t => t.id === taskId);
+  if (!task) return;
+  
+  const time = prompt(`À quelle heure veux-tu faire "${task.title}" ${state.settings.name} ? (Format: HH:MM, ex: 15:30)`, task.scheduledTime || "");
+  if (time === null) return;
+  
+  if (time.trim() === "") {
+    task.scheduledTime = "";
+  } else {
+    if (/^\d{1,2}:\d{2}$/.test(time.trim())) {
+      task.scheduledTime = time.trim();
+      showToast("Rendez-vous ajouté à " + time + " !");
+    } else {
+      alert("Format invalide. Utilise HH:MM (ex: 14:30)");
+    }
+  }
+  save(); render();
+}
+
 function navDay(offset){
   const d = new Date(viewKey + 'T12:00:00');
   d.setDate(d.getDate() + offset);
@@ -436,6 +669,7 @@ function navDay(offset){
   render();
 }
 function goToday(){ viewKey = todayKey(); render(); }
+
 function addTask(){
   const input = document.getElementById('newTaskInput');
   if (!input) return;
@@ -445,10 +679,32 @@ function addTask(){
   const day = getDay(viewKey);
   day.tasks.push({
     id: viewKey + '-custom-' + Date.now(),
+    taskCode: 'custom',
     cat: 'custom', icon: '📌', title,
     type: 'seance', range: [15,120], def: 15,
-    done: false, minutes: 0, sessions: [], note: "",
+    done: false, skipped: false, minutes: 0, sessions: [], note: "", scheduledTime: "",
   });
+  save(); render();
+}
+
+function addFrog(){
+  const title = prompt("Quelle est cette priorité absolue pour aujourd'hui " + state.settings.name + " ?");
+  if (!title) return;
+  const day = getDay(viewKey);
+  day.tasks.push({
+    id: viewKey + '-frog-' + Date.now(),
+    taskCode: 'frog_custom',
+    cat: 'ancre', icon: '🐸', title: title,
+    type: 'seance', range: [15,120], def: 30,
+    done: false, skipped: false, minutes: 0, sessions: [], note: "", scheduledTime: "",
+  });
+  save(); render();
+}
+
+function setEnergy(level) {
+  logActivity();
+  const t = todayKey();
+  state.energy[t] = level;
   save(); render();
 }
 
@@ -456,39 +712,62 @@ function nudgeMe(){
   logActivity();
   const day = getDay(todayKey());
   const hour = new Date().getHours();
-  const spi = day.tasks.find(t => t.cat === 'ancre');
+  const spi = day.tasks.find(t => t.cat === 'ancre' && !t.done && !t.skipped);
   
-  if (spi && !spi.done) {
+  if (spi) {
     if (hour < 14 || hour >= 20) {
       openPicker(spi.id);
       return;
     }
   }
   
-  const pending = day.tasks.filter(t => t.type === 'seance' && !t.done && t.id !== (spi ? spi.id : ''));
+  const pending = day.tasks.filter(t => t.type === 'seance' && !t.done && !t.skipped);
   if (pending.length) {
     const randomTask = pending[Math.floor(Math.random() * pending.length)];
     openPicker(randomTask.id);
-  } else if (spi && !spi.done) {
-    openPicker(spi.id);
   } else {
-    alert("Tout est fait pour aujourd'hui. Repose-toi. 🌿");
+    alert("Tout est fait pour aujourd'hui " + state.settings.name + ". Repose-toi. 🌿");
   }
 }
 
-// --- NOUVEAUX SUIVIS : Sommeil, Eau, Mood ---
+// SUIVIS
 function logSleep(type){
   logActivity();
   const t = todayKey();
   if (!state.sleep[t]) state.sleep[t] = {};
+  
   if (type === 'bed') {
     state.sleep[t].bed = new Date().toISOString();
-    alert("Bonne nuit ! 🌙 L'application enregistre ton heure de coucher.");
+    save(); 
+    
+    // BILAN DE FIN DE JOURNÉE
+    const day = getDay(t);
+    const mainTasks = day.tasks.filter(t => t.type !== 'bonus');
+    const doneCount = mainTasks.filter(t => t.done).length;
+    const totalMin = day.tasks.reduce((sum, t) => sum + (t.minutes || 0), 0);
+    
+    let msg = `Tu as terminé ${doneCount} tâche(s) pour un total de ${totalMin} minutes de concentration.`;
+    if (doneCount === mainTasks.length) msg = "Tu as TOUT terminé aujourd'hui. Tu es incroyable !";
+    else if (doneCount === 0) msg = "Ce n'est pas grave si tu n'as rien coché aujourd'hui. Demain est un nouveau jour.";
+    
+    const modal = document.createElement('div');
+    modal.className = 'modal-bg';
+    modal.id = 'endday-modal';
+    modal.innerHTML = `
+      <div class="modal" style="text-align:center;">
+        <div style="font-size:48px; margin-bottom:12px;">🌙</div>
+        <div class="modal-title" style="font-size:20px;">Bilan de la journée</div>
+        <div class="modal-sub" style="margin-top:8px; color:var(--beige); font-weight:bold;">${msg}</div>
+        <div class="card-text" style="margin-bottom:24px;">Maintenant, repose ton cerveau. Bonne nuit ${state.settings.name}.</div>
+        <button class="btn purple full" onclick="document.getElementById('endday-modal').remove(); render();">Fermer</button>
+      </div>`;
+    document.body.appendChild(modal);
+    
   } else {
     state.sleep[t].wake = new Date().toISOString();
-    alert("Bonjour ! ☀️ Sommeil enregistré.");
+    showToast("Bonjour " + state.settings.name + " ☀️");
+    save(); render();
   }
-  save(); render();
 }
 
 function logWater() {
@@ -512,44 +791,10 @@ function saveMoodNote() {
   if (!state.mood[t]) state.mood[t] = { emoji: '', note: '' };
   state.mood[t].note = note;
   save(); render();
-  alert("Journal enregistré ! 📝");
+  showToast("Journal enregistré 📝");
 }
 
-// --- MUSIQUE ---
-function toggleMusic() {
-  const audio = document.getElementById('bg-audio');
-  const btn = document.getElementById('music-toggle');
-  
-  if (!audio.src) {
-    // Si aucune musique n'est chargée, on demande d'en choisir une
-    const input = document.createElement('input');
-    input.type = 'file';
-    input.accept = 'audio/*';
-    input.onchange = (e) => {
-      const file = e.target.files[0];
-      if (file) {
-        audio.src = URL.createObjectURL(file);
-        audio.play();
-        btn.classList.add('playing');
-        btn.innerHTML = '⏸';
-      }
-    };
-    input.click();
-    return;
-  }
-
-  if (audio.paused) {
-    audio.play();
-    btn.classList.add('playing');
-    btn.innerHTML = '⏸';
-  } else {
-    audio.pause();
-    btn.classList.remove('playing');
-    btn.innerHTML = '🎵';
-  }
-}
-
-// --- DATA EXPORT/IMPORT (Synchronisation manuelle) ---
+// DATA EXPORT/IMPORT
 function exportData() {
   const dataStr = localStorage.getItem(STORE);
   if (!dataStr) return alert("Aucune donnée à sauvegarder.");
@@ -586,38 +831,69 @@ function importData(event) {
   reader.readAsText(file);
 }
 
-// --- COACH & RATTRAPAGE ---
-function getCoachAdvice(mainTasks, totalMinutes, doneCount) {
-  const hour = new Date().getHours();
-  const tasksWithNotes = mainTasks.filter(t => t.done && t.note && t.minutes === 0);
-  const tasksCheated = mainTasks.filter(t => t.done && t.minutes === 0 && !t.note);
+// SMART COACH
+function getSmartAdvice() {
+  const today = new Date();
+  const hour = today.getHours();
+  const todayK = todayKey();
+  const name = state.settings.name;
   
-  if (tasksCheated.length > 0) {
-     return "Prends 1 minute pour noter ce que tu as fait dans tes tâches cochées. C'est prouver à ton cerveau que tu as avancé !";
+  const yesterday = new Date(today);
+  yesterday.setDate(yesterday.getDate() - 1);
+  const yesterdayK = keyOf(yesterday);
+
+  const day = getDay(todayK);
+  const mainTasks = day.tasks.filter(t => t.type !== 'bonus');
+  const doneCount = mainTasks.filter(t => t.done).length;
+  const totalMinutes = day.tasks.reduce((sum, t) => sum + (t.minutes || 0), 0);
+  const energyLevel = state.energy[todayK];
+  
+  let yesterdayMissed = [];
+  if (state.days[yesterdayK]) {
+    state.days[yesterdayK].tasks.forEach(t => {
+      if (!t.done && !t.skipped && t.type !== 'bonus' && t.cat !== 'ancre') {
+        yesterdayMissed.push(t.title);
+      }
+    });
   }
-  if (tasksWithNotes.length > 0 && hour >= 17) {
-     return "J'ai lu tes notes de travail. Que ce soit chronométré ou non, tu as avancé, et c'est ce qui compte. Continue !";
+
+  let analysis = "";
+  
+  if (energyLevel === 'low' && doneCount < mainTasks.length) {
+    analysis = name + ", tu as dit être fatiguée ce matin. Ne te force pas à faire de longues sessions. Fais juste 10-15 minutes de quelque chose que tu aimes pour te mettre en route.";
+  } else if (hour >= 18 && doneCount === 0) {
+    analysis = "La journée est presque finie " + name + ". Ne culpabilise pas, mais fais juste 10 minutes de Spiritualité pour ne pas perdre l'habitude.";
+  } else if (yesterdayMissed.length > 0 && hour < 16) {
+    analysis = name + ", hier tu as raté : " + yesterdayMissed.slice(0, 2).join(", ") + ". Aujourd'hui, essaie de rattraper une de ces tâches via l'onglet Bilan.";
+  } else if (totalMinutes > 120) {
+    analysis = "Belle énergie créative aujourd'hui " + name + " ! Tu as dépassé les 2 heures de focus. N'oublie pas de t'étirer.";
+  } else if (hour >= 14 && doneCount < mainTasks.length / 2 && doneCount > 0) {
+    analysis = "La moitié de la journée est passée " + name + " et tu as fait moins de la moitié de tes tâches. Concentre-toi sur UNE seule tâche importante pour le reste de l'après-midi.";
+  } else if (doneCount === mainTasks.length && mainTasks.length > 0) {
+    analysis = "Incroyable " + name + " ! Tu as tout terminé pour aujourd'hui. C'est le moment de vraiment déconnecter et de te reposer.";
+  } else {
+    analysis = "Tu es sur la bonne voie " + name + ". Reste concentrée sur une chose à la fois, et n'oublie pas de prendre des pauses.";
   }
-  if (hour >= 18 && doneCount === 0) {
-    return "La journée est presque finie. Ne culpabilise pas : fais juste 10 minutes de Spiritualité pour garder l'habitude.";
-  }
-  if (totalMinutes > 120) {
-    return "Belle énergie créative aujourd'hui ! N'oublie pas de t'étirer et de boire de l'eau.";
-  }
-  return "Reste concentré sur une chose à la fois. Un petit pas est toujours mieux que rien.";
+
+  return analysis;
 }
 
+function getRandomTip() {
+  const dayOfYear = Math.floor((new Date() - new Date(new Date().getFullYear(), 0, 0)) / 86400000);
+  return SCIENTIFIC_TIPS[dayOfYear % SCIENTIFIC_TIPS.length];
+}
+
+// BILAN
 function getMissedTasksThisWeek() {
   const today = new Date();
-  const dayOfWeek = today.getDay(); 
   let missed = [];
-  for (let i = 1; i < dayOfWeek; i++) {
+  for (let i = 1; i <= 7; i++) {
     const d = new Date(today);
-    d.setDate(today.getDate() - (dayOfWeek - i));
+    d.setDate(today.getDate() - i);
     const k = keyOf(d);
     if (state.days[k]) {
       state.days[k].tasks.forEach(t => {
-        if (!t.done && t.type !== 'bonus' && t.cat !== 'bonus' && t.cat !== 'ancre') {
+        if (!t.done && !t.skipped && t.type !== 'bonus' && t.cat !== 'bonus' && t.cat !== 'ancre') {
           missed.push({ date: k, task: t });
         }
       });
@@ -628,21 +904,20 @@ function getMissedTasksThisWeek() {
 
 function getWeeklyStats() {
   const today = new Date();
-  const dayOfWeek = today.getDay(); 
   let totalMin = 0;
   let doneCount = 0;
   let missedCount = 0;
   
-  for (let i = 1; i <= dayOfWeek; i++) {
+  for (let i = 0; i <= 6; i++) {
     const d = new Date(today);
-    d.setDate(today.getDate() - (dayOfWeek - i));
+    d.setDate(today.getDate() - i);
     const k = keyOf(d);
     if (state.days[k]) {
       state.days[k].tasks.forEach(t => {
         totalMin += t.minutes || 0;
         if (t.type !== 'bonus' && t.cat !== 'bonus') {
           if (t.done) doneCount++;
-          else missedCount++;
+          else if (!t.skipped) missedCount++;
         }
       });
     }
@@ -654,29 +929,42 @@ function rattraperTask(sourceTask) {
   const day = getDay(todayKey());
   day.tasks.push({
     id: todayKey() + '-rattrapage-' + Date.now(),
+    taskCode: sourceTask.taskCode || 'rattrapage',
     cat: 'créatif', icon: '🔁', title: 'Rattrapage: ' + sourceTask.title,
     type: 'seance', range: sourceTask.range || [15, 30], def: sourceTask.def || 15,
-    done: false, minutes: 0, sessions: [], note: "",
+    done: false, skipped: false, minutes: 0, sessions: [], note: "", scheduledTime: "",
   });
   save(); render();
-  alert("La tâche a été ajoutée à ta journée d'aujourd'hui !");
+  showToast("Ajouté à ta journée !");
   switchTab('today');
 }
 
-// --- EXPORT ICS ---
 function exportCalendar() {
   let ics = "BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//Routine App//FR\n";
+  
+  // 1. Alarme Spiritualité par défaut
   ics += "BEGIN:VEVENT\n";
   ics += "SUMMARY:🐸 Spiritualité\n";
   ics += "RRULE:FREQ=DAILY\n";
   ics += "DTSTART:" + todayKey().replace(/-/g, '') + "T070000\n";
   ics += "DTEND:" + todayKey().replace(/-/g, '') + "T073000\n";
-  ics += "BEGIN:VALARM\n";
-  ics += "TRIGGER:-PT0M\n";
-  ics += "ACTION:DISPLAY\n";
-  ics += "DESCRIPTION:C'est l'heure de manger la grenouille !\n";
-  ics += "END:VALARM\n";
+ ics += "BEGIN:VALARM\nTRIGGER:-PT0M\nACTION:DISPLAY\nDESCRIPTION:C'est l'heure de manger la grenouille !\nEND:VALARM\n";
   ics += "END:VEVENT\n";
+
+  // 2. Tâches planifiées d'aujourd'hui
+  const day = getDay(todayKey());
+  day.tasks.forEach(t => {
+    if (t.scheduledTime && !t.done && !t.skipped) {
+      const [hh, mm] = t.scheduledTime.split(':');
+      ics += "BEGIN:VEVENT\n";
+      ics += `SUMMARY:${t.icon} ${t.title}\n`;
+      ics += `DTSTART:${todayKey().replace(/-/g, '')}T${hh}${mm}00\n`;
+      ics += `DTEND:${todayKey().replace(/-/g, '')}T${hh}${mm}00\n`;
+      ics += `BEGIN:VALARM\nTRIGGER:-PT0M\nACTION:DISPLAY\nDESCRIPTION:C'est l'heure de : ${t.title}\nEND:VALARM\n`;
+      ics += "END:VEVENT\n";
+    }
+  });
+
   ics += "END:VCALENDAR";
 
   const blob = new Blob([ics], {type: 'text/calendar;charset=utf-8'});
@@ -688,6 +976,7 @@ function exportCalendar() {
   a.click();
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
+  showToast("Calendrier généré ! Ouvre-le dans ton iPhone.");
 }
 
 function requestNotif() {
@@ -699,7 +988,27 @@ function requestNotif() {
     Notification.requestPermission().then(permission => {
       if (permission === "granted") {
         logActivity();
-        new Notification("Routine", { body: "Notifications activées ! Je te relancerai si tu ne fais rien." });
+        new Notification("Routine", { body: "Notifications activées " + state.settings.name + " !" });
+      }
+    });
+  }
+}
+
+function checkScheduledTasks() {
+  const now = new Date();
+  const currentTime = pad2(now.getHours()) + ':' + pad2(now.getMinutes());
+  const todayK = todayKey();
+  
+  if (state.days[todayK]) {
+    state.days[todayK].tasks.forEach(t => {
+      if (t.scheduledTime === currentTime && !t.done && !t.skipped && !t.notified) {
+        t.notified = true;
+        save();
+        if ("Notification" in window && Notification.permission === "granted") {
+          new Notification("C'est l'heure " + state.settings.name + " !", { body: t.icon + " " + t.title });
+        } else {
+          alert("⏰ C'est l'heure " + state.settings.name + " : " + t.title);
+        }
       }
     });
   }
@@ -709,13 +1018,25 @@ function checkInactivity() {
   if (!("Notification" in window) || Notification.permission !== "granted") return;
   const now = Date.now();
   const diff = now - state.lastActivity;
-  if (diff > 5400000 && !state.active) {
-    new Notification("Routine - Tu es là ?", { body: "Ça fait 1h30 que tu n'as rien fait. Lance une petite session de 15 min ?" });
+  const intervalMs = (state.settings.notifInterval || 90) * 60000;
+  
+  // Night Owl Check (Si > 23h et pas couché)
+  const hour = new Date().getHours();
+  if (hour >= 23 && hour < 4 && !state.active && !state.sleep[todayKey()]?.bed) {
+    if (Math.random() < 0.3) { // Ne pas spammer toutes les minutes
+       new Notification("Megane, tu es encore debout ?", { body: "Pense à te coucher, tu te lèves tôt demain !" });
+       logActivity();
+       return;
+    }
+  }
+
+  if (diff > intervalMs && !state.active) {
+    new Notification("Megane, je ne t'ai pas vue...", { body: `Ça fait un moment. Lance une toute petite session de 15 min ?` });
     logActivity();
   }
 }
 
-// ---------- PICKER ----------
+// PICKER
 function openPicker(taskId){
   const day = getDay(viewKey);
   const task = day.tasks.find(t => t.id === taskId);
@@ -738,13 +1059,13 @@ function openPicker(taskId){
   modal.innerHTML = `
     <div class="modal">
       <div class="modal-title">${task.icon} ${esc(task.title)}</div>
-      <div class="modal-sub">Combien de temps ?</div>
+      <div class="modal-sub">Combien de temps ${state.settings.name} ?</div>
       <div class="dur-grid">
         ${options.map(m => `<button class="dur-btn" onclick="startTask('${taskId}', ${m})">${m}<small style="display:block;font-size:11px;font-weight:400">min</small></button>`).join('')}
       </div>
       <div style="display:flex; gap:8px; margin-bottom:12px;">
         <input type="number" id="custom-min" class="custom-input" placeholder="Autre (minutes)..." style="margin-bottom:0;">
-        <button class="btn blue" onclick="startTask('${taskId}', parseInt(document.getElementById('custom-min').value) || 15)">OK</button>
+        <button class="btn orange" onclick="startTask('${taskId}', parseInt(document.getElementById('custom-min').value) || 15)">OK</button>
       </div>
       <button class="modal-cancel" onclick="closePicker()">Annuler</button>
     </div>`;
@@ -755,34 +1076,52 @@ function closePicker(){
   if (m) m.remove();
 }
 
-// ---------- RENDER ----------
+// RENDER
 function taskHtml(t){
   const isActive = state.active && state.active.taskId === t.id;
   const range = t.range ? (t.range[0] === t.range[1] ? `${t.range[0]} min` : `${t.range[0]}–${t.range[1]} min`) : '';
   let meta = range;
+  
+  if (t.scheduledTime) meta = `<span style="color:var(--orange); font-weight:bold;">🕒 ${t.scheduledTime}</span> · ` + meta;
+
   if (t.done){
     if (t.minutes > 0) meta += ` · <span class="measured">${t.minutes} min mesurées</span>`;
-    else if (t.note) meta += ` · <span style="color:var(--blue)">validé par note</span>`;
+    else if (t.note) meta += ` · <span style="color:var(--orange)">validé par note</span>`;
     else meta += ` · <span class="declared">déclaré</span>`;
   } else if (t.minutes > 0){
     meta += ` · <span class="measured">${t.minutes} min mesurées</span>`;
   }
+
+  if (t.skipped) meta = `<span style="color:var(--beige-dim)">Passé aujourd'hui</span>`;
   
   let noteHtml = t.note ? `<div class="task-note">"${esc(t.note)}"</div>` : '';
   
-  let btn = '';
-  if (t.type === 'seance' && !t.done){
-    btn = `<button class="task-btn" onclick="openPicker('${t.id}')">▶</button>`;
+  // Streak badge
+  let streakHtml = "";
+  if (state.streaks && state.streaks[t.taskCode] && state.streaks[t.taskCode].count > 1) {
+    streakHtml = `<span class="badge">🔥 ${state.streaks[t.taskCode].count} j</span>`;
   }
+  
+  let btns = '';
+  if (t.type === 'seance' && !t.done && !t.skipped){
+    btns = `
+      <div class="task-btns">
+        <button class="task-btn skip" onclick="skipTask('${t.id}')" title="Pas aujourd'hui">Passer</button>
+        <button class="task-btn" style="color:var(--orange);" onclick="scheduleTask('${t.id}')" title="Planifier">🕒</button>
+        <button class="task-btn" onclick="openPicker('${t.id}')">▶</button>
+      </div>
+    `;
+  }
+  
   return `
-    <div class="task ${t.done ? 'done' : ''} ${isActive ? 'active' : ''}">
+    <div class="task ${t.done ? 'done' : ''} ${t.skipped ? 'skipped' : ''} ${isActive ? 'active' : ''}">
       <div class="task-check" onclick="toggleDone('${t.id}')">${t.done ? '✓' : ''}</div>
       <div class="task-main">
-        <div class="task-title">${t.icon} ${esc(t.title)}</div>
+        <div class="task-title">${t.icon} ${esc(t.title)} ${streakHtml}</div>
         <div class="task-meta">${meta}</div>
         ${noteHtml}
       </div>
-      ${btn}
+      ${btns}
     </div>`;
 }
 
@@ -849,6 +1188,15 @@ function render() {
   renderTimerBar();
 }
 
+function getGreeting() {
+  const hour = new Date().getHours();
+  const name = state.settings.name;
+  if (hour < 12) return `Bonjour ${name} ☀️<br><span style="font-size:14px; font-weight:normal; color:var(--beige-dim)">As-tu bien dormi ?</span>`;
+  if (hour < 18) return `Salut ${name} ☕<br><span style="font-size:14px; font-weight:normal; color:var(--beige-dim)">Prête à avancer sur tes projets ?</span>`;
+  if (hour < 22) return `Bonsoir ${name} 🌙<br><span style="font-size:14px; font-weight:normal; color:var(--beige-dim)">C'est le moment de souffler un peu.</span>`;
+  return `${name}, il est tard 🌌<br><span style="font-size:14px; font-weight:normal; color:var(--beige-dim)">Pense à te reposer pour être en forme demain.</span>`;
+}
+
 function renderToday(app) {
   const day = getDay(viewKey);
   const d = new Date(viewKey + 'T12:00:00');
@@ -865,15 +1213,43 @@ function renderToday(app) {
   const pct = mainTasks.length ? Math.round(doneCount / mainTasks.length * 100) : 0;
   
   const totalMinutes = day.tasks.reduce((sum, t) => sum + (t.minutes || 0), 0);
-  const targetMinutes = day.tasks.reduce((sum, t) => sum + (t.def || 0), 0);
-
-  const spi = day.tasks.find(t => t.cat === 'ancre');
-  const spiDone = spi ? spi.done : false;
+  const frogs = day.tasks.filter(t => t.cat === 'ancre');
   
   const waterCount = state.water[viewKey] || 0;
   const moodData = state.mood[viewKey] || { emoji: '', note: '' };
+  const energyLevel = state.energy[viewKey] || null;
+
+  let nextTask = null;
+  let minDiff = Infinity;
+  const currentMins = now.getHours() * 60 + now.getMinutes();
+  
+  mainTasks.forEach(t => {
+    if (!t.done && !t.skipped && t.scheduledTime) {
+      const [hh, mm] = t.scheduledTime.split(':').map(Number);
+      const taskMins = hh * 60 + mm;
+      if (taskMins >= currentMins && (taskMins - currentMins) < minDiff) {
+        minDiff = taskMins - currentMins;
+        nextTask = t;
+      }
+    }
+  });
 
   let html = '';
+
+  const todayDate = new Date();
+  const isBirthday = (todayDate.getMonth() === 10 && todayDate.getDate() === 8);
+
+  if (isToday) {
+    if (isBirthday) {
+      html += `<div class="card" style="text-align:center; background:linear-gradient(135deg, #FF8A00, #F472B6); color:white; border:none; padding:24px;">
+        <div style="font-size:40px; margin-bottom:8px;">🎉🎂🎈</div>
+        <div class="card-title" style="color:white; justify-content:center; font-size:20px;">Joyeux Anniversaire ${state.settings.name} !</div>
+        <div style="font-size:14px; margin-top:8px;">Aujourd'hui, c'est TA journée. Profite à fond !</div>
+      </div>`;
+    } else {
+      html += `<div class="greeting"><h2>${getGreeting()}</h2></div>`;
+    }
+  }
 
   html += `
     <header>
@@ -890,17 +1266,41 @@ function renderToday(app) {
   }
 
   if (isToday) {
+    if (nextTask) {
+      html += `<div class="card" style="border-left: 4px solid var(--orange); background:rgba(255,138,0,0.05);">
+        <div class="card-title" style="font-size:12px; color:var(--orange); text-transform:uppercase; margin-bottom:4px;">Prochain rendez-vous</div>
+        <div style="font-size:15px; font-weight:600; display:flex; justify-content:space-between; align-items:center;">
+          <span>${nextTask.icon} ${esc(nextTask.title)}</span>
+          <span style="color:var(--orange);">à ${nextTask.scheduledTime}</span>
+        </div>
+      </div>`;
+    }
+
+    if (!energyLevel && hour < 12) {
+      html += `<div class="card" style="border-color:var(--beige-dim);">
+        <div class="card-title" style="font-size:13px; color:var(--beige);">🔋 Comment est ton énergie ce matin ?</div>
+        <div style="display:flex; gap:8px; margin-top:8px;">
+          <button class="btn ghost" style="flex:1; font-size:12px; border:1px solid ${energyLevel==='low'?'var(--orange)':'var(--line)'};" onclick="setEnergy('low')">Fatiguée</button>
+          <button class="btn ghost" style="flex:1; font-size:12px; border:1px solid ${energyLevel==='mid'?'var(--orange)':'var(--line)'};" onclick="setEnergy('mid')">Moyenne</button>
+          <button class="btn ghost" style="flex:1; font-size:12px; border:1px solid ${energyLevel==='high'?'var(--orange)':'var(--line)'};" onclick="setEnergy('high')">En forme</button>
+        </div>
+      </div>`;
+    }
+
     const sleepData = state.sleep[viewKey] || {};
-    if (!sleepData.bed && hour >= 21) {
-      html += `<div class="card" style="border-color:var(--purple); background:rgba(167,139,250,0.1);"><div class="card-title" style="color:var(--purple)">🌙 Il se fait tard</div><div class="card-text">Prépare ton sommeil pour être en forme demain.</div><button class="btn purple full" onclick="logSleep('bed')">Je vais dormir</button></div>`;
+    
+    // Mode Night Owl (Chouette)
+    if (hour >= 23 && !sleepData.bed) {
+       html += `<div class="card" style="border-color:var(--purple); background:rgba(167,139,250,0.1);"><div class="card-title" style="color:var(--purple)">🌙 Tu es encore debout ${state.settings.name} ?</div><div class="card-text">Tu te lèves tôt demain, mais si tu es en pleine création, profite !</div><div style="display:flex; gap:8px; margin-top:12px;"><button class="btn purple" style="flex:1;" onclick="nudgeMe()">Je travaille encore</button><button class="btn ghost" style="flex:1;" onclick="logSleep('bed')">Je vais dormir</button></div></div>`;
+    } else if (!sleepData.bed && hour >= 21) {
+      html += `<div class="card" style="border-color:var(--purple); background:rgba(167,139,250,0.1);"><div class="card-title" style="color:var(--purple)">🌙 Bonne nuit ${state.settings.name}</div><div class="card-text">Prépare ton sommeil pour être en forme demain.</div><button class="btn purple full" onclick="logSleep('bed')">Je vais dormir</button></div>`;
     } else if (sleepData.bed && !sleepData.wake) {
-      html += `<div class="card" style="border-color:var(--blue); background:rgba(96,165,250,0.1);"><div class="card-title" style="color:var(--blue)">☀️ Bonjour !</div><div class="card-text">Bien dormi ? Enregistre ton réveil.</div><button class="btn blue full" onclick="logSleep('wake')">Je suis réveillé</button></div>`;
+      html += `<div class="card" style="border-color:var(--orange); background:rgba(255,138,0,0.1);"><div class="card-title" style="color:var(--orange)">☀️ Bonjour ${state.settings.name}</div><div class="card-text">Bien dormi ? Enregistre ton réveil.</div><button class="btn orange full" onclick="logSleep('wake')">Je suis réveillée</button></div>`;
     }
     
-    // Suivi de l'eau et pause
     html += `
       <div class="quick-actions">
-        <button class="quick-btn" onclick="logWater()">💧 Eau <span style="font-weight:700; color:var(--blue); margin-left:4px;">${waterCount}</span></button>
+        <button class="quick-btn" onclick="logWater()">💧 Eau <span style="font-weight:700; color:var(--orange-light); margin-left:4px;">${waterCount}</span></button>
         <button class="quick-btn" onclick="alert('Prends 2 minutes pour t\\'étirer, regarder au loin et respirer. 🧘')">🧘 Pause</button>
       </div>
     `;
@@ -909,38 +1309,42 @@ function renderToday(app) {
   if (isToday && (dayOfWeek === 6 || dayOfWeek === 0)) {
     const missed = getMissedTasksThisWeek();
     if (missed.length > 0) {
-      html += `<div class="card" style="border-color:var(--amber); background:rgba(251,191,36,0.1);">
-        <div class="card-title" style="color:var(--amber)">🔁 Bilan de la semaine</div>
+      html += `<div class="card" style="border-color:var(--orange); background:rgba(255,138,0,0.1);">
+        <div class="card-title" style="color:var(--orange)">🔁 Bilan de la semaine</div>
         <div class="card-text">Tu as manqué ${missed.length} séance(s). Veux-tu en rattraper une maintenant ?</div>
         <div style="margin-top:10px; display:flex; flex-direction:column; gap:8px;">
-          ${missed.slice(0, 3).map(m => `<button class="btn ghost" style="text-align:left; padding:10px;" onclick='rattraperTask(${JSON.stringify(m.task).replace(/'/g, "&#39;")})'>+ ${m.task.icon} ${esc(m.task.title)}</button>`).join('')}
+          ${missed.slice(0, 3).map(m => `<button class="btn ghost" style="text-align:left; padding:10px; border:1px solid var(--line);" onclick='rattraperTask(${JSON.stringify(m.task).replace(/'/g, "&#39;")})'>+ ${m.task.icon} ${esc(m.task.title)}</button>`).join('')}
         </div>
       </div>`;
     }
   }
 
-  if (isToday && !spiDone && spi){
-    const late = hour >= 20;
-    const isAfternoon = hour >= 14 && hour < 20;
-    
-    if (!isAfternoon) {
-      html += `
-        <div class="frog ${late ? 'late' : ''}">
-          <div class="frog-row">
-            <span class="frog-icon">🐸</span>
-            <div>
-              <div class="frog-title">${late ? "Dernière chance pour la grenouille." : "Ta grenouille t'attend."}</div>
-              <div class="frog-sub">${late
-                ? "Il est " + hour + "h. Fais-la maintenant — même 10 min comptent."
-                : "Première chose de la journée. Pas après le reste."}</div>
-            </div>
-          </div>
-          <div class="frog-actions">
-            <button class="btn green" onclick="openPicker('${spi.id}')">Manger la grenouille</button>
-            <button class="btn ghost" onclick="toggleDone('${spi.id}')">Déjà fait ✓</button>
-          </div>
-        </div>`;
-    }
+  if (isToday) {
+    frogs.forEach(spi => {
+      if (!spi.done && !spi.skipped) {
+        const late = hour >= 20;
+        const isAfternoon = hour >= 14 && hour < 20;
+        
+        if (!isAfternoon) {
+          html += `
+            <div class="frog ${late ? 'late' : ''}">
+              <div class="frog-row">
+                <span class="frog-icon">${spi.icon}</span>
+                <div>
+                  <div class="frog-title">${late ? "Dernière chance pour " + esc(spi.title) : esc(spi.title) + " t'attend " + state.settings.name + "."}</div>
+                  <div class="frog-sub">${late
+                    ? "Il est " + hour + "h. Fais-le maintenant — même 10 min comptent."
+                    : "Première chose de la journée. Pas après le reste."}</div>
+                </div>
+              </div>
+              <div class="frog-actions">
+                <button class="btn orange" onclick="openPicker('${spi.id}')">Manger la grenouille</button>
+                <button class="btn ghost" onclick="toggleDone('${spi.id}')">Déjà fait ✓</button>
+              </div>
+            </div>`;
+        }
+      }
+    });
   }
 
   html += `
@@ -950,27 +1354,33 @@ function renderToday(app) {
     </div>
     
     <div class="stats-card">
-      <div class="stat-item"><div class="stat-val">${totalMinutes}m</div><div class="stat-label">Mesuré</div></div>
-      <div class="stat-item"><div class="stat-val" style="color:var(--dim)">${targetMinutes}m</div><div class="stat-label">Objectif</div></div>
-      <div class="stat-item"><div class="stat-val" style="color:var(--purple)">${state.streak.spi}🔥</div><div class="stat-label">Grenouille</div></div>
+      <div class="stat-item"><div class="stat-val">${doneCount} / ${mainTasks.length}</div><div class="stat-label">Tâches faites</div></div>
+      <div class="stat-item"><div class="stat-val">${totalMinutes} min</div><div class="stat-label">Temps total</div></div>
     </div>`;
 
   if (isToday) {
-    const advice = getCoachAdvice(mainTasks, totalMinutes, doneCount);
-    html += `<div class="card" style="border-left: 4px solid var(--blue); padding:12px;">
-      <div class="card-title" style="font-size:13px; color:var(--blue);">🧠 Le Coach</div>
-      <div class="card-text" style="font-size:13px; color:var(--text);">${advice}</div>
+    const advice = getSmartAdvice();
+    const tip = getRandomTip();
+    html += `<div class="card coach-card">
+      <div class="card-title" style="font-size:14px; color:var(--orange);">🧠 L'Analyse du Coach</div>
+      <div class="card-text" style="font-size:14px; color:var(--beige); margin-bottom:12px;">${advice}</div>
+      <div class="coach-tip">
+        <strong>💡 Le saviez-vous ?</strong><br>
+        ${tip}
+      </div>
     </div>`;
   }
 
   if (isToday){
-    const nudgeLabel = (!spiDone && (hour < 14 || hour >= 20)) ? "🎯 Manger la grenouille" : "🎯 Propose-moi une chose";
-    html += `<button class="btn blue full" style="margin-top:8px; margin-bottom:16px;" onclick="nudgeMe()">${nudgeLabel}</button>`;
+    html += `<button class="btn orange full" style="margin-top:8px; margin-bottom:16px; font-size:15px; padding:14px;" onclick="nudgeMe()">🎯 Propose-moi une chose</button>`;
   }
 
-  if (spi){
-    html += `<div class="section"><div class="section-title">Ancre</div>${taskHtml(spi)}</div>`;
+  html += `<div class="section"><div class="section-title">Ancre${state.streak.spi > 0 ? ' · 🔥 ' + state.streak.spi + ' j' : ''}</div>`;
+  frogs.forEach(spi => { html += taskHtml(spi); });
+  if (isToday) {
+    html += `<button class="btn ghost full" style="margin-top:4px; border:1px dashed var(--line);" onclick="addFrog()">+ Ajouter une priorité</button>`;
   }
+  html += `</div>`;
 
   const events = mainTasks.filter(t => t.type === 'event');
   if (events.length){
@@ -986,13 +1396,12 @@ function renderToday(app) {
     html += `<div class="section"><div class="section-title">Si envie</div>${bonusTasks.map(taskHtml).join('')}</div>`;
   }
 
-  // Mood Tracker (visible le soir)
   if (isToday && hour >= 18) {
     html += `
       <div class="section" style="margin-top:32px; border-top:1px solid var(--line); padding-top:16px;">
         <div class="section-title" style="color:var(--pink)">📝 Journal du soir</div>
         <div class="card" style="border-color:var(--pink);">
-          <div class="card-text" style="margin-bottom:12px;">Comment te sens-tu après cette journée ?</div>
+          <div class="card-text" style="margin-bottom:12px;">Comment te sens-tu après cette journée ${state.settings.name} ?</div>
           <div class="mood-grid">
             <button class="mood-btn ${moodData.emoji==='😭'?'selected':''}" onclick="setMood('😭')">😭</button>
             <button class="mood-btn ${moodData.emoji==='😞'?'selected':''}" onclick="setMood('😞')">😞</button>
@@ -1011,7 +1420,7 @@ function renderToday(app) {
     <div class="section">
       <div class="add-row">
         <input id="newTaskInput" placeholder="Ajouter une tâche…" onkeydown="if(event.key==='Enter')addTask()">
-        <button class="btn blue" onclick="addTask()">+</button>
+        <button class="btn orange" onclick="addTask()">+</button>
       </div>
     </div>`;
     
@@ -1019,30 +1428,44 @@ function renderToday(app) {
 }
 
 function renderReport(app) {
-  const stats = getWeeklyStats();
+  const weeklyStats = getWeeklyStats();
   const missed = getMissedTasksThisWeek();
   
+  const day = getDay(todayKey());
+  const todayTasks = day.tasks.filter(t => t.type !== 'bonus');
+  const todayDone = todayTasks.filter(t => t.done).length;
+  const todayMin = day.tasks.reduce((sum, t) => sum + (t.minutes || 0), 0);
+  
   app.innerHTML = `
-    <header><div class="date-title"><div class="day">📊 Bilan de la semaine</div><div class="sub">Du lundi à aujourd'hui</div></div></header>
+    <header><div class="date-title"><div class="day">📊 Bilans</div><div class="sub">Aujourd'hui & Cette semaine</div></div></header>
     
+    <div class="section-title">Aujourd'hui</div>
+    <div class="stats-card" style="flex-direction:column; gap:16px; padding:20px; border-color:var(--orange);">
+      <div style="display:flex; justify-content:space-around; width:100%;">
+        <div class="stat-item"><div class="stat-val">${todayMin} min</div><div class="stat-label">Temps mesuré</div></div>
+        <div class="stat-item"><div class="stat-val" style="color:var(--green)">${todayDone} / ${todayTasks.length}</div><div class="stat-label">Tâches faites</div></div>
+      </div>
+    </div>
+
+    <div class="section-title" style="margin-top:32px;">Cette semaine (7 derniers jours)</div>
     <div class="stats-card" style="flex-direction:column; gap:16px; padding:20px;">
       <div style="display:flex; justify-content:space-around; width:100%;">
-        <div class="stat-item"><div class="stat-val">${stats.totalMin} min</div><div class="stat-label">Temps total</div></div>
-        <div class="stat-item"><div class="stat-val" style="color:var(--green)">${stats.doneCount}</div><div class="stat-label">Tâches faites</div></div>
-        <div class="stat-item"><div class="stat-val" style="color:var(--red)">${stats.missedCount}</div><div class="stat-label">Tâches ratées</div></div>
+        <div class="stat-item"><div class="stat-val">${weeklyStats.totalMin} min</div><div class="stat-label">Temps total</div></div>
+        <div class="stat-item"><div class="stat-val" style="color:var(--green)">${weeklyStats.doneCount}</div><div class="stat-label">Tâches faites</div></div>
+        <div class="stat-item"><div class="stat-val" style="color:var(--red)">${weeklyStats.missedCount}</div><div class="stat-label">Tâches ratées</div></div>
       </div>
     </div>
 
     <div class="section">
       <div class="section-title">Ce que tu as raté</div>
-      ${missed.length === 0 ? '<div class="card-text" style="padding:16px;">Aucune tâche ratée cette semaine. Bravo ! 🎉</div>' : 
+      ${missed.length === 0 ? '<div class="card-text" style="padding:16px;">Aucune tâche ratée cette semaine. Bravo ' + state.settings.name + ' ! 🎉</div>' : 
         missed.map(m => `
           <div class="task" style="margin-bottom:8px;">
             <div class="task-main">
               <div class="task-title">${m.task.icon} ${esc(m.task.title)}</div>
               <div class="task-meta">Raté le ${m.date}</div>
             </div>
-            <button class="btn blue" onclick='rattraperTask(${JSON.stringify(m.task).replace(/'/g, "&#39;")})'>Rattraper</button>
+            <button class="btn orange" onclick='rattraperTask(${JSON.stringify(m.task).replace(/'/g, "&#39;")})'>Rattraper</button>
           </div>
         `).join('')
       }
@@ -1051,22 +1474,44 @@ function renderReport(app) {
 }
 
 function renderSettings(app) {
+  const age = calculateAge(state.settings.dob);
   app.innerHTML = `
-    <header><div class="date-title"><div class="day">⚙️ Réglages</div><div class="sub">Synchro et alarmes</div></div></header>
+    <header><div class="date-title"><div class="day">⚙️ Réglages</div><div class="sub">Profil et alarmes</div></div></header>
     
     <div class="section">
-      <div class="section-title">Alarmes iPhone</div>
+      <div class="section-title">Mon Profil</div>
       <div class="card">
-        <div class="card-text">Exporte tes rappels quotidiens (Spiritualité à 7h) vers l'application Calendrier de ton iPhone.</div>
-        <button class="btn ghost full" onclick="exportCalendar()">📅 Exporter l'alarme (.ics)</button>
+        <div class="card-text">Prénom :</div>
+        <div style="display:flex; gap:8px; margin:8px 0 16px 0;">
+          <input type="text" id="name-input" class="custom-input" value="${esc(state.settings.name)}" style="margin-bottom:0;">
+          <button class="btn orange" onclick="saveName()">OK</button>
+        </div>
+        <div class="card-text">Date de naissance (${age} ans) :</div>
+        <div style="display:flex; gap:8px; margin:8px 0 16px 0;">
+          <input type="date" id="dob-input" class="custom-input" value="${state.settings.dob}" style="margin-bottom:0;">
+          <button class="btn orange" onclick="saveDob()">OK</button>
+        </div>
+        <div class="card-text">Heure de lever habituelle :</div>
+        <div style="display:flex; gap:8px; margin-top:8px;">
+          <input type="time" id="wake-input" class="custom-input" value="${state.settings.wakeTime}" style="margin-bottom:0;">
+          <button class="btn orange" onclick="saveWake()">OK</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Alarmes & Calendrier</div>
+      <div class="card">
+        <div class="card-text">Exporte tes tâches planifiées (avec l'heure 🕒) vers l'application Calendrier de ton iPhone.</div>
+        <button class="btn ghost full" onclick="exportCalendar()">📅 Exporter vers iPhone (.ics)</button>
       </div>
     </div>
 
     <div class="section">
       <div class="section-title">Synchronisation (PC ↔ Téléphone)</div>
       <div class="card">
-        <div class="card-text">Sauvegarde tes données depuis cet appareil, puis charge le fichier sur l'autre appareil pour tout synchroniser.</div>
-        <button class="btn blue full" onclick="exportData()">💾 Sauvegarder mes données</button>
+        <div class="card-text">Sauvegarde tes données depuis cet appareil, puis charge le fichier sur l'autre appareil.</div>
+        <button class="btn orange full" onclick="exportData()">💾 Sauvegarder mes données</button>
         <label class="btn ghost full" style="margin-top:8px; cursor:pointer;">
           📂 Charger une sauvegarde
           <input type="file" accept=".json" onchange="importData(event)" style="display:none;">
@@ -1077,14 +1522,55 @@ function renderSettings(app) {
     <div class="section">
       <div class="section-title">Notifications (PC)</div>
       <div class="card">
-        <div class="card-text">Active les notifications pour que l'application te relance si tu ne fais rien pendant 1h30.</div>
+        <div class="card-text">L'application te relance si tu ne fais rien pendant un certain temps.</div>
+        <div style="display:flex; gap:8px; margin-bottom:12px;">
+          <select id="notif-select" class="custom-input" style="margin-bottom:0; border-color:var(--orange);">
+            <option value="30" ${state.settings.notifInterval==30?'selected':''}>Toutes les 30 min</option>
+            <option value="60" ${state.settings.notifInterval==60?'selected':''}>Toutes les 1h</option>
+            <option value="90" ${state.settings.notifInterval==90?'selected':''}>Toutes les 1h30</option>
+          </select>
+          <button class="btn ghost" onclick="saveNotifSettings()">OK</button>
+        </div>
         <button class="btn ghost full" onclick="requestNotif()">🔔 Activer les notifications</button>
       </div>
     </div>
   `;
 }
 
-// ---------- INIT ----------
+function saveName() {
+  const val = document.getElementById('name-input').value.trim();
+  if (!val) return;
+  state.settings.name = val;
+  save();
+  showToast("C'est noté " + val + " !");
+  render();
+}
+
+function saveDob() {
+  const val = document.getElementById('dob-input').value;
+  if (!val) return;
+  state.settings.dob = val;
+  save();
+  showToast("Anniversaire enregistré !");
+  render();
+}
+
+function saveWake() {
+  const val = document.getElementById('wake-input').value;
+  if (!val) return;
+  state.settings.wakeTime = val;
+  save();
+  showToast("Heure de lever enregistrée !");
+  render();
+}
+
+function saveNotifSettings() {
+  const val = parseInt(document.getElementById('notif-select').value);
+  state.settings.notifInterval = val;
+  save();
+  showToast("Fréquence mise à jour !");
+}
+
 function init(){
   render();
   if (state.active && tickHandle === null){
@@ -1094,7 +1580,10 @@ function init(){
     navigator.serviceWorker.register('sw.js');
   }
   if (!notifInterval) {
-    notifInterval = setInterval(checkInactivity, 60000);
+    notifInterval = setInterval(() => {
+      checkInactivity();
+      checkScheduledTasks();
+    }, 60000);
   }
 }
 init();
