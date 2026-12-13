@@ -275,17 +275,28 @@ function loadState(){
         if (!s.settings.wakeTime) s.settings.wakeTime = '07:00';
         if (!s.settings.school) s.settings.school = "";
         
-        // Migration pour les records de streak et nettoyage des "undefined"
+        // RÉPARATION DES ANCIENS STREAKS
         for (const code in s.streaks) {
-          if (code === 'undefined') {
-            delete s.streaks[code];
-            continue;
+          if (code === 'undefined' || code === 'custom' || code === 'frog_custom') {
+            // On cherche le vrai nom dans l'historique
+            let found = false;
+            for (const dateKey in s.days) {
+              const task = s.days[dateKey].tasks.find(t => t.taskCode === code && t.done);
+              if (task) {
+                s.streaks[code].title = task.title;
+                s.streaks[code].icon = task.icon;
+                found = true;
+                break;
+              }
+            }
+            if (!found) {
+              s.streaks[code].title = 'Activité archivée';
+              s.streaks[code].icon = '⭐';
+            }
           }
           if (!s.streaks[code].record) s.streaks[code].record = s.streaks[code].count;
           if (!s.streaks[code].title) {
             if (DEF[code]) s.streaks[code].title = DEF[code].title;
-            else if (code === 'custom') s.streaks[code].title = 'Tâche personnalisée';
-            else if (code === 'frog_custom') s.streaks[code].title = 'Priorité ajoutée';
             else s.streaks[code].title = code;
           }
           if (!s.streaks[code].icon) {
@@ -614,7 +625,7 @@ function getPreviousScheduledDay(taskCode, currentDateStr) {
     if (dayName === 'samedi' && wk % 2 === 0) scheduled.push('photo');
     if (dayName === 'mardi' && wk % 2 === 1) scheduled.push('photo');
     
-    if (scheduled.includes(taskCode) || taskCode.includes('custom')) {
+    if (scheduled.includes(taskCode) || taskCode.includes('custom') || taskCode.includes('frog')) {
       return keyOf(d);
     }
   }
@@ -625,11 +636,12 @@ function checkStreaks(task) {
   const code = task.taskCode;
   
   if (!state.streaks[code]) {
-    state.streaks[code] = { count: 0, last: null, record: 0, title: task.title, icon: task.icon };
-  } else {
-    state.streaks[code].title = task.title;
-    state.streaks[code].icon = task.icon;
+    state.streaks[code] = { count: 0, last: null, record: 0 };
   }
+  
+  // L'IMPORTANT EST ICI : On enregistre TOUJOURS le vrai titre et la vraie icône
+  state.streaks[code].title = task.title;
+  state.streaks[code].icon = task.icon;
   
   const today = todayKey();
   
@@ -873,9 +885,13 @@ function addTask(){
   if (!title) return;
   logActivity();
   const day = getDay(viewKey);
+  
+  // Utilisation d'un ID unique pour cette tâche précise
+  const uniqueCode = 'custom_' + Date.now();
+  
   day.tasks.push({
-    id: viewKey + '-custom-' + Date.now(),
-    taskCode: 'custom_' + Date.now(), // ID unique pour ce type de tâche
+    id: viewKey + '-' + uniqueCode,
+    taskCode: uniqueCode,
     cat: 'custom', icon: '📌', title: title,
     type: 'seance', range: [15,120], def: 15,
     done: false, skipped: false, minutes: 0, sessions: [], note: "", scheduledTime: "",
@@ -887,9 +903,13 @@ function addFrog(){
   const title = prompt("Quelle est cette priorité absolue pour aujourd'hui " + state.settings.name + " ?");
   if (!title) return;
   const day = getDay(viewKey);
+  
+  // Utilisation d'un ID unique pour cette priorité précise
+  const uniqueCode = 'frog_' + Date.now();
+  
   day.tasks.push({
-    id: viewKey + '-frog-' + Date.now(),
-    taskCode: 'frog_' + Date.now(), // ID unique pour cette priorité
+    id: viewKey + '-' + uniqueCode,
+    taskCode: uniqueCode,
     cat: 'ancre', icon: '🐸', title: title,
     type: 'seance', range: [15,120], def: 30,
     done: false, skipped: false, minutes: 0, sessions: [], note: "", scheduledTime: "",
@@ -1655,10 +1675,9 @@ function renderReport(app) {
     if (s.count > 0) {
       hasStreaks = true;
       
-      let displayTitle = s.title || (DEF[code] ? DEF[code].title : code);
-      let displayIcon = s.icon || (DEF[code] ? DEF[code].icon : '⭐');
-      
-      if (displayTitle.includes('custom')) displayTitle = 'Tâche personnalisée';
+      // On utilise directement le titre enregistré
+      let displayTitle = s.title;
+      let displayIcon = s.icon;
       
       streaksHtml += `
         <div class="task" style="margin-bottom:8px;">
