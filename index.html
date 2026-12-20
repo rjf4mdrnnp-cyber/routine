@@ -25,8 +25,9 @@
     -webkit-font-smoothing:antialiased; min-height:100vh;
   }
   .wrap{max-width:520px;margin:0 auto;padding:0 16px}
-  
-  /* RPG HEADER */
+  .offline-banner{position:fixed;top:0;left:0;right:0;background:var(--beige-dim);color:#0A0E17;text-align:center;font-size:12px;font-weight:600;padding:6px;z-index:300;display:none;}
+  .offline-banner.show{display:block;}
+
   .rpg-header { background: linear-gradient(135deg, #141A26, #1a2235); border: 1px solid var(--orange); border-radius: 16px; padding: 16px; margin: 16px 0 8px 0; position: relative; overflow: hidden; cursor: pointer; transition: transform 0.2s;}
   .rpg-header:active { transform: scale(0.98); }
   .rpg-header::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: var(--orange); }
@@ -36,7 +37,6 @@
   .xp-bar-fill { height: 100%; background: linear-gradient(90deg, var(--orange), var(--gold)); width: 0%; transition: width 0.5s ease;}
   .xp-text { display: flex; justify-content: space-between; font-size: 11px; color: var(--beige-dim);}
 
-  /* QUESTS CARD */
   .quest-card { background: linear-gradient(135deg, #1a2235, #141A26); border: 1px solid var(--purple); border-radius: 12px; padding: 12px; margin-bottom: 16px; }
   .quest-item { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.1); }
   .quest-item:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
@@ -48,11 +48,11 @@
   .date-title{text-align:center;flex:1}
   .date-title .day{font-size:18px;font-weight:600;text-transform:capitalize;color:var(--beige);}
   .date-title .sub{font-size:12px;color:var(--beige-dim);margin-top:2px}
-  
+
   .card{background:var(--card);border-radius:16px;padding:16px;margin:12px 0;border:1px solid var(--line)}
   .card-title{font-size:14px;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:6px;color:var(--orange-light);}
   .card-text{font-size:13px;color:var(--beige-dim);line-height:1.4;}
-  
+
   .frog{background:linear-gradient(135deg,#2a1f14,#1a1410);border:1px solid #4a3a2a;border-radius:16px;padding:16px;margin:12px 0;animation:frogPulse 2.5s infinite}
   .frog.late{background:linear-gradient(135deg,#3a1a1a,#2a1414);border-color:#5a2a2a;animation:none}
   @keyframes frogPulse{0%,100%{border-color:#4a3a2a}50%{border-color:var(--orange)}}
@@ -61,7 +61,7 @@
   .frog-title{font-weight:600;font-size:15px;color:var(--beige);}
   .frog-sub{font-size:13px;color:var(--beige-dim);margin-top:2px}
   .frog-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
-  
+
   .btn{border:none;border-radius:10px;padding:10px 14px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;display:inline-block;text-align:center;transition:all .2s;}
   .btn.green{background:var(--green);color:#0A0E17;}
   .btn.orange{background:var(--orange);color:#0A0E17;}
@@ -69,17 +69,17 @@
   .btn.blue{background:#3B82F6;color:#fff}
   .btn.purple{background:var(--purple);color:#fff}
   .btn.full{width:100%;margin-top:8px;}
-  
+
   .progress-wrap{margin:16px 0 8px}
   .progress-label{display:flex;justify-content:space-between;font-size:12px;color:var(--beige-dim);margin-bottom:6px}
   .progress-bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
   .progress-bar>div{height:100%;background:var(--orange);border-radius:3px;transition:width .3s}
-  
+
   .stats-card{display:flex;justify-content:space-between;align-items:center;background:var(--card);border-radius:12px;padding:14px;margin:12px 0;border:1px solid var(--line);}
   .stat-item{text-align:center;width:50%;}
   .stat-val{font-size:18px;font-weight:700;color:var(--orange-light)}
   .stat-label{font-size:11px;color:var(--beige-dim);text-transform:uppercase;margin-top:2px}
-  
+
   .section{margin:20px 0}
   .section-title{font-size:11px;font-weight:700;letter-spacing:1.5px;color:var(--beige-dim);text-transform:uppercase;margin-bottom:8px;padding-left:4px}
   .task{display:flex;align-items:flex-start;gap:12px;background:var(--card);border-radius:12px;padding:12px 14px;margin-bottom:8px;transition:opacity .2s;border-left:3px solid transparent;}
@@ -95,12 +95,12 @@
   .task-note{font-size:12px;color:var(--orange-light);margin-top:6px;font-style:italic;background:rgba(255,138,0,0.1);padding:6px 8px;border-radius:6px;}
   .measured{color:var(--green)}
   .declared{color:var(--orange)}
-  
+
   .task-btns { display:flex; gap:4px; }
   .task-btn{background:var(--line);border:none;color:var(--beige);width:36px;height:36px;border-radius:10px;font-size:14px;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;}
   .task-btn:active{background:var(--orange);color:#0A0E17}
   .task-btn.skip { font-size: 11px; font-weight: bold; color: var(--beige-dim); }
-  
+
   .timer-bar{position:fixed;bottom:60px;left:0;right:0;background:var(--card);border-top:1px solid var(--orange);padding:14px 16px;z-index:50;box-shadow:0 -4px 12px rgba(0,0,0,0.3);}
   .timer-inner{max-width:520px;margin:0 auto;display:flex;align-items:center;gap:14px}
   .timer-info{flex:1;min-width:0}
@@ -110,9 +110,9 @@
   .timer-actions{display:flex;gap:8px}
   .timer-btn{width:44px;height:44px;border-radius:12px;border:none;background:var(--line);color:var(--beige);font-size:16px;cursor:pointer}
   .timer-btn.stop{background:var(--green);color:#0A0E17;font-weight:bold;}
-  
-  .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:100;display:flex;align-items:center;justify-content:center;padding:16px; backdrop-filter: blur(4px);}
-  .modal{background:var(--card);border-radius:20px;padding:24px;width:100%;max-width:520px;animation:zoomIn .3s ease;border:1px solid var(--line); text-align:center;}
+
+  .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:100;display:flex;align-items:center;justify-content:center;padding:16px; backdrop-filter: blur(4px); overflow-y:auto;}
+  .modal{background:var(--card);border-radius:20px;padding:24px;width:100%;max-width:520px;animation:zoomIn .3s ease;border:1px solid var(--line); text-align:center; max-height:90vh; overflow-y:auto;}
   @keyframes zoomIn{from{transform:scale(0.9);opacity:0}to{transform:scale(1);opacity:1}}
   .modal-title{font-size:18px;font-weight:700;margin-bottom:8px;color:var(--beige);}
   .modal-sub{font-size:14px;color:var(--beige-dim);margin-bottom:20px}
@@ -121,7 +121,7 @@
   .dur-btn:active{background:var(--orange);color:#0A0E17}
   .custom-input{width:100%;background:var(--line);border:1px solid var(--line);color:var(--beige);padding:12px;border-radius:12px;font-size:15px;margin-bottom:12px;font-family:inherit;outline:none;}
   .custom-input:focus{border-color:var(--orange);}
-  
+
   .bottom-nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 0 calc(10px + env(safe-area-inset-bottom));z-index:60;}
   .nav-item{background:none;border:none;color:var(--beige-dim);font-size:20px;display:flex;flex-direction:column;align-items:center;cursor:pointer;font-family:inherit; width:25%;}
   .nav-item span{font-size:10px;margin-top:2px;font-weight:600;}
@@ -129,7 +129,7 @@
 
   .quick-actions{display:flex; gap:8px; margin:12px 0;}
   .quick-btn{flex:1; background:var(--card); border:1px solid var(--line); color:var(--beige); padding:10px; border-radius:12px; font-size:13px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:6px;}
-  
+
   .mood-grid{display:flex; justify-content:space-between; margin-bottom:12px;}
   .mood-btn{background:var(--line); border:2px solid transparent; font-size:24px; padding:8px; border-radius:50%; cursor:pointer; transition:all .2s;}
   .mood-btn.selected{border-color:var(--orange); background:rgba(255,138,0,0.2); transform:scale(1.1);}
@@ -140,7 +140,7 @@
 
   .coach-card { background: linear-gradient(135deg, #141A26, #0e131c); border-left: 4px solid var(--orange); text-align: left;}
   .coach-tip { background: rgba(255, 138, 0, 0.1); padding: 8px; border-radius: 8px; margin-top: 8px; font-size: 12px; color: var(--orange-light); }
-  
+
   #toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-100px); background: var(--green); color: #0A0E17; padding: 12px 24px; border-radius: 30px; font-weight: bold; box-shadow: 0 4px 12px rgba(0,0,0,0.3); z-index: 200; transition: transform 0.3s ease; display: flex; align-items: center; gap: 8px; max-width: 90%; text-align: center;}
   #toast.show { transform: translateX(-50%) translateY(0); }
 
@@ -150,9 +150,38 @@
   .stat-bar-label { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; }
   .stat-bar-bg { width: 100%; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
   .stat-bar-fill { height: 100%; background: var(--orange); border-radius: 4px; }
+
+  .donut-wrap{display:flex; flex-direction:column; align-items:center; margin:8px 0;}
+  .donut-center{font-size:12px; fill:var(--beige); font-weight:700;}
+  .donut-center-sub{font-size:9px; fill:var(--beige-dim);}
+  .donut-legend{display:flex; flex-wrap:wrap; gap:6px 12px; justify-content:center; margin-top:12px; font-size:12px;}
+  .legend-item{display:flex; align-items:center; gap:5px;}
+  .legend-dot{width:10px; height:10px; border-radius:3px;}
+
+  .week-mini{display:flex; justify-content:space-between; align-items:flex-end; height:60px; gap:4px; margin:8px 0;}
+  .week-mini-bar{flex:1; display:flex; flex-direction:column; align-items:center; gap:2px;}
+  .week-mini-bar-fill{width:100%; background:var(--orange); border-radius:3px 3px 0 0; min-height:2px;}
+  .week-mini-label{font-size:9px; color:var(--beige-dim);}
+
+  .recurring-item{display:flex; justify-content:space-between; align-items:center; padding:10px 12px; background:var(--card); border:1px solid var(--line); border-radius:10px; margin-bottom:6px; font-size:13px;}
+
+  .breath-circle{width:150px; height:150px; border-radius:50%; background:radial-gradient(circle, var(--orange) 0%, var(--orange-light) 100%); margin:20px auto; animation:breath 4s infinite ease-in-out; display:flex; align-items:center; justify-content:center; color:#0A0E17; font-weight:bold; font-size:14px;}
+  @keyframes breath{0%,100%{transform:scale(1)}50%{transform:scale(1.3)}}
+
+  .gratitude-entry{padding:10px; background:var(--card); border-left:3px solid var(--pink); border-radius:8px; margin-bottom:8px; font-size:13px;}
+  .gratitude-date{font-size:10px; color:var(--beige-dim); text-transform:uppercase;}
+
+  .focus-mode-overlay{position:fixed; inset:0; background:var(--bg); z-index:150; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px; text-align:center;}
+  .focus-task-title{font-size:24px; font-weight:700; margin:16px 0; color:var(--beige);}
+  .focus-task-icon{font-size:60px;}
+  .focus-timer{font-size:64px; font-weight:700; font-variant-numeric:tabular-nums; color:var(--orange-light); margin:16px 0;}
+
+  .checkin-option{display:block; width:100%; padding:12px; margin-bottom:8px; background:var(--line); border:1px solid var(--line); color:var(--beige); border-radius:10px; font-size:14px; cursor:pointer; text-align:left; font-family:inherit;}
+  .checkin-option:hover, .checkin-option:active{border-color:var(--orange); background:rgba(255,138,0,0.1);}
 </style>
 </head>
 <body>
+<div id="offline-banner" class="offline-banner">📴 Mode hors-ligne — tes données restent enregistrées</div>
 <div id="toast">🌟 <span id="toast-msg">Génial !</span></div>
 <div class="wrap" id="app"></div>
 
@@ -169,8 +198,20 @@
 "use strict";
 
 const STORE = 'routine_v1';
+const DB_NAME = 'RoutineDB';
+const DB_VERSION = 1;
+let db = null;
+
 const DAY_NAMES = ['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
 const MONTHS = ['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+
+const DOMAIN_COLORS = {
+  spi:'#A78BFA', godot:'#60A5FA', da:'#F472B6', design:'#FF8A00',
+  designL:'#FFB347', scenario:'#34D399', scenarioL:'#34D399',
+  montage:'#F87171', etudes:'#FBBF24', photo:'#FB923C', prep:'#FBBF24',
+  buffer:'#9CA3AF', salle:'#EF4444', dessin:'#F472B6', detente:'#A78BFA',
+  repos:'#A78BFA', micro:'#F472B6', default:'#9CA3AF'
+};
 
 const DEF = {
   spi:      { icon:'🐸', title:'Spiritualité',          cat:'ancre',  type:'seance', range:[15,120], def:30 },
@@ -214,6 +255,8 @@ const SCIENTIFIC_TIPS = [
   "Eat the Frog : la tâche la plus dure le matin évite qu'elle pèse sur ta journée."
 ];
 
+const TITLES = ["Invocatrice Novice", "Invocatrice Créative", "Stratège Digitale", "Architecte de Mondes", "Maîtresse du Temps", "Légende Vivante"];
+
 function pad2(n){ return String(n).padStart(2,'0'); }
 function keyOf(d){ return d.getFullYear() + '-' + pad2(d.getMonth()+1) + '-' + pad2(d.getDate()); }
 function todayKey(){ return keyOf(new Date()); }
@@ -232,116 +275,137 @@ function calculateAge(dobString) {
   if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) age--;
   return age;
 }
-
-const TITLES = ["Invocatrice Novice", "Invocatrice Créative", "Stratège Digitale", "Architecte de Mondes", "Maîtresse du Temps", "Légende Vivante"];
+function daysUntilBirthday(dobString) {
+  if (!dobString) return 0;
+  const today = new Date();
+  const b = new Date(dobString);
+  let next = new Date(today.getFullYear(), b.getMonth(), b.getDate());
+  if (next < today) next = new Date(today.getFullYear()+1, b.getMonth(), b.getDate());
+  return Math.ceil((next - today) / 86400000);
+}
 
 function getLevelData(xp) {
   let level = 1;
   let xpNeeded = 500;
   let currentXp = xp;
-  
   while (currentXp >= xpNeeded) {
     currentXp -= xpNeeded;
     level++;
     xpNeeded = 500 + (level * 250);
   }
-  
   let titleIndex = Math.min(Math.floor((level - 1) / 3), TITLES.length - 1);
-  
   return { level, currentXp, xpNeeded, title: TITLES[titleIndex] };
 }
 
+// --- INDEXEDDB ---
+function openDB(){
+  return new Promise((resolve, reject) => {
+    if (!('indexedDB' in window)) return reject('no idb');
+    const req = indexedDB.open(DB_NAME, DB_VERSION);
+    req.onupgradeneeded = e => {
+      const d = e.target.result;
+      if (!d.objectStoreNames.contains('kv')) d.createObjectStore('kv');
+    };
+    req.onsuccess = e => resolve(e.target.result);
+    req.onerror = e => reject(e);
+  });
+}
+async function idbSet(key, val){
+  if (!db) return;
+  return new Promise(res => {
+    const tx = db.transaction('kv','readwrite');
+    tx.objectStore('kv').put(val, key);
+    tx.oncomplete = res;
+    tx.onerror = res;
+  });
+}
+async function idbGet(key){
+  if (!db) return null;
+  return new Promise(res => {
+    const tx = db.transaction('kv','readonly');
+    const req = tx.objectStore('kv').get(key);
+    req.onsuccess = () => res(req.result || null);
+    req.onerror = () => res(null);
+  });
+}
+
 let currentTab = 'today';
+
+function migrateState(s) {
+  if (!s) return s;
+  if (s.version === 1) {
+    s.version = 2;
+    s.settings.school = "Bachelor 2 Marketing Digital / Business International";
+    if (!s.skips) s.skips = {};
+    if (!s.streaks) s.streaks = {};
+    s.xp = 0;
+    for (const dateKey in s.days) {
+      s.days[dateKey].tasks.forEach(t => {
+        if (t.done) { s.xp += 20; if (t.cat === 'ancre') s.xp += 30; }
+        if (t.minutes) s.xp += t.minutes;
+      });
+    }
+  }
+  if (s.version === 2) {
+    s.version = 3;
+    if (!s.victories) s.victories = [];
+    if (!s.recurringTasks) s.recurringTasks = [];
+    if (!s.offDays) s.offDays = [];
+    if (!s.gratitude) s.gratitude = [];
+    if (!s.taskFailureReasons) s.taskFailureReasons = {};
+    if (!s.adviceHistory) s.adviceHistory = [];
+    if (!s.tipHistory) s.tipHistory = [];
+    if (!s.settings.music) s.settings.music = { creat: "", focus: "", relax: "" };
+    if (!s.quests) s.quests = {};
+  }
+  if (s.version === 3) {
+    if (!s.sleep) s.sleep = {};
+    if (!s.water) s.water = {};
+    if (!s.mood) s.mood = {};
+    if (!s.energy) s.energy = {};
+    if (!s.lastActivity) s.lastActivity = Date.now();
+    if (!s.settings.notifInterval) s.settings.notifInterval = 90;
+    if (!s.settings.name) s.settings.name = 'Megane';
+    if (!s.settings.dob) s.settings.dob = '2006-11-08';
+    if (!s.settings.wakeTime) s.settings.wakeTime = '07:00';
+    if (!s.settings.school) s.settings.school = "";
+    if (!s.streaks) s.streaks = {};
+    if (!s.skips) s.skips = {};
+    if (!s.quests) s.quests = {};
+    if (!s.victories) s.victories = [];
+    if (!s.recurringTasks) s.recurringTasks = [];
+    if (!s.offDays) s.offDays = [];
+    if (!s.gratitude) s.gratitude = [];
+    if (!s.taskFailureReasons) s.taskFailureReasons = {};
+    if (!s.adviceHistory) s.adviceHistory = [];
+    if (!s.tipHistory) s.tipHistory = [];
+    if (!s.settings.music) s.settings.music = { creat: "", focus: "", relax: "" };
+    return s;
+  }
+  return s;
+}
 
 function loadState(){
   try {
     const raw = localStorage.getItem(STORE);
     if (raw) {
       const s = JSON.parse(raw);
-      
-      if (s.version === 1) {
-        s.version = 2;
-        s.settings.school = "Bachelor 2 Marketing Digital / Business International";
-        if (!s.skips) s.skips = {};
-        if (!s.streaks) s.streaks = {};
-        s.xp = 0;
-        for (const dateKey in s.days) {
-          s.days[dateKey].tasks.forEach(t => {
-            if (t.done) {
-              s.xp += 20;
-              if (t.cat === 'ancre') s.xp += 30;
-            }
-            if (t.minutes) s.xp += t.minutes;
-          });
-        }
-      }
-      
-      if (s.version === 2) {
-        if (!s.sleep) s.sleep = {};
-        if (!s.water) s.water = {};
-        if (!s.mood) s.mood = {};
-        if (!s.energy) s.energy = {};
-        if (!s.victories) s.victories = [];
-        if (!s.lastActivity) s.lastActivity = Date.now();
-        if (!s.settings.notifInterval) s.settings.notifInterval = 90;
-        if (!s.settings.name) s.settings.name = 'Megane';
-        if (!s.settings.dob) s.settings.dob = '2006-11-08';
-        if (!s.settings.wakeTime) s.settings.wakeTime = '07:00';
-        if (!s.settings.school) s.settings.school = "";
-        if (!s.settings.music) s.settings.music = { creat: "", focus: "", relax: "" };
-        if (!s.quests) s.quests = {};
-        
-        for (const code in s.streaks) {
-          if (code === 'undefined' || code === 'custom' || code === 'frog_custom') {
-            let found = false;
-            for (const dateKey in s.days) {
-              const task = s.days[dateKey].tasks.find(t => t.taskCode === code && t.done);
-              if (task) {
-                s.streaks[code].title = task.title;
-                s.streaks[code].icon = task.icon;
-                found = true;
-                break;
-              }
-            }
-            if (!found) {
-              s.streaks[code].title = 'Activité archivée';
-              s.streaks[code].icon = '⭐';
-            }
-          }
-          if (!s.streaks[code].record) s.streaks[code].record = s.streaks[code].count;
-          if (!s.streaks[code].title) {
-            if (DEF[code]) s.streaks[code].title = DEF[code].title;
-            else s.streaks[code].title = code;
-          }
-          if (!s.streaks[code].icon) {
-            if (DEF[code]) s.streaks[code].icon = DEF[code].icon;
-            else s.streaks[code].icon = '⭐';
-          }
-        }
-        
-        return s;
-      }
+      return migrateState(s);
     }
   } catch(e){ console.warn(e); }
-  
   return {
-    version: 2,
+    version: 3,
     settings: { wake:'07:00', sleepTarget:'23:00', notifInterval: 90, name: 'Megane', dob: '2006-11-08', wakeTime: '07:00', school: "Bachelor 2 Marketing Digital / Business International", music: { creat: "", focus: "", relax: "" } },
     xp: 0,
     streak: { spi: 0, last: null },
-    days: {},
-    sleep: {},
-    water: {},
-    mood: {},
-    energy: {},
-    streaks: {},
-    skips: {},
-    quests: {},
-    victories: [],
-    active: null,
-    lastActivity: Date.now()
+    days: {}, sleep: {}, water: {}, mood: {}, energy: {},
+    streaks: {}, skips: {}, quests: {}, victories: [],
+    recurringTasks: [], offDays: [], gratitude: [],
+    taskFailureReasons: {}, adviceHistory: [], tipHistory: [],
+    active: null, lastActivity: Date.now()
   };
 }
+
 let state = loadState();
 let viewKey = todayKey();
 let tickHandle = null;
@@ -349,26 +413,22 @@ let audioCtx = null;
 let notifInterval = null;
 let currentMusicMode = 'focus';
 
-function save(){ try { localStorage.setItem(STORE, JSON.stringify(state)); } catch(e){ console.warn(e); } }
+function save(){
+  try { localStorage.setItem(STORE, JSON.stringify(state)); } catch(e){ console.warn(e); }
+  idbSet('state', state);
+}
 function logActivity() { state.lastActivity = Date.now(); save(); }
 
 function addVictory(title, desc, icon) {
-  state.victories.unshift({
-    date: todayKey(),
-    title: title,
-    desc: desc,
-    icon: icon || '🏆'
-  });
+  state.victories.unshift({ date: todayKey(), title, desc, icon: icon || '🏆' });
   save();
 }
 
-function addXP(amount, reason) {
+function addXP(amount, reason, isTime) {
   state.xp += amount;
   save();
-  
   const oldLevel = getLevelData(state.xp - amount).level;
   const newLevelData = getLevelData(state.xp);
-  
   if (newLevelData.level > oldLevel) {
     showLevelUpModal(newLevelData.level, newLevelData.title);
     addVictory("Niveau " + newLevelData.level + " atteint !", "Tu es maintenant " + newLevelData.title, "⭐");
@@ -402,14 +462,13 @@ function showXPInfoModal() {
       <div style="font-size:40px; margin-bottom:12px;">✨</div>
       <div class="modal-title">À quoi servent les XP ?</div>
       <div class="card-text" style="text-align:left; margin: 16px 0;">
-        Les XP (Points d'Expérience) récompensent chaque effort que tu fournis, peu importe sa taille :
+        Les XP (Points d'Expérience) récompensent chaque effort que tu fournis :
         <ul style="padding-left:20px; margin-top:8px; margin-bottom:16px;">
           <li>1 minute de focus = 1 XP</li>
           <li>1 tâche normale terminée = 20 XP</li>
           <li>1 priorité (Grenouille) mangée = 50 XP</li>
         </ul>
-        Ils te permettent de changer de <strong>Titre</strong>. Tu es actuellement <strong>${levelData.title}</strong>.<br>
-        Continue à accumuler de l'XP pour débloquer les titres suivants comme "Stratège Digitale" ou "Maîtresse du Temps" !
+        Tu es actuellement <strong>${levelData.title}</strong>.
       </div>
       <button class="btn orange full" onclick="document.getElementById('xp-info-modal').remove()">J'ai compris</button>
     </div>`;
@@ -423,38 +482,39 @@ function materialize(key){
   const wk = weekIndex(d);
   if (dayName === 'samedi' && wk % 2 === 0) cats.splice(1, 0, 'photo');
   if (dayName === 'mardi'  && wk % 2 === 1) cats.splice(2, 0, 'photo');
-  return cats.map((c, i) => {
+  const tasks = cats.map((c, i) => {
     const def = DEF[c];
     return {
       id: key + '-' + i + '-' + c,
-      taskCode: c,
-      cat: def.cat,
-      icon: def.icon,
-      title: def.title,
-      type: def.type,
-      range: def.range ? [...def.range] : null,
-      def: def.def || null,
-      done: false,
-      skipped: false,
-      minutes: 0,
-      sessions: [],
-      note: "",
-      scheduledTime: "",
-      notified: false,
-      isAutoPriorityPrompted: false
+      taskCode: c, cat: def.cat, icon: def.icon, title: def.title, type: def.type,
+      range: def.range ? [...def.range] : null, def: def.def || null,
+      done: false, skipped: false, minutes: 0, sessions: [], note: "",
+      scheduledTime: "", notified: false, isAutoPriorityPrompted: false
     };
   });
+  // Ajouter tâches récurrentes pour ce jour
+  const dayOfWeek = d.getDay();
+  (state.recurringTasks || []).forEach(r => {
+    if (r.active && r.dayOfWeek === dayOfWeek) {
+      tasks.push({
+        id: key + '-recur-' + r.id,
+        taskCode: 'recur_' + r.id, cat: 'custom', icon: r.icon || '📌',
+        title: r.title, type: 'seance', range: [15,60], def: 15,
+        done: false, skipped: false, minutes: 0, sessions: [], note: "",
+        scheduledTime: "", notified: false, isAutoPriorityPrompted: false
+      });
+    }
+  });
+  return tasks;
 }
 function getDay(key){
   if (!state.days[key]) { state.days[key] = { tasks: materialize(key) }; save(); }
   return state.days[key];
 }
 
-// --- GESTION DES QUÊTES ---
 function getQuests() {
   const t = todayKey();
   const w = weekIndex(new Date());
-  
   if (!state.quests) state.quests = {};
   if (!state.quests[t]) {
     const dPool = [
@@ -464,7 +524,6 @@ function getQuests() {
     ];
     state.quests[t] = { daily: JSON.parse(JSON.stringify(dPool[Math.floor(Math.random() * dPool.length)])), dailyProgress: 0, dailyDone: false };
   }
-  
   if (!state.quests.week || state.quests.week.w !== w) {
     const wPool = [
       { id: 'w1', text: "Accumuler 150 min de focus", type: 'minutes', target: 150, xp: 150 },
@@ -473,19 +532,16 @@ function getQuests() {
     ];
     state.quests.week = { w: w, quest: JSON.parse(JSON.stringify(wPool[Math.floor(Math.random() * wPool.length)])), progress: 0, done: false };
   }
-  
   return { daily: state.quests[t], week: state.quests.week };
 }
 
 function updateQuestsOnComplete(task, minutes) {
   const q = getQuests();
-  
   if (!q.daily.dailyDone) {
     let inc = 0;
     if (q.daily.daily.type === 'frog' && task.cat === 'ancre') inc = 1;
     if (q.daily.daily.type === 'minutes') inc = minutes;
     if (q.daily.daily.type === 'creat' && task.cat === 'créatif') inc = 1;
-    
     q.daily.dailyProgress += inc;
     if (q.daily.dailyProgress >= q.daily.daily.target) {
       q.daily.dailyDone = true;
@@ -494,13 +550,11 @@ function updateQuestsOnComplete(task, minutes) {
       addVictory("Quête Quotidienne réussie", q.daily.daily.text, "📜");
     }
   }
-  
   if (!q.week.done) {
     let inc = 0;
     if (q.week.quest.type === 'minutes') inc = minutes;
     if (q.week.quest.type === 'tasks') inc = 1;
     if (q.week.quest.type === 'design' && (task.taskCode === 'design' || task.taskCode === 'designL')) inc = 1;
-    
     q.week.progress += inc;
     if (q.week.progress >= q.week.quest.target) {
       q.week.done = true;
@@ -509,53 +563,39 @@ function updateQuestsOnComplete(task, minutes) {
       addVictory("Quête Hebdomadaire réussie", q.week.quest.text, "👑");
     }
   }
-  
   save();
 }
 
-// --- LECTEUR DE MUSIQUE ---
+// --- MUSIQUE ---
 function openMusicMenu() {
   const audio = document.getElementById('bg-audio');
   const isPlaying = !audio.paused && audio.src;
-  
   const modal = document.createElement('div');
   modal.className = 'modal-bg';
   modal.id = 'music-modal';
   modal.innerHTML = `
     <div class="modal">
       <div class="modal-title">🎵 Ambiances</div>
-      <div class="modal-sub">Choisis une ambiance. Tu peux coller un lien MP3 pour chaque mode.</div>
-      
-      <button class="btn ${currentMusicMode==='creat'?'orange':'ghost'} full" style="text-align:left; padding-left:20px;" onclick="setMusic('creat')">🎨 Créativité (Dessin, DA)</button>
-      <button class="btn ${currentMusicMode==='focus'?'orange':'ghost'} full" style="text-align:left; padding-left:20px;" onclick="setMusic('focus')">🧠 Focus (Études, Godot)</button>
+      <div class="modal-sub">Choisis une ambiance et colle un lien MP3.</div>
+      <button class="btn ${currentMusicMode==='creat'?'orange':'ghost'} full" style="text-align:left; padding-left:20px;" onclick="setMusic('creat')">🎨 Créativité</button>
+      <button class="btn ${currentMusicMode==='focus'?'orange':'ghost'} full" style="text-align:left; padding-left:20px;" onclick="setMusic('focus')">🧠 Focus</button>
       <button class="btn ${currentMusicMode==='relax'?'orange':'ghost'} full" style="text-align:left; padding-left:20px;" onclick="setMusic('relax')">☁️ Détente</button>
-      
       <div style="margin: 16px 0; border-top: 1px solid var(--line); padding-top:16px;">
         <div class="card-text" style="margin-bottom:8px;">Lien MP3 pour l'ambiance "${currentMusicMode}" :</div>
         <input type="text" id="music-url" class="custom-input" placeholder="https://..." value="${state.settings.music[currentMusicMode] || ''}">
         <button class="btn green full" onclick="saveMusicUrl()">Enregistrer le lien</button>
       </div>
-      
-      ${isPlaying ? `<button class="btn red full" style="background:var(--red); color:white; margin-top:12px;" onclick="stopMusic()">⏸ Arrêter la musique</button>` : ''}
+      ${isPlaying ? `<button class="btn full" style="background:var(--red); color:white; margin-top:12px;" onclick="stopMusic()">⏸ Arrêter la musique</button>` : ''}
       <button class="btn ghost full" onclick="document.getElementById('music-modal').remove()">Fermer</button>
     </div>`;
   document.body.appendChild(modal);
 }
-
 function setMusic(mode) {
   currentMusicMode = mode;
   const audio = document.getElementById('bg-audio');
   const url = state.settings.music[mode];
-  
-  if (!url) {
-    alert("Aucun lien MP3 pour cette ambiance. Colle un lien ci-dessous !");
-    openMusicMenu();
-    return;
-  }
-  
-  if (audio.src !== url) {
-    audio.src = url;
-  }
+  if (!url) { alert("Aucun lien MP3 pour cette ambiance."); openMusicMenu(); return; }
+  if (audio.src !== url) audio.src = url;
   audio.play().then(() => {
     document.getElementById('music-toggle').classList.add('playing');
     document.getElementById('music-toggle').innerHTML = '⏸';
@@ -563,7 +603,6 @@ function setMusic(mode) {
     showToast("Ambiance " + mode + " lancée !");
   }).catch(e => alert("Erreur de lecture. Vérifie le lien MP3."));
 }
-
 function saveMusicUrl() {
   const url = document.getElementById('music-url').value.trim();
   state.settings.music[currentMusicMode] = url;
@@ -571,7 +610,6 @@ function saveMusicUrl() {
   showToast("Lien enregistré !");
   document.getElementById('music-modal').remove();
 }
-
 function stopMusic() {
   const audio = document.getElementById('bg-audio');
   audio.pause();
@@ -580,6 +618,7 @@ function stopMusic() {
   document.getElementById('music-modal').remove();
 }
 
+// --- TIMER ---
 function ensureAudio(){
   if (!audioCtx) { try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){} }
   if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
@@ -608,25 +647,19 @@ function startTask(taskId, minutes){
   ensureAudio();
   logActivity();
   state.active = {
-    taskId,
-    dateKey: viewKey,
-    targetMin: minutes,
-    accumulatedMs: 0,
-    lastResume: Date.now(),
-    paused: false,
-    isBreak: false
+    taskId, dateKey: viewKey, targetMin: minutes,
+    accumulatedMs: 0, lastResume: Date.now(), paused: false, isBreak: false
   };
   save();
   closePicker();
   render();
   if (tickHandle) clearInterval(tickHandle);
   tickHandle = setInterval(tick, 250);
-
   const day = getDay(viewKey);
   const task = day.tasks.find(t => t.id === taskId);
   if (task && state.settings.music.focus && !document.getElementById('bg-audio').src) {
-      currentMusicMode = 'focus';
-      setMusic('focus');
+    currentMusicMode = 'focus';
+    setMusic('focus');
   }
 }
 function tick(){
@@ -634,18 +667,19 @@ function tick(){
   const elapsed = currentElapsed();
   if (elapsed >= state.active.targetMin * 60000){ finishTimer(false); return; }
   renderTimerBar();
+  updateFocusOverlay();
 }
 function pauseTimer(){
   if (!state.active || state.active.paused) return;
   state.active.accumulatedMs += Date.now() - state.active.lastResume;
   state.active.paused = true;
-  save(); renderTimerBar();
+  save(); renderTimerBar(); updateFocusOverlay();
 }
 function resumeTimer(){
   if (!state.active || !state.active.paused) return;
   state.active.lastResume = Date.now();
   state.active.paused = false;
-  save(); renderTimerBar();
+  save(); renderTimerBar(); updateFocusOverlay();
 }
 function stopTimer(){ finishTimer(true); }
 function finishTimer(manual){
@@ -656,10 +690,9 @@ function finishTimer(manual){
   const dateKey = state.active.dateKey;
   const isBreak = state.active.isBreak;
   const minutes = Math.min(targetMin, Math.max(0, Math.round(elapsed / 60000)));
-
   state.active = null;
   if (tickHandle){ clearInterval(tickHandle); tickHandle = null; }
-
+  closeFocusOverlay();
   if (minutes >= 1 && !isBreak){
     logActivity();
     const day = getDay(dateKey);
@@ -671,20 +704,16 @@ function finishTimer(manual){
         minutes, target: targetMin, manual,
       });
       task.minutes += minutes;
-      
-      addXP(minutes, "Temps de focus");
-
+      addXP(minutes, "Temps de focus", true);
       if (minutes >= targetMin * 0.8) {
         task.done = true;
         if (task.cat === 'ancre') addXP(50, "Grenouille mangée !");
         else addXP(20, "Quête accomplie");
-        
         checkStreaks(task);
         updateQuestsOnComplete(task, minutes);
       }
     }
   }
-  
   if (!manual) {
     beep();
     if (!isBreak && targetMin >= 15 && minutes >= targetMin * 0.8) {
@@ -693,18 +722,14 @@ function finishTimer(manual){
       setTimeout(() => alert("Pause terminée " + state.settings.name + " ! Prête à reprendre ? 💪"), 500);
     }
   }
-  
-  save();
-  render();
+  save(); render();
 }
-
 function showToast(msg) {
   const toast = document.getElementById('toast');
   document.getElementById('toast-msg').innerText = msg;
   toast.classList.add('show');
   setTimeout(() => toast.classList.remove('show'), 3000);
 }
-
 function showPomodoroBreak() {
   const modal = document.createElement('div');
   modal.className = 'modal-bg';
@@ -713,19 +738,55 @@ function showPomodoroBreak() {
     <div class="modal">
       <div style="font-size:48px; margin-bottom:12px;">☕</div>
       <div class="modal-title" style="font-size:20px;">C'est l'heure de la pause ${state.settings.name} !</div>
-      <div class="modal-sub" style="margin-top:8px;">Tu as bien travaillé. Repose tes yeux et étire-toi.</div>
+      <div class="modal-sub" style="margin-top:8px;">Repose tes yeux, étire-toi.</div>
       <button class="btn orange full" onclick="startBreak()">Lancer 5 min de pause</button>
       <button class="btn ghost full" onclick="document.getElementById('pomodoro-modal').remove()">Ignorer</button>
     </div>`;
   document.body.appendChild(modal);
 }
-
 function startBreak() {
   document.getElementById('pomodoro-modal').remove();
   state.active = { taskId: 'break', dateKey: todayKey(), targetMin: 5, accumulatedMs: 0, lastResume: Date.now(), paused: false, isBreak: true };
   save(); render(); tickHandle = setInterval(tick, 250);
 }
 
+// --- MODE FOCUS ---
+function enterFocusMode() {
+  if (!state.active) { alert("Lance d'abord une tâche."); return; }
+  let el = document.getElementById('focus-overlay');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'focus-overlay';
+    el.className = 'focus-mode-overlay';
+    document.body.appendChild(el);
+  }
+  updateFocusOverlay();
+  el.onclick = (e) => {
+    if (e.target === el) closeFocusOverlay();
+  };
+}
+function updateFocusOverlay() {
+  const el = document.getElementById('focus-overlay');
+  if (!el || !state.active) return;
+  const day = getDay(state.active.dateKey);
+  const task = day.tasks.find(t => t.id === state.active.taskId);
+  const elapsed = currentElapsed();
+  const remaining = Math.max(0, state.active.targetMin * 60000 - elapsed);
+  const mm = Math.floor(remaining / 60000);
+  const ss = Math.floor((remaining % 60000) / 1000);
+  el.innerHTML = `
+    <div class="focus-task-icon">${task ? task.icon : '☕'}</div>
+    <div class="focus-task-title">${task ? esc(task.title) : 'Pause'}</div>
+    <div class="focus-timer">${pad2(mm)}:${pad2(ss)}</div>
+    <button class="btn ghost" onclick="closeFocusOverlay()">✕ Sortir du mode focus</button>
+  `;
+}
+function closeFocusOverlay() {
+  const el = document.getElementById('focus-overlay');
+  if (el) el.remove();
+}
+
+// --- STREAKS ---
 function getPreviousScheduledDay(taskCode, currentDateStr) {
   let d = new Date(currentDateStr + 'T12:00:00');
   for (let i = 1; i <= 7; i++) {
@@ -735,52 +796,32 @@ function getPreviousScheduledDay(taskCode, currentDateStr) {
     let scheduled = [...TEMPLATE[dayName]];
     if (dayName === 'samedi' && wk % 2 === 0) scheduled.push('photo');
     if (dayName === 'mardi' && wk % 2 === 1) scheduled.push('photo');
-    
-    if (scheduled.includes(taskCode) || taskCode.includes('custom') || taskCode.includes('frog')) {
+    if (scheduled.includes(taskCode) || taskCode.includes('custom') || taskCode.includes('frog') || taskCode.includes('recur')) {
       return keyOf(d);
     }
   }
   return null;
 }
-
 function checkStreaks(task) {
   const code = task.taskCode;
-  
-  if (!state.streaks[code]) {
-    state.streaks[code] = { count: 0, last: null, record: 0 };
-  }
-  
+  if (!state.streaks[code]) state.streaks[code] = { count: 0, last: null, record: 0 };
   state.streaks[code].title = task.title;
   state.streaks[code].icon = task.icon;
-  
   const today = todayKey();
-  
   if (state.streaks[code].last === today) return;
-  
   const prevScheduled = getPreviousScheduledDay(code, today);
-  
-  if (prevScheduled && state.streaks[code].last === prevScheduled) {
-    state.streaks[code].count++;
-  } else {
-    state.streaks[code].count = 1;
-  }
-  
+  if (prevScheduled && state.streaks[code].last === prevScheduled) state.streaks[code].count++;
+  else state.streaks[code].count = 1;
   state.streaks[code].last = today;
-  
-  if (state.streaks[code].count > state.streaks[code].record) {
-    state.streaks[code].record = state.streaks[code].count;
-  }
-  
+  if (state.streaks[code].count > state.streaks[code].record) state.streaks[code].record = state.streaks[code].count;
   const count = state.streaks[code].count;
-
   if ([3, 7, 14, 30, 60].includes(count)) {
     let msg = "";
     if (count === 3) msg = "3 SÉRIES ! Tu prends ton rythme.";
-    if (count === 7) msg = "1 SEMAINE ! Tu es sur une superbe lancée.";
-    if (count === 14) msg = "2 SEMAINES ! C'est en train de devenir une habitude.";
+    if (count === 7) msg = "1 SEMAINE ! Superbe lancée.";
+    if (count === 14) msg = "2 SEMAINES ! Ça devient une habitude.";
     if (count === 30) msg = "1 MOIS ! Incroyable constance.";
     if (count === 60) msg = "60 JOURS ! Tu es une légende.";
-    
     setTimeout(() => {
       const modal = document.createElement('div');
       modal.className = 'modal-bg';
@@ -798,10 +839,10 @@ function checkStreaks(task) {
   }
 }
 
+// --- PRIORITÉ AUTO ---
 function checkAutoPriority(task) {
   if (task.done || task.skipped || task.cat === 'ancre' || task.isAutoPriorityPrompted) return;
   if (task.type === 'bonus' || task.cat === 'bonus') return;
-  
   let missedCount = 0;
   let d = new Date();
   for (let i = 1; i <= 7; i++) {
@@ -812,28 +853,21 @@ function checkAutoPriority(task) {
     let scheduled = [...TEMPLATE[dayName]];
     if (dayName === 'samedi' && wk % 2 === 0) scheduled.push('photo');
     if (dayName === 'mardi' && wk % 2 === 1) scheduled.push('photo');
-    
     if (scheduled.includes(task.taskCode)) {
       const pastDay = state.days[k];
       if (pastDay) {
         const pastTask = pastDay.tasks.find(t => t.taskCode === task.taskCode);
         if (pastTask) {
-          if (pastTask.done) {
-            break;
-          }
-          if (!pastTask.done && !pastTask.skipped) {
-            missedCount++;
-          }
+          if (pastTask.done) break;
+          if (!pastTask.done && !pastTask.skipped) missedCount++;
         }
       }
     }
     if (missedCount >= 2) break;
   }
-  
   if (missedCount >= 2) {
     task.isAutoPriorityPrompted = true;
     save();
-    
     const modal = document.createElement('div');
     modal.className = 'modal-bg';
     modal.id = 'auto-priority-modal';
@@ -841,50 +875,38 @@ function checkAutoPriority(task) {
       <div class="modal" style="border: 2px solid var(--orange);">
         <div style="font-size:40px; margin-bottom:12px;">🧠</div>
         <div class="modal-title">Le Coach a remarqué...</div>
-        <div class="modal-sub">Megane, tu as reporté <strong>${esc(task.title)}</strong> 2 fois de suite. Aujourd'hui, je te propose d'en faire ta priorité pour te libérer l'esprit.</div>
-        <button class="btn orange full" onclick="acceptAutoPriority('${task.id}')">Oui, en faire une priorité 🐸</button>
+        <div class="modal-sub">${state.settings.name}, tu as reporté <strong>${esc(task.title)}</strong> 2 fois. Aujourd'hui, on en fait ta priorité ?</div>
+        <button class="btn orange full" onclick="acceptAutoPriority('${task.id}')">Oui, en priorité 🐸</button>
         <button class="btn ghost full" onclick="document.getElementById('auto-priority-modal').remove()">Non, je gère</button>
       </div>
     `;
     setTimeout(() => document.body.appendChild(modal), 1500);
   }
 }
-
 function acceptAutoPriority(taskId) {
   const day = getDay(todayKey());
   const task = day.tasks.find(t => t.id === taskId);
-  if (task) {
-    task.cat = 'ancre';
-    task.icon = '🐸';
-    task.autoPriority = true;
-  }
+  if (task) { task.cat = 'ancre'; task.icon = '🐸'; task.autoPriority = true; }
   document.getElementById('auto-priority-modal').remove();
   save(); render();
   showToast("Tâche ajoutée aux priorités !");
 }
 
+// --- TÂCHES ---
 function toggleDone(taskId){
   const day = getDay(viewKey);
   const task = day.tasks.find(t => t.id === taskId);
   if (!task) return;
   logActivity();
-  
-  if (task.done) {
-    task.done = false;
-    save(); render();
-    return;
-  }
-  
+  if (task.done) { task.done = false; save(); render(); return; }
   if (task.minutes === 0 && task.cat !== 'bonus' && task.type !== 'bonus') {
     promptNote(task);
   } else {
     task.done = true;
     if (task.cat === 'ancre') addXP(50, "Grenouille mangée !");
     else addXP(20, "Tâche validée");
-    
     checkStreaks(task);
     updateQuestsOnComplete(task, task.minutes || 0);
-    
     if (task.cat === 'ancre' && viewKey === todayKey()){
       const y = new Date(); y.setDate(y.getDate() - 1);
       const yKey = keyOf(y);
@@ -895,26 +917,22 @@ function toggleDone(taskId){
     save(); render();
   }
 }
-
 function skipTask(taskId) {
   const day = getDay(viewKey);
   const task = day.tasks.find(t => t.id === taskId);
   if (!task) return;
-
   if (!state.skips[task.taskCode]) state.skips[task.taskCode] = 0;
   if (state.skips[task.taskCode] >= 3) {
-    alert("Attention " + state.settings.name + " ! Tu as déjà passé cette tâche 3 fois. Essaie de la faire demain pour ne pas perdre le rythme.");
+    alert("Attention " + state.settings.name + " ! Tu as déjà passé cette tâche 3 fois.");
     return;
   }
-
-  if (confirm("Tu es sûre de vouloir passer cette tâche aujourd'hui " + state.settings.name + " ?")) {
+  if (confirm("Tu es sûre de vouloir passer cette tâche aujourd'hui ?")) {
     task.skipped = true;
     state.skips[task.taskCode] = (state.skips[task.taskCode] || 0) + 1;
     save(); render();
-    showToast("Tâche passée. Tu peux la rattraper plus tard.");
+    showToast("Tâche passée.");
   }
 }
-
 function promptNote(task) {
   const modal = document.createElement('div');
   modal.className = 'modal-bg';
@@ -922,36 +940,29 @@ function promptNote(task) {
   modal.innerHTML = `
     <div class="modal">
       <div class="modal-title">✍🏽 Preuve de travail</div>
-      <div class="modal-sub">${state.settings.name}, tu n'as pas chronométré. Qu'as-tu fait pendant "${esc(task.title)}" et combien de temps ?</div>
+      <div class="modal-sub">${state.settings.name}, qu'as-tu fait pendant "${esc(task.title)}" et combien de temps ?</div>
       <textarea id="note-input" class="custom-input" rows="2" placeholder="Ex: J'ai lu 3 pages..." style="resize:none; margin-bottom:8px;"></textarea>
-      <input type="number" id="note-minutes" class="custom-input" placeholder="Temps passé (en minutes, ex: 30)">
+      <input type="number" id="note-minutes" class="custom-input" placeholder="Temps passé (minutes, ex: 30)">
       <button class="btn green full" onclick="saveNote('${task.id}')">Valider la tâche</button>
       <button class="btn ghost full" onclick="document.getElementById('note-modal').remove()">Annuler</button>
     </div>`;
   document.body.appendChild(modal);
   setTimeout(() => document.getElementById('note-input').focus(), 100);
 }
-
 function saveNote(taskId) {
   const val = document.getElementById('note-input').value.trim();
   const mins = parseInt(document.getElementById('note-minutes').value) || 0;
   if (!val) { alert("Écris une petite phrase pour valider !"); return; }
-  
   logActivity();
   const day = getDay(viewKey);
   const task = day.tasks.find(t => t.id === taskId);
   if (task) {
-    task.note = val;
-    task.minutes = mins;
-    task.done = true;
-    
-    if (mins > 0) addXP(mins, "Temps de focus");
+    task.note = val; task.minutes = mins; task.done = true;
+    if (mins > 0) addXP(mins, "Temps de focus", true);
     if (task.cat === 'ancre') addXP(50, "Grenouille mangée !");
     else addXP(20, "Tâche validée");
-    
     checkStreaks(task);
     updateQuestsOnComplete(task, mins);
-    
     if (task.cat === 'ancre' && viewKey === todayKey()){
       const y = new Date(); y.setDate(y.getDate() - 1);
       const yKey = keyOf(y);
@@ -963,28 +974,19 @@ function saveNote(taskId) {
   document.getElementById('note-modal').remove();
   save(); render();
 }
-
 function scheduleTask(taskId) {
   const day = getDay(viewKey);
   const task = day.tasks.find(t => t.id === taskId);
   if (!task) return;
-  
-  const time = prompt(`À quelle heure veux-tu faire "${task.title}" ${state.settings.name} ? (Format: HH:MM, ex: 15:30)`, task.scheduledTime || "");
+  const time = prompt(`À quelle heure faire "${task.title}" ${state.settings.name} ? (HH:MM)`, task.scheduledTime || "");
   if (time === null) return;
-  
-  if (time.trim() === "") {
-    task.scheduledTime = "";
-  } else {
-    if (/^\d{1,2}:\d{2}$/.test(time.trim())) {
-      task.scheduledTime = time.trim();
-      showToast("Rendez-vous ajouté à " + time + " !");
-    } else {
-      alert("Format invalide. Utilise HH:MM (ex: 14:30)");
-    }
-  }
+  if (time.trim() === "") task.scheduledTime = "";
+  else if (/^\d{1,2}:\d{2}$/.test(time.trim())) {
+    task.scheduledTime = time.trim();
+    showToast("Rendez-vous à " + time + " !");
+  } else alert("Format invalide (HH:MM)");
   save(); render();
 }
-
 function navDay(offset){
   const d = new Date(viewKey + 'T12:00:00');
   d.setDate(d.getDate() + offset);
@@ -992,7 +994,6 @@ function navDay(offset){
   render();
 }
 function goToday(){ viewKey = todayKey(); render(); }
-
 function addTask(){
   const input = document.getElementById('newTaskInput');
   if (!input) return;
@@ -1001,66 +1002,51 @@ function addTask(){
   logActivity();
   const day = getDay(viewKey);
   const uniqueCode = 'custom_' + Date.now();
-  
   day.tasks.push({
-    id: viewKey + '-' + uniqueCode,
-    taskCode: uniqueCode,
+    id: viewKey + '-' + uniqueCode, taskCode: uniqueCode,
     cat: 'custom', icon: '📌', title: title,
     type: 'seance', range: [15,120], def: 15,
     done: false, skipped: false, minutes: 0, sessions: [], note: "", scheduledTime: "",
   });
   save(); render();
 }
-
 function addFrog(){
   const title = prompt("Quelle est cette priorité absolue pour aujourd'hui " + state.settings.name + " ?");
   if (!title) return;
   const day = getDay(viewKey);
   const uniqueCode = 'frog_' + Date.now();
-  
   day.tasks.push({
-    id: viewKey + '-' + uniqueCode,
-    taskCode: uniqueCode,
+    id: viewKey + '-' + uniqueCode, taskCode: uniqueCode,
     cat: 'ancre', icon: '🐸', title: title,
     type: 'seance', range: [15,120], def: 30,
     done: false, skipped: false, minutes: 0, sessions: [], note: "", scheduledTime: "",
   });
   save(); render();
 }
-
 function setEnergy(level) {
   logActivity();
-  const t = todayKey();
-  state.energy[t] = level;
+  state.energy[todayKey()] = level;
   save(); render();
 }
 
+// --- COACH INTELLIGENT ---
 function nudgeMe(){
   logActivity();
   const day = getDay(todayKey());
   const hour = new Date().getHours();
   const energy = state.energy[todayKey()];
-  
   const spi = day.tasks.find(t => t.cat === 'ancre' && !t.done && !t.skipped);
-  if (spi && (hour < 14 || hour >= 20)) {
-    openPicker(spi.id);
-    return;
-  }
-  
+  if (spi && (hour < 14 || hour >= 20)) { openPicker(spi.id); return; }
   let pending = day.tasks.filter(t => t.type === 'seance' && !t.done && !t.skipped);
-  
   if (pending.length > 0) {
-    let chosen = null;
-    let reason = "";
-    
+    let chosen = null, reason = "";
     if (energy === 'low') {
       const shorts = pending.filter(t => t.range && t.range[0] <= 15);
       if (shorts.length > 0) {
         chosen = shorts[Math.floor(Math.random() * shorts.length)];
-        reason = "Comme tu es fatiguée, je te propose une petite session courte pour te lancer.";
+        reason = "Comme tu es fatiguée, une petite session courte pour te lancer.";
       }
     }
-    
     if (!chosen) {
       const skippedOnes = pending.filter(t => state.skips[t.taskCode] > 0);
       if (skippedOnes.length > 0) {
@@ -1068,92 +1054,95 @@ function nudgeMe(){
         reason = "Tu as reporté cette tâche récemment. On s'en débarrasse maintenant ?";
       }
     }
-    
     if (!chosen) {
       chosen = pending[Math.floor(Math.random() * pending.length)];
       reason = "Voici une activité pour avancer aujourd'hui.";
     }
-    
     showNudgeModal(chosen, reason);
   } else {
     alert("Tout est fait pour aujourd'hui " + state.settings.name + ". Repose-toi. 🌿");
   }
 }
-
 function showNudgeModal(task, reason) {
   const modal = document.createElement('div');
   modal.className = 'modal-bg';
   modal.id = 'nudge-modal';
-  modal.innerHTML = `
-    <div class="modal">
-      <div style="font-size:40px; margin-bottom:12px;">🧠</div>
-      <div class="modal-title">Suggestion du Coach</div>
-      <div class="modal-sub">${reason}</div>
-      <div class="task" style="text-align:left; margin-bottom:20px;">
-        <div class="task-main">
-          <div class="task-title">${task.icon} ${esc(task.title)}</div>
-          <div class="task-meta">${task.range ? task.range[0]+'–'+task.range[1]+' min' : ''}</div>
-        </div>
-      </div>
-      <button class="btn orange full" onclick="document.getElementById('nudge-modal').remove(); openPicker('${task.id}')">C'est parti !</button>
-      <button class="btn ghost full" onclick="document.getElementById('nudge-modal').remove()">Plus tard</button>
-    </div>`;
+  modal.innerHTML = `<div class="modal"> <div style="font-size:40px; margin-bottom:12px;">🧠</div> <div class="modal-title">Suggestion du Coach</div> <div class="modal-sub">${reason}</div> <div class="task" style="text-align:left; margin-bottom:20px;"> <div class="task-main"> <div class="task-title">${task.icon} ${esc(task.title)}</div> <div class="task-meta">${task.range ? task.range[0]+'–'+task.range[1]+' min' : ''}</div> </div> </div> <button class="btn orange full" onclick="document.getElementById('nudge-modal').remove(); openPicker('${task.id}')">C'est parti !</button> <button class="btn ghost full" onclick="document.getElementById('nudge-modal').remove()">Plus tard</button> </div>`;
   document.body.appendChild(modal);
 }
 
+// --- SOMMEIL / EAU / HUMEUR ---
 function logSleep(type){
   logActivity();
   const t = todayKey();
   if (!state.sleep[t]) state.sleep[t] = {};
-  
   if (type === 'bed') {
     state.sleep[t].bed = new Date().toISOString();
-    save(); 
-    
+    save();
     const day = getDay(t);
     const mainTasks = day.tasks.filter(t => t.type !== 'bonus');
     const doneCount = mainTasks.filter(t => t.done).length;
     const totalMin = day.tasks.reduce((sum, t) => sum + (t.minutes || 0), 0);
-    
     let msg = `Tu as terminé ${doneCount} tâche(s) pour un total de ${totalMin} minutes.`;
     if (doneCount === mainTasks.length) msg = "Tu as TOUT terminé aujourd'hui. Tu es incroyable !";
     else if (doneCount === 0) msg = "Ce n'est pas grave si tu n'as rien coché aujourd'hui. Demain est un nouveau jour.";
-    
     const modal = document.createElement('div');
     modal.className = 'modal-bg';
     modal.id = 'endday-modal';
-    modal.innerHTML = `
-      <div class="modal">
-        <div style="font-size:48px; margin-bottom:12px;">🌙</div>
-        <div class="modal-title" style="font-size:20px;">Bilan de la journée</div>
-        <div class="modal-sub" style="margin-top:8px; color:var(--beige); font-weight:bold;">${msg}</div>
-        <div class="card-text" style="margin-bottom:24px;">Maintenant, repose ton cerveau. Bonne nuit ${state.settings.name}.</div>
-        <button class="btn purple full" onclick="document.getElementById('endday-modal').remove(); render();">Fermer</button>
-      </div>`;
+    modal.innerHTML = `<div class="modal"> <div style="font-size:48px; margin-bottom:12px;">🌙</div> <div class="modal-title" style="font-size:20px;">Bilan de la journée</div> <div class="modal-sub" style="margin-top:8px; color:var(--beige); font-weight:bold;">${msg}</div> <div class="card-text" style="margin-bottom:24px;">Repose ton cerveau. Bonne nuit ${state.settings.name}.</div> <button class="btn purple full" onclick="document.getElementById('endday-modal').remove(); render();">Fermer</button> </div>`;
     document.body.appendChild(modal);
-    
   } else {
     state.sleep[t].wake = new Date().toISOString();
     showToast("Bonjour " + state.settings.name + " ☀️");
     save(); render();
   }
 }
-
 function logWater() {
   logActivity();
   const t = todayKey();
   state.water[t] = (state.water[t] || 0) + 1;
   save(); render();
 }
-
 function setMood(emoji) {
   logActivity();
   const t = todayKey();
   if (!state.mood[t]) state.mood[t] = { emoji: '', note: '' };
   state.mood[t].emoji = emoji;
   save(); render();
+  if (emoji === '😭' || emoji === '😞' || emoji === '😐') {
+    setTimeout(() => showMoodCheckin(emoji), 400);
+  }
 }
-
+function showMoodCheckin(emoji) {
+  if (document.getElementById('mood-checkin')) return;
+  const modal = document.createElement('div');
+  modal.className = 'modal-bg';
+  modal.id = 'mood-checkin';
+  modal.innerHTML = `<div class="modal"> <div style="font-size:40px; margin-bottom:12px;">${emoji}</div> <div class="modal-title">Tu ne te sens pas au top…</div> <div class="modal-sub">${state.settings.name}, veux-tu me dire ce qui pèse ?</div> <button class="checkin-option" onclick="answerMoodCheckin('triste', '${emoji}')">😔 Je me sens triste / déprimée</button> <button class="checkin-option" onclick="answerMoodCheckin('anxieux', '${emoji}')">😰 Je suis anxieuse</button> <button class="checkin-option" onclick="answerMoodCheckin('fatigue', '${emoji}')">😴 Je suis épuisée</button> <button class="checkin-option" onclick="answerMoodCheckin('submerge', '${emoji}')">😵‍💫 Je me sens submergée</button> <button class="checkin-option" onclick="answerMoodCheckin('ras_le_bol', '${emoji}')">😤 J'en ai marre</button> <button class="btn ghost full" onclick="document.getElementById('mood-checkin').remove()">Ça va passer</button> </div>`;
+  document.body.appendChild(modal);
+}
+function answerMoodCheckin(reason, emoji) {
+  document.getElementById('mood-checkin').remove();
+  const t = todayKey();
+  if (!state.mood[t]) state.mood[t] = { emoji: emoji, note: '' };
+  state.mood[t].reason = reason;
+  const responses = {
+    triste: "La tristesse est légitime. Fais juste quelque chose de doux aujourd'hui. Tu n'as pas à performer.",
+    anxieux: "L'anxiété monte quand tout paraît urgent. Écris 3 choses que tu peux contrôler aujourd'hui, et fais seulement la première.",
+    fatigue: "Fatigue = feu rouge. Aujourd'hui, une seule micro-tâche de 5 min, ou juste du repos.",
+    submerge: "Submergée = trop de choses à la fois. Je te propose l'écran Crise ou juste UNE chose de 5 min.",
+    ras_le_bol: "Marre, c'est OK. Fais une pause. Reviens quand tu veux. L'app ne va nulle part."
+  };
+  showToast("Merci de m'avoir dit 💜");
+  setTimeout(() => {
+    const modal = document.createElement('div');
+    modal.className = 'modal-bg';
+    modal.id = 'mood-response';
+    modal.innerHTML = `<div class="modal" style="border: 2px solid var(--pink);"> <div style="font-size:40px; margin-bottom:12px;">💜</div> <div class="modal-title">Ce que j'ai à te dire</div> <div class="card-text" style="text-align:left; margin-bottom:16px;">${responses[reason] || ''}</div> <button class="btn orange full" onclick="document.getElementById('mood-response').remove()">Merci</button> ${reason === 'submerge' ? `<button class="btn purple full" onclick="document.getElementById('mood-response').remove(); openCrisisScreen();">Ouvrir l'écran Crise 🆘</button>` : ''} </div>`;
+    document.body.appendChild(modal);
+  }, 100);
+  save();
+}
 function saveMoodNote() {
   const note = document.getElementById('mood-note-input').value.trim();
   const t = todayKey();
@@ -1163,6 +1152,95 @@ function saveMoodNote() {
   showToast("Journal enregistré 📝");
 }
 
+// --- ÉCRAN CRISE ---
+function openCrisisScreen() {
+  const modal = document.createElement('div');
+  modal.className = 'modal-bg';
+  modal.id = 'crisis-modal';
+  modal.innerHTML = `<div class="modal"> <div style="font-size:40px; margin-bottom:12px;">🆘</div> <div class="modal-title">On respire ensemble</div> <div class="modal-sub">Suis le cercle. Inspire 4s, retiens 2s, expire 6s. Trois fois.</div> <div class="breath-circle" id="breath-circle">Respire</div> <div class="card-text" style="margin-bottom:16px;">Quand tu te sens prête, je te proposerai UNE seule chose à faire.</div> <button class="btn orange full" onclick="document.getElementById('crisis-modal').remove(); proposeOneThing();">Je me sens mieux, propose-moi UNE chose</button> <button class="btn ghost full" onclick="document.getElementById('crisis-modal').remove()">Fermer</button> </div>`;
+  document.body.appendChild(modal);
+  const circle = document.getElementById('breath-circle');
+  let phase = 0;
+  const labels = ['Inspire…', 'Retiens…', 'Expire…'];
+  const intervals = [4000, 2000, 6000];
+  function next() {
+    if (!document.body.contains(circle)) return;
+    circle.textContent = labels[phase % 3];
+    const dur = intervals[phase % 3];
+    phase++;
+    setTimeout(next, dur);
+  }
+  next();
+}
+function proposeOneThing() {
+  const day = getDay(todayKey());
+  const pending = day.tasks.filter(t => t.type === 'seance' && !t.done && !t.skipped && t.cat !== 'ancre');
+  if (pending.length === 0) { showToast("Rien à faire aujourd'hui. Repose-toi 🌿"); return; }
+  pending.sort((a,b) => (a.range?.[0]||15) - (b.range?.[0]||15));
+  const task = pending[0];
+  const modal = document.createElement('div');
+  modal.className = 'modal-bg';
+  modal.id = 'onething-modal';
+  modal.innerHTML = `<div class="modal"> <div style="font-size:36px; margin-bottom:12px;">${task.icon}</div> <div class="modal-title">Une seule chose</div> <div class="modal-sub">${esc(task.title)} — version ultra-courte</div> <button class="btn orange full" onclick="document.getElementById('onething-modal').remove(); startTask('${task.id}', 10);">Démarrer 10 minutes</button> <button class="btn ghost full" onclick="document.getElementById('onething-modal').remove()">Plus tard</button> </div>`;
+  document.body.appendChild(modal);
+}
+
+// --- JOURNÉE OFF ---
+function canUseOffDay() {
+  const thisWeekStart = new Date();
+  const dayOfWeek = thisWeekStart.getDay() || 7;
+  thisWeekStart.setDate(thisWeekStart.getDate() - dayOfWeek + 1);
+  thisWeekStart.setHours(0,0,0,0);
+  const used = (state.offDays || []).filter(d => new Date(d) >= thisWeekStart);
+  return used.length === 0;
+}
+function activateOffDay() {
+  if (!canUseOffDay()) {
+    alert("Tu as déjà utilisé ta journée off cette semaine. On garde ça précieux !");
+    return;
+  }
+  const month = new Date().getMonth();
+  const isHolidays = (month === 11 && new Date().getDate() >= 20) || (month === 0 && new Date().getDate() <= 5);
+  let confirmMsg = "Activer la journée off ? Toutes les tâches d'aujourd'hui seront marquées 'off' (pas ratées).";
+  if (isHolidays) confirmMsg = "Tu es en congés ! Confirme quand même si tu veux activer la journée off.";
+  if (!confirm(confirmMsg)) return;
+  const t = todayKey();
+  if (!state.offDays) state.offDays = [];
+  state.offDays.push(t);
+  const day = getDay(t);
+  day.tasks.forEach(t => { if (t.type !== 'bonus' && t.cat !== 'bonus') { t.skipped = true; t.isOff = true; } });
+  save(); render();
+  showToast("Journée off activée. Repose-toi 🌿");
+}
+
+// --- TÂCHES RÉCURRENTES ---
+function openRecurringModal() {
+  const modal = document.createElement('div');
+  modal.className = 'modal-bg';
+  modal.id = 'recurring-modal';
+  const list = (state.recurringTasks || []).map((r, i) => `<div class="recurring-item"> <span>${r.icon || '📌'} ${esc(r.title)} — ${DAY_NAMES[r.dayOfWeek]}</span> <button class="btn ghost" style="padding:4px 8px; font-size:12px;" onclick="deleteRecurring(${i})">🗑</button> </div>`).join('') || '<div class="card-text" style="margin-bottom:16px;">Aucune tâche récurrente.</div>';
+  modal.innerHTML = `<div class="modal"> <div class="modal-title">🔁 Tâches récurrentes</div> <div class="modal-sub">Ex: appeler maman le dimanche</div> <div style="text-align:left; margin-bottom:16px;">${list}</div> <input type="text" id="recur-title" class="custom-input" placeholder="Titre (ex: Appeler maman)"> <input type="text" id="recur-icon" class="custom-input" placeholder="Emoji (ex: 📞)" maxlength="4"> <select id="recur-day" class="custom-input"> ${DAY_NAMES.map((d, i) => `<option value="${i}">${d}</option>`).join('')}</select> <button class="btn orange full" onclick="addRecurringTask()">Ajouter</button> <button class="btn ghost full" onclick="document.getElementById('recurring-modal').remove()">Fermer</button> </div>`;
+  document.body.appendChild(modal);
+}
+function addRecurringTask() {
+  const title = document.getElementById('recur-title').value.trim();
+  const icon = document.getElementById('recur-icon').value.trim() || '📌';
+  const dayOfWeek = parseInt(document.getElementById('recur-day').value);
+  if (!title) { alert("Titre obligatoire"); return; }
+  if (!state.recurringTasks) state.recurringTasks = [];
+  state.recurringTasks.push({ id: Date.now(), title, icon, dayOfWeek, active: true });
+  save();
+  document.getElementById('recurring-modal').remove();
+  showToast("Tâche récurrente ajoutée !");
+}
+function deleteRecurring(index) {
+  state.recurringTasks.splice(index, 1);
+  save();
+  document.getElementById('recurring-modal').remove();
+  openRecurringModal();
+}
+
+// --- EXPORT / IMPORT ---
 function exportData() {
   const dataStr = localStorage.getItem(STORE);
   if (!dataStr) return alert("Aucune donnée à sauvegarder.");
@@ -1175,8 +1253,10 @@ function exportData() {
   a.click();
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
+  state.lastSyncReminder = Date.now();
+  save();
+  showToast("Sauvegarde téléchargée !");
 }
-
 function importData(event) {
   const file = event.target.files[0];
   if (!file) return;
@@ -1184,94 +1264,183 @@ function importData(event) {
   reader.onload = function(e) {
     try {
       const data = JSON.parse(e.target.result);
-      if (data && (data.version === 1 || data.version === 2)) {
-        state = data;
-        if(state.version === 1) {
-            state.version = 2; 
-            state.settings.school = "Bachelor 2 Marketing Digital / Business International";
-            state.xp = 0;
-            for (const dateKey in state.days) {
-              state.days[dateKey].tasks.forEach(t => {
-                if (t.done) {
-                  state.xp += 20;
-                  if (t.cat === 'ancre') state.xp += 30;
-                }
-                if (t.minutes) state.xp += t.minutes;
-              });
-            }
-        }
+      if (data && (data.version === 1 || data.version === 2 || data.version === 3)) {
+        state = migrateState(data);
         save();
-        alert("Données importées avec succès ! L'application va se recharger.");
+        alert("Données importées ! L'application va se recharger.");
         location.reload();
       } else {
         alert("Fichier invalide.");
       }
-    } catch(err) {
-      alert("Erreur lors de la lecture du fichier.");
-    }
+    } catch(err) { alert("Erreur lors de la lecture."); }
   };
   reader.readAsText(file);
 }
+function exportPDF() {
+  const weekly = getWeeklyStats();
+  const domains = getDomainStats();
+  const today = todayKey();
+  const html = `<html><head><title>Bilan hebdo ${today}</title> <style> body{font-family:sans-serif; padding:24px; color:#222;} h1{color:#FF8A00;} h2{margin-top:24px; border-bottom:2px solid #FF8A00;} .stat{display:inline-block; margin-right:24px;} .val{font-size:24px; font-weight:bold; color:#FF8A00;} .bar{margin-bottom:8px;} .barfill{height:14px; background:#FF8A00; border-radius:4px;} </style></head><body> <h1>Bilan hebdomadaire — ${state.settings.name}</h1> <p>Généré le ${new Date().toLocaleDateString('fr-FR')}</p> <h2>Résumé 7 jours</h2> <div class="stat"><div class="val">${weekly.totalMin} min</div><div>Temps total</div></div> <div class="stat"><div class="val">${weekly.doneCount}</div><div>Tâches faites</div></div> <div class="stat"><div class="val">${weekly.missedCount}</div><div>Tâches ratées</div></div> <h2>Activités par domaine</h2> ${domains.list.map(d => `<div class="bar">${d.icon} ${d.title} — ${d.minutes} min <div class="barfill" style="width:${(d.minutes/domains.max*100)}%"></div></div>`).join('')} <h2>Séries</h2> ${Object.entries(state.streaks).map(([k,v]) => v.count > 0 ? `<p>${v.icon||'⭐'} ${v.title||k} : ${v.count} jours (record ${v.record})</p>` : '').join('')} </body></html>`;
+  const blob = new Blob([html], {type: 'text/html'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `Bilan_${today}.html`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast("Bilan HTML exporté");
+}
+function exportCalendar() {
+  let ics = "BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//Routine App//FR\n";
+  ics += "BEGIN:VEVENT\nSUMMARY:🐸 Spiritualité\nRRULE:FREQ=DAILY\nDTSTART:" + todayKey().replace(/-/g, '') + "T070000\nDTEND:" + todayKey().replace(/-/g, '') + "T073000\nEND:VEVENT\n";
+  const day = getDay(todayKey());
+  day.tasks.forEach(t => {
+    if (t.scheduledTime && !t.done && !t.skipped) {
+      const [hh, mm] = t.scheduledTime.split(':');
+      ics += "BEGIN:VEVENT\n";
+      ics += `SUMMARY:${t.icon} ${t.title}\n`;
+      ics += `DTSTART:${todayKey().replace(/-/g, '')}T${hh}${mm}00\n`;
+      ics += `DTEND:${todayKey().replace(/-/g, '')}T${hh}${mm}00\n`;
+      ics += "END:VEVENT\n";
+    }
+  });
+  ics += "END:VCALENDAR";
+  const blob = new Blob([ics], {type: 'text/calendar;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'Routine_Rappels.ics';
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast("Calendrier généré !");
+}
 
+// --- NOTIFICATIONS ---
+function requestNotif() {
+  if (!("Notification" in window)) alert("Ton navigateur ne supporte pas les notifications.");
+  else if (Notification.permission === "granted") alert("Les notifications sont déjà activées !");
+  else {
+    Notification.requestPermission().then(permission => {
+      if (permission === "granted") {
+        logActivity();
+        new Notification("Routine", { body: "Notifications activées " + state.settings.name + " !" });
+      }
+    });
+  }
+}
+function showLocalNotification(title, body, tag) {
+  if ("Notification" in window && Notification.permission === "granted") {
+    new Notification(title, { body, tag });
+  } else {
+    showToast(title + " — " + body);
+  }
+}
+function checkScheduledTasks() {
+  const now = new Date();
+  const currentTime = pad2(now.getHours()) + ':' + pad2(now.getMinutes());
+  const todayK = todayKey();
+  if (state.days[todayK]) {
+    state.days[todayK].tasks.forEach(t => {
+      if (t.scheduledTime === currentTime && !t.done && !t.skipped && !t.notified) {
+        t.notified = true;
+        save();
+        showLocalNotification("C'est l'heure " + state.settings.name + " !", t.icon + " " + t.title, 'scheduled-' + t.id);
+      }
+    });
+  }
+}
+function checkInactivity() {
+  if (!("Notification" in window) || Notification.permission !== "granted") return;
+  const now = Date.now();
+  const diff = now - state.lastActivity;
+  const intervalMs = (state.settings.notifInterval || 90) * 60000;
+  const hour = new Date().getHours();
+  if (hour >= 23 && hour < 4 && !state.active && !state.sleep[todayKey()]?.bed) {
+    if (Math.random() < 0.3) {
+      showLocalNotification("Megane, tu es encore debout ?", "Pense à te coucher, tu te lèves tôt demain !", 'late');
+      logActivity();
+      return;
+    }
+  }
+  if (diff > intervalMs && !state.active) {
+    showLocalNotification("Megane, je ne t'ai pas vue…", "Ça fait un moment. Lance une toute petite session de 15 min ?", 'inact');
+    logActivity();
+  }
+}
+function openNotifHelpModal() {
+  const modal = document.createElement('div');
+  modal.className = 'modal-bg';
+  modal.id = 'notif-help-modal';
+  modal.innerHTML = `<div class="modal" style="text-align:left;"> <div class="modal-title" style="text-align:center;">🔔 Notifications sur iPhone</div> <div class="card-text" style="margin-bottom:16px;"> Sur iPhone, une PWA ne peut pas envoyer de notifs app fermée, sauf avec un serveur. Solutions : </div> <div style="background:var(--line); padding:12px; border-radius:10px; margin-bottom:12px;"> <strong>1. Exporter vers Calendrier (le plus fiable ✅)</strong> <div class="card-text" style="margin-top:6px;">Réglages → "📅 Exporter vers iPhone (.ics)". Le Calendrier iOS notifiera à coup sûr.</div> </div> <div style="background:var(--line); padding:12px; border-radius:10px; margin-bottom:12px;"> <strong>2. Raccourci iOS</strong> <div class="card-text" style="margin-top:6px;">App "Raccourcis" → Automatisation → "À une heure précise" → "Afficher une notification".</div> </div> <div style="background:var(--line); padding:12px; border-radius:10px; margin-bottom:12px;"> <strong>3. Rester ouverte</strong> <div class="card-text" style="margin-top:6px;">Tant que l'app est ouverte, les rappels de tâches planifiées fonctionnent.</div> </div> <button class="btn orange full" onclick="document.getElementById('notif-help-modal').remove()">Merci</button> </div>`;
+  document.body.appendChild(modal);
+}
+
+// --- CONSEILS ---
 function getSmartAdvice() {
   const today = new Date();
   const hour = today.getHours();
   const todayK = todayKey();
   const name = state.settings.name;
-  
-  const yesterday = new Date(today);
-  yesterday.setDate(yesterday.getDate() - 1);
+  const yesterday = new Date(today); yesterday.setDate(yesterday.getDate() - 1);
   const yesterdayK = keyOf(yesterday);
-
   const day = getDay(todayK);
   const mainTasks = day.tasks.filter(t => t.type !== 'bonus');
   const doneCount = mainTasks.filter(t => t.done).length;
+  const skippedCount = mainTasks.filter(t => t.skipped && !t.isOff).length;
   const totalMinutes = day.tasks.reduce((sum, t) => sum + (t.minutes || 0), 0);
   const energyLevel = state.energy[todayK];
-  
+  const moodEmoji = state.mood[todayK]?.emoji;
+  const failureReasonY = state.taskFailureReasons[yesterdayK];
+  const isOffToday = (state.offDays || []).includes(todayK);
   let yesterdayMissed = [];
   if (state.days[yesterdayK]) {
     state.days[yesterdayK].tasks.forEach(t => {
-      if (!t.done && !t.skipped && t.type !== 'bonus' && t.cat !== 'ancre') {
-        yesterdayMissed.push(t.title);
-      }
+      if (!t.done && !t.skipped && t.type !== 'bonus' && t.cat !== 'ancre') yesterdayMissed.push(t.title);
     });
   }
-
-  let analysis = "";
-  
-  if (doneCount > 0 && doneCount < mainTasks.length && hour >= 14 && hour < 18) {
-    analysis = `Tu as déjà accompli ${doneCount} quête(s) sur ${mainTasks.length} aujourd'hui ${name}. C'est un bon rythme, continue !`;
-  } else if (doneCount === mainTasks.length && mainTasks.length > 0) {
-    analysis = `Incroyable ${name} ! Tu as terminé TOUTES tes quêtes du jour. Tu peux être fière de toi.`;
-  } else if (energyLevel === 'low' && doneCount < mainTasks.length) {
-    analysis = `${name}, tu as dit être fatiguée ce matin. Ne te force pas. Fais juste 10-15 minutes d'une activité douce pour te mettre en route.`;
-  } else if (hour >= 18 && doneCount === 0) {
-    analysis = `La journée est presque finie ${name}. Ne culpabilise pas, mais essaie de faire juste 10 minutes de Spiritualité pour ne pas perdre l'habitude.`;
-  } else if (yesterdayMissed.length > 0 && hour < 14) {
-    analysis = `${name}, hier tu as raté : ${yesterdayMissed.slice(0, 2).join(", ")}. Aujourd'hui, essaie de rattraper une de ces quêtes via l'onglet Bilan.`;
-  } else {
-    analysis = `Tu es sur la bonne voie ${name}. Reste concentrée sur une chose à la fois, et n'oublie pas de prendre des pauses.`;
-  }
-
-  return analysis;
+  const candidates = [];
+  if (isOffToday) candidates.push(`Journée off aujourd'hui ${name}. Repose-toi. Rien d'autre à faire.`);
+  else if (doneCount === mainTasks.length && mainTasks.length > 0) candidates.push(`Incroyable ${name} ! Toutes tes quêtes du jour sont terminées.`);
+  else if (energyLevel === 'low' && doneCount < mainTasks.length) candidates.push(`${name}, tu es fatiguée aujourd'hui. Une seule petite tâche de 10-15 min suffit.`);
+  else if (moodEmoji === '😭' || moodEmoji === '😞') candidates.push(`Ton humeur n'est pas au top ${name}. Vise le minimum : une seule chose, et du repos.`);
+  else if (hour >= 18 && doneCount === 0 && !isOffToday) candidates.push(`La journée se termine ${name}. Si tu peux, fais juste 10 min de Spiritualité.`);
+  else if (failureReasonY === 'procrastination') candidates.push(`Hier tu as procrastiné. Commence par 2 min de la tâche la plus facile.`);
+  else if (failureReasonY === 'fatigue') candidates.push(`Hier tu étais fatiguée. Aujourd'hui, vise 1 seule micro-tâche.`);
+  else if (failureReasonY === 'trop_dur') candidates.push(`Hier tu as bloqué sur une tâche trop dure. Découpe-la en 2-3 morceaux de 10 min max.`);
+  else if (failureReasonY === 'charge') candidates.push(`Hier tu avais trop de choses. Aujourd'hui, choisis 2 priorités max.`);
+  else if (failureReasonY === 'envie') candidates.push(`Hier tu n'avais pas envie. Aujourd'hui, essaie juste 5 min.`);
+  else if (yesterdayMissed.length > 0 && hour < 14) candidates.push(`${name}, hier tu as raté ${yesterdayMissed.length} tâche(s). Rattrape-en une seule aujourd'hui.`);
+  else if (doneCount > 0 && doneCount < mainTasks.length && hour >= 14 && hour < 18) candidates.push(`Tu as fait ${doneCount}/${mainTasks.length} ${name}. Bon rythme, continue sans te presser.`);
+  else if (skippedCount >= 2) candidates.push(`${name}, tu as passé ${skippedCount} tâches aujourd'hui. C'est OK, assure-toi juste de ne pas éviter celle qui compte.`);
+  else candidates.push(`Tu es sur la bonne voie ${name}. Une chose à la fois.`);
+  const recent = (state.adviceHistory || []).slice(-5);
+  let chosen = candidates.find(c => !recent.includes(c));
+  if (!chosen) chosen = candidates[Math.floor(Math.random() * candidates.length)];
+  state.adviceHistory = [...(state.adviceHistory || []), chosen].slice(-20);
+  save();
+  return chosen;
 }
-
+function refreshAdvice() { render(); }
 function getRandomTip() {
-  const dayOfYear = Math.floor((new Date() - new Date(new Date().getFullYear(), 0, 0)) / 86400000);
-  return SCIENTIFIC_TIPS[dayOfYear % SCIENTIFIC_TIPS.length];
+  const recent = (state.tipHistory || []).slice(-20);
+  const pool = SCIENTIFIC_TIPS.filter(t => !recent.includes(t));
+  const arr = pool.length > 0 ? pool : SCIENTIFIC_TIPS;
+  const chosen = arr[Math.floor(Math.random() * arr.length)];
+  state.tipHistory = [...(state.tipHistory || []), chosen].slice(-25);
+  save();
+  return chosen;
 }
 
+// --- STATS / GRAPHES ---
 function getMissedTasksThisWeek() {
   const today = new Date();
   let missed = [];
   for (let i = 1; i <= 7; i++) {
-    const d = new Date(today);
-    d.setDate(today.getDate() - i);
+    const d = new Date(today); d.setDate(today.getDate() - i);
     const k = keyOf(d);
     if (state.days[k]) {
       state.days[k].tasks.forEach(t => {
-        if (!t.done && !t.skipped && t.type !== 'bonus' && t.cat !== 'bonus' && t.cat !== 'ancre') {
+        if (!t.done && !t.skipped && t.type !== 'bonus' && t.cat !== 'bonus' && t.cat !== 'ancre' && !t.isOff) {
           missed.push({ date: k, task: t });
         }
       });
@@ -1279,100 +1448,115 @@ function getMissedTasksThisWeek() {
   }
   return missed;
 }
-
 function getWeeklyStats() {
   const today = new Date();
-  let totalMin = 0;
-  let doneCount = 0;
-  let missedCount = 0;
-  
+  let totalMin = 0, doneCount = 0, missedCount = 0;
   for (let i = 0; i <= 6; i++) {
-    const d = new Date(today);
-    d.setDate(today.getDate() - i);
+    const d = new Date(today); d.setDate(today.getDate() - i);
     const k = keyOf(d);
     if (state.days[k]) {
       state.days[k].tasks.forEach(t => {
         totalMin += t.minutes || 0;
         if (t.type !== 'bonus' && t.cat !== 'bonus') {
           if (t.done) doneCount++;
-          else if (!t.skipped) missedCount++;
+          else if (!t.skipped && !t.isOff) missedCount++;
         }
       });
     }
   }
   return { totalMin, doneCount, missedCount };
 }
-
-// --- NOUVEAU : STATISTIQUES PAR DOMAINE ---
-function getDomainStats() {
+function getDomainStats(days) {
+  days = days || 7;
   const today = new Date();
   let domainMap = {};
-  
-  for (let i = 0; i <= 6; i++) {
-    const d = new Date(today);
-    d.setDate(today.getDate() - i);
+  for (let i = 0; i <= days - 1; i++) {
+    const d = new Date(today); d.setDate(today.getDate() - i);
     const k = keyOf(d);
     if (state.days[k]) {
       state.days[k].tasks.forEach(t => {
         if (t.minutes > 0) {
           const code = t.taskCode;
-          if (!domainMap[code]) {
-            domainMap[code] = { title: t.title, icon: t.icon, minutes: 0 };
-          }
+          if (!domainMap[code]) domainMap[code] = { code, title: t.title, icon: t.icon, minutes: 0 };
           domainMap[code].minutes += t.minutes;
         }
       });
     }
   }
-  
   let arr = Object.values(domainMap).filter(d => d.minutes > 0);
   arr.sort((a,b) => b.minutes - a.minutes);
-  
   let max = arr.length > 0 ? arr[0].minutes : 1;
-  return { list: arr, max: max };
+  return { list: arr, max, total: arr.reduce((s,d)=>s+d.minutes,0) };
 }
-
-// --- NOUVEAU : BILAN REFLEXIF ---
+function getDailyMinutesLast7() {
+  const today = new Date();
+  const days = [];
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(today); d.setDate(today.getDate() - i);
+    const k = keyOf(d);
+    let mins = 0;
+    if (state.days[k]) state.days[k].tasks.forEach(t => mins += t.minutes || 0);
+    days.push({ date: k, minutes: mins, label: DAY_NAMES[d.getDay()].slice(0,3) });
+  }
+  return days;
+}
+function renderDonut(days) {
+  const data = getDomainStats(days);
+  if (data.list.length === 0) return '<div class="card-text" style="text-align:center; padding:16px;">Aucune donnée pour l\'instant. Fais une séance pour voir le graphe !</div>';
+  const total = data.total;
+  const cx = 100, cy = 100, r = 70, innerR = 45;
+  let angle = -Math.PI / 2;
+  const arcs = data.list.map(d => {
+    const frac = d.minutes / total;
+    const startA = angle;
+    const endA = angle + frac * 2 * Math.PI;
+    angle = endA;
+    const x1 = cx + r * Math.cos(startA), y1 = cy + r * Math.sin(startA);
+    const x2 = cx + r * Math.cos(endA), y2 = cy + r * Math.sin(endA);
+    const ix1 = cx + innerR * Math.cos(endA), iy1 = cy + innerR * Math.sin(endA);
+    const ix2 = cx + innerR * Math.cos(startA), iy2 = cy + innerR * Math.sin(startA);
+    const largeArc = frac > 0.5 ? 1 : 0;
+    const color = DOMAIN_COLORS[d.code] || DOMAIN_COLORS.default;
+    const path = `M ${x1} ${y1} A ${r} ${r} 0 ${largeArc} 1 ${x2} ${y2} L ${ix1} ${iy1} A ${innerR} ${innerR} 0 ${largeArc} 0 ${ix2} ${iy2} Z`;
+    return `<path d="${path}" fill="${color}" stroke="#0A0E17" stroke-width="1"/>`;
+  }).join('');
+  const legend = data.list.slice(0, 8).map(d => {
+    const color = DOMAIN_COLORS[d.code] || DOMAIN_COLORS.default;
+    const pct = Math.round(d.minutes / total * 100);
+    return `<div class="legend-item"><div class="legend-dot" style="background:${color}"></div><span>${d.icon} ${esc(d.title)} · ${d.minutes} min (${pct}%)</span></div>`;
+  }).join('');
+  return `<div class="donut-wrap"> <svg viewBox="0 0 200 200" width="200" height="200"> ${arcs} <text x="100" y="96" text-anchor="middle" class="donut-center">${total} min</text> <text x="100" y="112" text-anchor="middle" class="donut-center-sub">${days} derniers jours</text> </svg> <div class="donut-legend">${legend}</div> </div>`;
+}
+function renderWeeklyMini() {
+  const data = getDailyMinutesLast7();
+  const max = Math.max(...data.map(d => d.minutes), 1);
+  return `<div class="week-mini"> ${data.map(d =>
+    `<div class="week-mini-bar">
+      <div class="week-mini-bar-fill" style="height:${(d.minutes/max)*50 + 2}px; opacity:${d.minutes === 0 ? 0.2 : 1}"></div>
+      <div class="week-mini-label">${d.label}</div>
+    </div>`).join('')} </div>`;
+}
 function getReflectiveReview() {
   const today = new Date();
-  const dayOfWeek = today.getDay(); 
-  if (dayOfWeek !== 6 && dayOfWeek !== 0) return null; // Seulement Sam et Dim
-  
-  let mostDone = {};
-  let mostSkipped = {};
-  
+  const dayOfWeek = today.getDay();
+  if (dayOfWeek !== 6 && dayOfWeek !== 0) return null;
+  let mostDone = {}, mostSkipped = {};
   for (let i = 1; i <= 6; i++) {
-    const d = new Date(today);
-    d.setDate(today.getDate() - i);
+    const d = new Date(today); d.setDate(today.getDate() - i);
     const k = keyOf(d);
     if (state.days[k]) {
       state.days[k].tasks.forEach(t => {
-        if (t.done) {
-          mostDone[t.title] = (mostDone[t.title] || 0) + 1;
-        }
-        if (t.skipped) {
-          mostSkipped[t.title] = (mostSkipped[t.title] || 0) + 1;
-        }
+        if (t.done) mostDone[t.title] = (mostDone[t.title] || 0) + 1;
+        if (t.skipped && !t.isOff) mostSkipped[t.title] = (mostSkipped[t.title] || 0) + 1;
       });
     }
   }
-  
-  let bestTask = Object.keys(mostDone).sort((a,b) => mostDone[b] - mostDone[a])[0];
-  let worstTask = Object.keys(mostSkipped).sort((a,b) => mostSkipped[b] - mostSkipped[a])[0];
-  
-  if (!bestTask) bestTask = "tes activités";
-  if (!worstTask) worstTask = "certaines tâches";
-  
-  let advice = "";
-  if (worstTask !== "certaines tâches") {
-    advice = `La semaine prochaine, essaie de faire "${worstTask}" le matin, quand tu as plus d'énergie.`;
-  } else {
-    advice = "Continue sur cette belle lancée, tu gères !";
-  }
-  
+  let bestTask = Object.keys(mostDone).sort((a,b) => mostDone[b] - mostDone[a])[0] || "tes activités";
+  let worstTask = Object.keys(mostSkipped).sort((a,b) => mostSkipped[b] - mostSkipped[a])[0] || null;
+  let advice = worstTask ? `La semaine prochaine, essaie de faire "${worstTask}" le matin.` : "Continue sur cette belle lancée, tu gères !";
   return {
     success: `Tu as été très régulière sur "${bestTask}" cette semaine.`,
-    difficulty: `J'ai remarqué que tu avais tendance à éviter "${worstTask}".`,
+    difficulty: worstTask ? `J'ai remarqué que tu avais tendance à éviter "${worstTask}".` : "Pas de difficulté majeure repérée.",
     advice: advice
   };
 }
@@ -1391,132 +1575,41 @@ function rattraperTask(sourceTask) {
   switchTab('today');
 }
 
-function exportCalendar() {
-  let ics = "BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//Routine App//FR\n";
-  
-  ics += "BEGIN:VEVENT\n";
-  ics += "SUMMARY:🐸 Spiritualité\n";
-  ics += "RRULE:FREQ=DAILY\n";
-  ics += "DTSTART:" + todayKey().replace(/-/g, '') + "T070000\n";
-  ics += "DTEND:" + todayKey().replace(/-/g, '') + "T073000\n";
- ics += "BEGIN:VALARM\nTRIGGER:-PT0M\nACTION:DISPLAY\nDESCRIPTION:C'est l'heure de manger la grenouille !\nEND:VALARM\n";
-  ics += "END:VEVENT\n";
-
-  const day = getDay(todayKey());
-  day.tasks.forEach(t => {
-    if (t.scheduledTime && !t.done && !t.skipped) {
-      const [hh, mm] = t.scheduledTime.split(':');
-      ics += "BEGIN:VEVENT\n";
-      ics += `SUMMARY:${t.icon} ${t.title}\n`;
-      ics += `DTSTART:${todayKey().replace(/-/g, '')}T${hh}${mm}00\n`;
-      ics += `DTEND:${todayKey().replace(/-/g, '')}T${hh}${mm}00\n`;
-      ics += `BEGIN:VALARM\nTRIGGER:-PT0M\nACTION:DISPLAY\nDESCRIPTION:C'est l'heure de : ${t.title}\nEND:VALARM\n`;
-      ics += "END:VEVENT\n";
-    }
-  });
-
-  ics += "END:VCALENDAR";
-
-  const blob = new Blob([ics], {type: 'text/calendar;charset=utf-8'});
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = 'Routine_Rappels.ics';
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  URL.revokeObjectURL(url);
-  showToast("Calendrier généré !");
+// --- CHECK MISSED YESTERDAY + BURNOUT ---
+function checkMissedTasksFromYesterday() {
+  const y = new Date(); y.setDate(y.getDate() - 1);
+  const yK = keyOf(y);
+  if (state.missedChecked === yK) return;
+  state.missedChecked = yK;
+  save();
+}
+function checkBurnoutPattern() {
+  if (state.burnoutChecked === todayKey()) return;
+  state.burnoutChecked = todayKey();
+  save();
 }
 
-function requestNotif() {
-  if (!("Notification" in window)) {
-    alert("Ton navigateur ne supporte pas les notifications.");
-  } else if (Notification.permission === "granted") {
-    alert("Les notifications sont déjà activées !");
-  } else {
-    Notification.requestPermission().then(permission => {
-      if (permission === "granted") {
-        logActivity();
-        new Notification("Routine", { body: "Notifications activées " + state.settings.name + " !" });
-      }
-    });
-  }
-}
-
-function checkScheduledTasks() {
-  const now = new Date();
-  const currentTime = pad2(now.getHours()) + ':' + pad2(now.getMinutes());
-  const todayK = todayKey();
-  
-  if (state.days[todayK]) {
-    state.days[todayK].tasks.forEach(t => {
-      if (t.scheduledTime === currentTime && !t.done && !t.skipped && !t.notified) {
-        t.notified = true;
-        save();
-        if ("Notification" in window && Notification.permission === "granted") {
-          new Notification("C'est l'heure " + state.settings.name + " !", { body: t.icon + " " + t.title });
-        } else {
-          alert("⏰ C'est l'heure " + state.settings.name + " : " + t.title);
-        }
-      }
-    });
-  }
-}
-
-function checkInactivity() {
-  if (!("Notification" in window) || Notification.permission !== "granted") return;
-  const now = Date.now();
-  const diff = now - state.lastActivity;
-  const intervalMs = (state.settings.notifInterval || 90) * 60000;
-  
-  const hour = new Date().getHours();
-  if (hour >= 23 && hour < 4 && !state.active && !state.sleep[todayKey()]?.bed) {
-    if (Math.random() < 0.3) {
-       new Notification("Megane, tu es encore debout ?", { body: "Pense à te coucher, tu te lèves tôt demain !" });
-       logActivity();
-       return;
-    }
-  }
-
-  if (diff > intervalMs && !state.active) {
-    new Notification("Megane, je ne t'ai pas vue...", { body: `Ça fait un moment. Lance une toute petite session de 15 min ?` });
-    logActivity();
-  }
-}
-
+// --- PICKER ---
 function openPicker(taskId){
   const day = getDay(viewKey);
   const task = day.tasks.find(t => t.id === taskId);
   if (!task) return;
   let options = [];
+  let isLightWeek = state.lightWeekUntil && todayKey() <= state.lightWeekUntil;
   if (task.range){
-    const [mn, mx] = task.range;
+    let [mn, mx] = task.range;
+    if (isLightWeek) { mn = Math.max(5, Math.round(mn * 0.5)); mx = Math.max(mn + 5, Math.round(mx * 0.5)); }
     let step = mx > 60 ? 15 : 5;
     for (let m = mn; m <= mx; m += step) options.push(m);
     if (!options.includes(mx)) options.push(mx);
     if (!options.includes(mn)) options.unshift(mn);
   } else options = [15, 30, 45, 60];
-  
   options = [...new Set(options)].sort((a,b)=>a-b).slice(0, 8);
-
   const modal = document.createElement('div');
   modal.className = 'modal-bg';
   modal.id = 'picker-modal';
   modal.onclick = (e) => { if (e.target === modal) closePicker(); };
-  modal.innerHTML = `
-    <div class="modal">
-      <div class="modal-title">${task.icon} ${esc(task.title)}</div>
-      <div class="modal-sub">Combien de temps ${state.settings.name} ?</div>
-      <div class="dur-grid">
-        ${options.map(m => `<button class="dur-btn" onclick="startTask('${taskId}', ${m})">${m}<small style="display:block;font-size:11px;font-weight:400">min</small></button>`).join('')}
-      </div>
-      <div style="display:flex; gap:8px; margin-bottom:12px;">
-        <input type="number" id="custom-min" class="custom-input" placeholder="Autre (minutes)..." style="margin-bottom:0;">
-        <button class="btn orange" onclick="startTask('${taskId}', parseInt(document.getElementById('custom-min').value) || 15)">OK</button>
-      </div>
-      <button class="btn ghost full" onclick="closePicker()">Annuler</button>
-    </div>`;
+  modal.innerHTML = `<div class="modal"> <div class="modal-title">${task.icon} ${esc(task.title)}</div> <div class="modal-sub">Combien de temps ${state.settings.name} ?${isLightWeek ? ' <em>(semaine légère)</em>' : ''}</div> <div class="dur-grid"> ${options.map(m => `<button class="dur-btn" onclick="startTask('${taskId}', ${m})">${m}<small style="display:block;font-size:11px;font-weight:400">min</small></button>`).join('')} </div> <div style="display:flex; gap:8px; margin-bottom:12px;"> <input type="number" id="custom-min" class="custom-input" placeholder="Autre (minutes)..." style="margin-bottom:0;"> <button class="btn orange" onclick="startTask('${taskId}', parseInt(document.getElementById('custom-min').value) || 15)">OK</button> </div> <button class="btn ghost full" onclick="closePicker()">Annuler</button> <button class="btn purple full" onclick="closePicker(); setTimeout(() => { startTask('${taskId}', ${options[0]}); setTimeout(enterFocusMode, 100); }, 50);">🎯 Mode Focus</button> </div>`;
   document.body.appendChild(modal);
 }
 function closePicker(){
@@ -1528,9 +1621,7 @@ function taskHtml(t){
   const isActive = state.active && state.active.taskId === t.id;
   const range = t.range ? (t.range[0] === t.range[1] ? `${t.range[0]} min` : `${t.range[0]}–${t.range[1]} min`) : '';
   let meta = range;
-  
   if (t.scheduledTime) meta = `<span style="color:var(--orange); font-weight:bold;">🕒 ${t.scheduledTime}</span> · ` + meta;
-
   if (t.done){
     if (t.minutes > 0) meta += ` · <span class="measured">${t.minutes} min mesurées</span>`;
     else if (t.note) meta += ` · <span style="color:var(--orange)">validé par note</span>`;
@@ -1538,37 +1629,17 @@ function taskHtml(t){
   } else if (t.minutes > 0){
     meta += ` · <span class="measured">${t.minutes} min mesurées</span>`;
   }
-
-  if (t.skipped) meta = `<span style="color:var(--beige-dim)">Passé aujourd'hui</span>`;
-  
+  if (t.skipped) meta = t.isOff ? `<span style="color:var(--beige-dim)">Journée off 🏖</span>` : `<span style="color:var(--beige-dim)">Passé aujourd'hui</span>`;
   let noteHtml = t.note ? `<div class="task-note">"${esc(t.note)}"</div>` : '';
-  
   let streakHtml = "";
   if (state.streaks && state.streaks[t.taskCode] && state.streaks[t.taskCode].count > 1) {
     streakHtml = `<span class="badge">🔥 ${state.streaks[t.taskCode].count} j</span>`;
   }
-  
   let btns = '';
   if (t.type === 'seance' && !t.done && !t.skipped){
-    btns = `
-      <div class="task-btns">
-        <button class="task-btn skip" onclick="skipTask('${t.id}')" title="Pas aujourd'hui">Passer</button>
-        <button class="task-btn" style="color:var(--orange);" onclick="scheduleTask('${t.id}')" title="Planifier">🕒</button>
-        <button class="task-btn" onclick="openPicker('${t.id}')">▶</button>
-      </div>
-    `;
+    btns = `<div class="task-btns"> <button class="task-btn skip" onclick="skipTask('${t.id}')" title="Pas aujourd'hui">Passer</button> <button class="task-btn" style="color:var(--orange);" onclick="scheduleTask('${t.id}')" title="Planifier">🕒</button> <button class="task-btn" onclick="openPicker('${t.id}')">▶</button> </div>`;
   }
-  
-  return `
-    <div class="task ${t.done ? 'done' : ''} ${t.skipped ? 'skipped' : ''} ${isActive ? 'active' : ''}">
-      <div class="task-check" onclick="toggleDone('${t.id}')">${t.done ? '✓' : ''}</div>
-      <div class="task-main">
-        <div class="task-title">${t.icon} ${esc(t.title)} ${streakHtml}</div>
-        <div class="task-meta">${meta}</div>
-        ${noteHtml}
-      </div>
-      ${btns}
-    </div>`;
+  return `<div class="task ${t.done ? 'done' : ''} ${t.skipped ? 'skipped' : ''} ${isActive ? 'active' : ''}"> <div class="task-check" onclick="toggleDone('${t.id}')">${t.done ? '✓' : ''}</div> <div class="task-main"> <div class="task-title">${t.icon} ${esc(t.title)} ${streakHtml}</div> <div class="task-meta">${meta}</div> ${noteHtml} </div> ${btns} </div>`;
 }
 
 function renderTimerBar(){
@@ -1580,38 +1651,20 @@ function renderTimerBar(){
     el.className = 'timer-bar';
     document.body.appendChild(el);
   }
-  
-  let display = '';
   let taskName = '';
-  
-  if (state.active.isBreak) {
-    taskName = '☕ Pause Pomodoro';
-  } else {
+  if (state.active.isBreak) taskName = '☕ Pause Pomodoro';
+  else {
     const day = getDay(state.active.dateKey);
     const task = day.tasks.find(t => t.id === state.active.taskId);
     taskName = task ? task.icon + ' ' + esc(task.title) : '';
   }
-
   const elapsed = currentElapsed();
   const remaining = Math.max(0, state.active.targetMin * 60000 - elapsed);
   const mm = Math.floor(remaining / 60000);
   const ss = Math.floor((remaining % 60000) / 1000);
-  display = pad2(mm) + ':' + pad2(ss);
+  const display = pad2(mm) + ':' + pad2(ss);
   const warn = remaining < 60000 ? 'warn' : '';
-  
-  el.innerHTML = `
-    <div class="timer-inner">
-      <div class="timer-info">
-        <div class="timer-task">${taskName}</div>
-        <div class="timer-clock ${warn}">${display}</div>
-      </div>
-      <div class="timer-actions">
-        ${state.active.paused
-          ? `<button class="timer-btn" onclick="resumeTimer()">▶</button>`
-          : `<button class="timer-btn" onclick="pauseTimer()">⏸</button>`}
-        <button class="timer-btn stop" onclick="stopTimer()">✓</button>
-      </div>
-    </div>`;
+  el.innerHTML = `<div class="timer-inner"> <div class="timer-info"> <div class="timer-task">${taskName}</div> <div class="timer-clock ${warn}">${display}</div> </div> <div class="timer-actions"> ${state.active.paused ? `<button class="timer-btn" onclick="resumeTimer()">▶</button>` : `<button class="timer-btn" onclick="pauseTimer()">⏸</button>`} <button class="timer-btn stop" onclick="stopTimer()">✓</button> </div> </div>`;
 }
 
 function switchTab(tab) {
@@ -1623,16 +1676,10 @@ function switchTab(tab) {
 
 function render() {
   const app = document.getElementById('app');
-  
-  if (currentTab === 'today') {
-    renderToday(app);
-  } else if (currentTab === 'report') {
-    renderReport(app);
-  } else if (currentTab === 'victories') {
-    renderVictories(app);
-  } else {
-    renderSettings(app);
-  }
+  if (currentTab === 'today') renderToday(app);
+  else if (currentTab === 'report') renderReport(app);
+  else if (currentTab === 'victories') renderVictories(app);
+  else renderSettings(app);
   renderTimerBar();
 }
 
@@ -1651,406 +1698,205 @@ function renderToday(app) {
   const isToday = viewKey === todayKey();
   const now = new Date();
   const hour = now.getHours();
-  const dayOfWeek = now.getDay(); 
+  const dayOfWeek = now.getDay();
   const wk = weekIndex(d);
   const weekTag = wk % 2 === 0 ? 'A' : 'B';
   const levelData = getLevelData(state.xp);
-  
   const mainTasks = day.tasks.filter(t => t.type !== 'bonus');
   const bonusTasks = day.tasks.filter(t => t.type === 'bonus');
   const doneCount = mainTasks.filter(t => t.done).length;
   const pct = mainTasks.length ? Math.round(doneCount / mainTasks.length * 100) : 0;
-  
   const totalMinutes = day.tasks.reduce((sum, t) => sum + (t.minutes || 0), 0);
   const frogs = day.tasks.filter(t => t.cat === 'ancre');
-  
   const waterCount = state.water[viewKey] || 0;
   const moodData = state.mood[viewKey] || { emoji: '', note: '' };
   const energyLevel = state.energy[viewKey] || null;
-  
   const quests = getQuests();
-
+  const isOffToday = (state.offDays || []).includes(todayKey());
   if (isToday) {
-    mainTasks.forEach(t => {
-      if (!t.done && !t.skipped) checkAutoPriority(t);
-    });
+    mainTasks.forEach(t => { if (!t.done && !t.skipped) checkAutoPriority(t); });
+    checkMissedTasksFromYesterday();
+    checkBurnoutPattern();
   }
-
-  let nextTask = null;
-  let minDiff = Infinity;
+  let nextTask = null, minDiff = Infinity;
   const currentMins = now.getHours() * 60 + now.getMinutes();
-  
   mainTasks.forEach(t => {
     if (!t.done && !t.skipped && t.scheduledTime) {
       const [hh, mm] = t.scheduledTime.split(':').map(Number);
       const taskMins = hh * 60 + mm;
       if (taskMins >= currentMins && (taskMins - currentMins) < minDiff) {
-        minDiff = taskMins - currentMins;
-        nextTask = t;
+        minDiff = taskMins - currentMins; nextTask = t;
       }
     }
   });
-
   let html = '';
-
   const todayDate = new Date();
   const isBirthday = (todayDate.getMonth() === 10 && todayDate.getDate() === 8);
-
+  const age = calculateAge(state.settings.dob);
   if (isToday) {
     if (isBirthday) {
-      html += `<div class="card" style="text-align:center; background:linear-gradient(135deg, #FF8A00, #F472B6); color:white; border:none; padding:24px;">
-        <div style="font-size:40px; margin-bottom:8px;">🎉🎂🎈</div>
-        <div class="card-title" style="color:white; justify-content:center; font-size:20px;">Joyeux Anniversaire ${state.settings.name} !</div>
-        <div style="font-size:14px; margin-top:8px;">Aujourd'hui, c'est TA journée. Profite à fond !</div>
-      </div>`;
+      html += `<div class="card" style="text-align:center; background:linear-gradient(135deg, #FF8A00, #F472B6); color:white; border:none; padding:24px;"> <div style="font-size:40px; margin-bottom:8px;">🎉🎂🎈</div> <div class="card-title" style="color:white; justify-content:center; font-size:20px;">Joyeux Anniversaire ${state.settings.name} !</div> <div style="font-size:14px; margin-top:8px;">Tu as ${age} ans aujourd'hui. Profite à fond !</div> </div>`;
     } else {
       html += `<div style="text-align:center; margin: 8px 0 16px 0;"><h2 style="font-size:20px; margin:0; color:var(--beige);">${getGreeting()}</h2></div>`;
     }
   }
-
-  html += `
-    <div class="rpg-header" onclick="showXPInfoModal()">
-      <div class="rpg-title">${levelData.title}</div>
-      <div class="rpg-name">Niveau ${levelData.level} · ${state.settings.name}</div>
-      <div class="xp-bar-bg"><div class="xp-bar-fill" style="width:${(levelData.currentXp / levelData.xpNeeded) * 100}%"></div></div>
-      <div class="xp-text"><span>${levelData.currentXp} XP</span><span>${levelData.xpNeeded} XP</span></div>
-    </div>
-  `;
-
+  html += `<div class="rpg-header" onclick="showXPInfoModal()"> <div class="rpg-title">${levelData.title}</div> <div class="rpg-name">Niveau ${levelData.level} · ${state.settings.name}</div> <div class="xp-bar-bg"><div class="xp-bar-fill" style="width:${(levelData.currentXp / levelData.xpNeeded) * 100}%"></div></div> <div class="xp-text"><span>${levelData.currentXp} XP</span><span>${levelData.xpNeeded} XP</span></div> </div>`;
   if (isToday) {
-    html += `
-      <div class="quest-card">
-        <div style="font-size:11px; font-weight:bold; color:var(--purple); margin-bottom:8px; text-transform:uppercase;">📜 Quêtes</div>
-        
-        <div class="quest-item">
-          <div>
-            <div class="quest-text" style="${quests.daily.dailyDone ? 'text-decoration:line-through; color:var(--beige-dim)' : ''}">${quests.daily.daily.text}</div>
-            <div class="quest-progress">${quests.daily.dailyDone ? 'Terminé ! +'+quests.daily.daily.xp+' XP' : quests.daily.dailyProgress + '/' + quests.daily.daily.target}</div>
-          </div>
-        </div>
-
-        <div class="quest-item">
-          <div>
-            <div class="quest-text" style="${quests.week.done ? 'text-decoration:line-through; color:var(--beige-dim)' : ''}">${quests.week.quest.text}</div>
-            <div class="quest-progress">${quests.week.done ? 'Terminé ! +'+quests.week.quest.xp+' XP' : quests.week.progress + '/' + quests.week.quest.target}</div>
-          </div>
-        </div>
-      </div>
-    `;
+    html += `<div class="card" style="padding:12px;"><div class="card-title" style="font-size:12px; margin-bottom:8px;">📊 Ma semaine (minutes / jour)</div>${renderWeeklyMini()}</div>`;
   }
-
-  html += `
-    <header>
-      <div class="date-nav"><button onclick="navDay(-1)">‹</button></div>
-      <div class="date-title">
-        <div class="day">${DAY_NAMES[d.getDay()]}</div>
-        <div class="sub">${isToday ? "aujourd'hui · " : ''}${d.getDate()} ${MONTHS[d.getMonth()]} · sem. ${weekTag}</div>
-      </div>
-      <div class="date-nav"><button onclick="navDay(1)">›</button></div>
-    </header>`;
-
-  if (!isToday){
-    html += `<button class="btn ghost full" onclick="goToday()">← Revenir à aujourd'hui</button>`;
+  if (isToday && isOffToday) {
+    html += `<div class="card" style="border-color:var(--green); background:rgba(52,211,153,0.1); text-align:center;"> <div class="card-title" style="color:var(--green); justify-content:center;">🏖 Journée off</div> <div class="card-text">Repose-toi. Rien à faire aujourd'hui. Reviens quand tu veux 💚</div> </div>`;
   }
-
-  if (isToday) {
+  if (isToday && !isOffToday) {
+    html += `<div class="quest-card"> <div style="font-size:11px; font-weight:bold; color:var(--purple); margin-bottom:8px; text-transform:uppercase;">📜 Quêtes</div> <div class="quest-item"><div> <div class="quest-text" style="${quests.daily.dailyDone ? 'text-decoration:line-through; color:var(--beige-dim)' : ''}">${quests.daily.daily.text}</div> <div class="quest-progress">${quests.daily.dailyDone ? 'Terminé ! +'+quests.daily.daily.xp+' XP' : quests.daily.dailyProgress + '/' + quests.daily.daily.target}</div> </div></div> <div class="quest-item"><div> <div class="quest-text" style="${quests.week.done ? 'text-decoration:line-through; color:var(--beige-dim)' : ''}">${quests.week.quest.text}</div> <div class="quest-progress">${quests.week.done ? 'Terminé ! +'+quests.week.quest.xp+' XP' : quests.week.progress + '/' + quests.week.quest.target}</div> </div></div> </div>`;
+  }
+  html += `<header> <div class="date-nav"><button onclick="navDay(-1)">‹</button></div> <div class="date-title"> <div class="day">${DAY_NAMES[d.getDay()]}</div> <div class="sub">${isToday ? "aujourd'hui · " : ''}${d.getDate()} ${MONTHS[d.getMonth()]} · sem. ${weekTag}</div> </div> <div class="date-nav"><button onclick="navDay(1)">›</button></div> </header>`;
+  if (!isToday) html += `<button class="btn ghost full" onclick="goToday()">← Revenir à aujourd'hui</button>`;
+  if (isToday && !isOffToday) {
     if (nextTask) {
-      html += `<div class="card" style="border-left: 4px solid var(--orange); background:rgba(255,138,0,0.05);">
-        <div class="card-title" style="font-size:12px; color:var(--orange); text-transform:uppercase; margin-bottom:4px;">Prochain rendez-vous</div>
-        <div style="font-size:15px; font-weight:600; display:flex; justify-content:space-between; align-items:center;">
-          <span>${nextTask.icon} ${esc(nextTask.title)}</span>
-          <span style="color:var(--orange);">à ${nextTask.scheduledTime}</span>
-        </div>
-      </div>`;
+      html += `<div class="card" style="border-left: 4px solid var(--orange); background:rgba(255,138,0,0.05);"> <div class="card-title" style="font-size:12px; color:var(--orange); text-transform:uppercase; margin-bottom:4px;">Prochain rendez-vous</div> <div style="font-size:15px; font-weight:600; display:flex; justify-content:space-between; align-items:center;"> <span>${nextTask.icon} ${esc(nextTask.title)}</span><span style="color:var(--orange);">à ${nextTask.scheduledTime}</span> </div> </div>`;
     }
-
     if (!energyLevel && hour < 12) {
-      html += `<div class="card" style="border-color:var(--beige-dim);">
-        <div class="card-title" style="font-size:13px; color:var(--beige);">🔋 Comment est ton énergie ce matin ?</div>
-        <div style="display:flex; gap:8px; margin-top:8px;">
-          <button class="btn ghost" style="flex:1; font-size:12px; border:1px solid ${energyLevel==='low'?'var(--orange)':'var(--line)'};" onclick="setEnergy('low')">Fatiguée</button>
-          <button class="btn ghost" style="flex:1; font-size:12px; border:1px solid ${energyLevel==='mid'?'var(--orange)':'var(--line)'};" onclick="setEnergy('mid')">Moyenne</button>
-          <button class="btn ghost" style="flex:1; font-size:12px; border:1px solid ${energyLevel==='high'?'var(--orange)':'var(--line)'};" onclick="setEnergy('high')">En forme</button>
-        </div>
-      </div>`;
+      html += `<div class="card" style="border-color:var(--beige-dim);"> <div class="card-title" style="font-size:13px; color:var(--beige);">🔋 Comment est ton énergie ce matin ?</div> <div style="display:flex; gap:8px; margin-top:8px;"> <button class="btn ghost" style="flex:1; font-size:12px; border:1px solid ${energyLevel==='low'?'var(--orange)':'var(--line)'};" onclick="setEnergy('low')">Fatiguée</button> <button class="btn ghost" style="flex:1; font-size:12px; border:1px solid ${energyLevel==='mid'?'var(--orange)':'var(--line)'};" onclick="setEnergy('mid')">Moyenne</button> <button class="btn ghost" style="flex:1; font-size:12px; border:1px solid ${energyLevel==='high'?'var(--orange)':'var(--line)'};" onclick="setEnergy('high')">En forme</button> </div> </div>`;
     }
-
     const sleepData = state.sleep[viewKey] || {};
-    
     if (hour >= 23 && !sleepData.bed) {
-       html += `<div class="card" style="border-color:var(--purple); background:rgba(167,139,250,0.1);"><div class="card-title" style="color:var(--purple)">🌙 Tu es encore debout ${state.settings.name} ?</div><div class="card-text">Tu te lèves tôt demain, mais si tu es en pleine création, profite !</div><div style="display:flex; gap:8px; margin-top:12px;"><button class="btn purple" style="flex:1;" onclick="nudgeMe()">Je travaille encore</button><button class="btn ghost" style="flex:1;" onclick="logSleep('bed')">Je vais dormir</button></div></div>`;
+      html += `<div class="card" style="border-color:var(--purple); background:rgba(167,139,250,0.1);"><div class="card-title" style="color:var(--purple)">🌙 Tu es encore debout ${state.settings.name} ?</div><div class="card-text">Tu te lèves tôt demain, mais si tu es en pleine création, profite !</div><div style="display:flex; gap:8px; margin-top:12px;"><button class="btn purple" style="flex:1;" onclick="nudgeMe()">Je travaille encore</button><button class="btn ghost" style="flex:1;" onclick="logSleep('bed')">Je vais dormir</button></div></div>`;
     } else if (!sleepData.bed && hour >= 21) {
       html += `<div class="card" style="border-color:var(--purple); background:rgba(167,139,250,0.1);"><div class="card-title" style="color:var(--purple)">🌙 Bonne nuit ${state.settings.name}</div><div class="card-text">Prépare ton sommeil pour être en forme demain.</div><button class="btn purple full" onclick="logSleep('bed')">Je vais dormir</button></div>`;
     } else if (sleepData.bed && !sleepData.wake) {
       html += `<div class="card" style="border-color:var(--orange); background:rgba(255,138,0,0.1);"><div class="card-title" style="color:var(--orange)">☀️ Bonjour ${state.settings.name}</div><div class="card-text">Bien dormi ? Enregistre ton réveil.</div><button class="btn orange full" onclick="logSleep('wake')">Je suis réveillée</button></div>`;
     }
-    
-    html += `
-      <div class="quick-actions">
-        <button class="quick-btn" onclick="logWater()">💧 Eau <span style="font-weight:700; color:var(--orange-light); margin-left:4px;">${waterCount}</span></button>
-        <button class="quick-btn" onclick="alert('Prends 2 minutes pour t\\'étirer, regarder au loin et respirer. 🧘')">🧘 Pause</button>
-      </div>
-    `;
+    html += `<div class="quick-actions"> <button class="quick-btn" onclick="logWater()">💧 Eau <span style="font-weight:700; color:var(--orange-light); margin-left:4px;">${waterCount}</span></button> <button class="quick-btn" onclick="openCrisisScreen()">🆘 Crise</button> </div>`;
   }
-
-  if (isToday && (dayOfWeek === 6 || dayOfWeek === 0)) {
+  if (isToday && !isOffToday && (dayOfWeek === 6 || dayOfWeek === 0)) {
     const missed = getMissedTasksThisWeek();
     if (missed.length > 0) {
-      html += `<div class="card" style="border-color:var(--orange); background:rgba(255,138,0,0.1);">
-        <div class="card-title" style="color:var(--orange)">🔁 Bilan de la semaine</div>
-        <div class="card-text">Tu as manqué ${missed.length} séance(s). Veux-tu en rattraper une maintenant ?</div>
-        <div style="margin-top:10px; display:flex; flex-direction:column; gap:8px;">
-          ${missed.slice(0, 3).map(m => `<button class="btn ghost" style="text-align:left; padding:10px; border:1px solid var(--line);" onclick='rattraperTask(${JSON.stringify(m.task).replace(/'/g, "&#39;")})'>+ ${m.task.icon} ${esc(m.task.title)}</button>`).join('')}
-        </div>
-      </div>`;
+      html += `<div class="card" style="border-color:var(--orange); background:rgba(255,138,0,0.1);"> <div class="card-title" style="color:var(--orange)">🔁 Bilan de la semaine</div> <div class="card-text">Tu as manqué ${missed.length} séance(s). Veux-tu en rattraper une ?</div> <div style="margin-top:10px; display:flex; flex-direction:column; gap:8px;"> ${missed.slice(0, 3).map(m => `<button class="btn ghost" style="text-align:left; padding:10px; border:1px solid var(--line);" onclick='rattraperTask(${JSON.stringify(m.task).replace(/'/g, "&#39;")})'>+ ${m.task.icon} ${esc(m.task.title)}</button>`).join('')} </div> </div>`;
     }
   }
-
-  if (isToday) {
+  if (isToday && !isOffToday) {
     frogs.forEach(spi => {
       if (!spi.done && !spi.skipped) {
         const late = hour >= 20;
         const isAfternoon = hour >= 14 && hour < 20;
-        
         if (!isAfternoon) {
-          html += `
-            <div class="frog ${late ? 'late' : ''}">
-              <div class="frog-row">
-                <span class="frog-icon">${spi.icon}</span>
-                <div>
-                  <div class="frog-title">${late ? "Dernière chance pour " + esc(spi.title) : esc(spi.title) + " t'attend " + state.settings.name + "."}</div>
-                  <div class="frog-sub">${late
-                    ? "Il est " + hour + "h. Fais-le maintenant — même 10 min comptent."
-                    : "Première chose de la journée. Pas après le reste."}</div>
-                </div>
-              </div>
-              <div class="frog-actions">
-                <button class="btn orange" onclick="openPicker('${spi.id}')">Manger la grenouille</button>
-                <button class="btn ghost" onclick="toggleDone('${spi.id}')">Déjà fait ✓</button>
-              </div>
-            </div>`;
+          html += `<div class="frog ${late ? 'late' : ''}"> <div class="frog-row"> <span class="frog-icon">${spi.icon}</span> <div> <div class="frog-title">${late ? "Dernière chance pour " + esc(spi.title) : esc(spi.title) + " t'attend " + state.settings.name + "."}</div> <div class="frog-sub">${late ? "Il est " + hour + "h. Fais-le maintenant — même 10 min comptent." : "Première chose de la journée. Pas après le reste."}</div> </div> </div> <div class="frog-actions"> <button class="btn orange" onclick="openPicker('${spi.id}')">Manger la grenouille</button> <button class="btn ghost" onclick="toggleDone('${spi.id}')">Déjà fait ✓</button> </div> </div>`;
         }
       }
     });
   }
-
-  html += `
-    <div class="progress-wrap">
-      <div class="progress-label"><span>${isToday ? "Aujourd'hui" : "Journée"}</span><span>${doneCount}/${mainTasks.length}</span></div>
-      <div class="progress-bar"><div style="width:${pct}%"></div></div>
-    </div>
-    
-    <div class="stats-card">
-      <div class="stat-item"><div class="stat-val">${doneCount} / ${mainTasks.length}</div><div class="stat-label">Tâches faites</div></div>
-      <div class="stat-item"><div class="stat-val">${totalMinutes} min</div><div class="stat-label">Temps total</div></div>
-    </div>`;
-
-  if (isToday) {
+  html += `<div class="progress-wrap"> <div class="progress-label"><span>${isToday ? "Aujourd'hui" : "Journée"}</span><span>${doneCount}/${mainTasks.length}</span></div> <div class="progress-bar"><div style="width:${pct}%"></div></div> </div> <div class="stats-card"> <div class="stat-item"><div class="stat-val">${doneCount} / ${mainTasks.length}</div><div class="stat-label">Tâches faites</div></div> <div class="stat-item"><div class="stat-val">${totalMinutes} min</div><div class="stat-label">Temps total</div></div> </div>`;
+  if (isToday && !isOffToday) {
     const advice = getSmartAdvice();
     const tip = getRandomTip();
-    html += `<div class="card coach-card">
-      <div class="card-title" style="font-size:14px; color:var(--orange);">🧠 L'Analyse du Coach</div>
-      <div class="card-text" style="font-size:14px; color:var(--beige); margin-bottom:12px;">${advice}</div>
-      <div class="coach-tip">
-        <strong>💡 Le saviez-vous ?</strong><br>
-        ${tip}
-      </div>
-    </div>`;
+    html += `<div class="card coach-card"> <div class="card-title" style="font-size:14px; color:var(--orange); display:flex; justify-content:space-between;">🧠 L'Analyse du Coach <button onclick="refreshAdvice()" style="background:none; border:none; color:var(--orange); font-size:16px; cursor:pointer;">🔄</button></div> <div class="card-text" style="font-size:14px; color:var(--beige); margin-bottom:12px;">${advice}</div> <div class="coach-tip"><strong>💡 Le saviez-vous ?</strong><br>${tip}</div> </div>`;
   }
-
-  if (isToday){
+  if (isToday && !isOffToday) {
     html += `<button class="btn orange full" style="margin-top:8px; margin-bottom:16px; font-size:15px; padding:14px;" onclick="nudgeMe()">🎯 Propose-moi une chose</button>`;
+    if (canUseOffDay()) {
+      html += `<button class="btn ghost full" style="margin-bottom:16px; font-size:12px; border:1px dashed var(--beige-dim);" onclick="activateOffDay()">🏖 Prendre une journée off (1×/semaine max)</button>`;
+    }
   }
-
   html += `<div class="section"><div class="section-title">Ancre${state.streak.spi > 0 ? ' · 🔥 ' + state.streak.spi + ' j' : ''}</div>`;
   frogs.forEach(spi => { html += taskHtml(spi); });
-  if (isToday) {
+  if (isToday && !isOffToday) {
     html += `<button class="btn ghost full" style="margin-top:4px; border:1px dashed var(--line);" onclick="addFrog()">+ Ajouter une priorité</button>`;
   }
   html += `</div>`;
-
   const events = mainTasks.filter(t => t.type === 'event');
-  if (events.length){
-    html += `<div class="section"><div class="section-title">Événement</div>${events.map(taskHtml).join('')}</div>`;
-  }
-
+  if (events.length) html += `<div class="section"><div class="section-title">Événement</div>${events.map(taskHtml).join('')}</div>`;
   const seances = mainTasks.filter(t => t.type !== 'event' && t.cat !== 'ancre');
-  if (seances.length){
-    html += `<div class="section"><div class="section-title">Séances</div>${seances.map(taskHtml).join('')}</div>`;
-  }
-
-  if (bonusTasks.length){
-    html += `<div class="section"><div class="section-title">Si envie</div>${bonusTasks.map(taskHtml).join('')}</div>`;
-  }
-
+  if (seances.length) html += `<div class="section"><div class="section-title">Séances</div>${seances.map(taskHtml).join('')}</div>`;
+  if (bonusTasks.length) html += `<div class="section"><div class="section-title">Si envie</div>${bonusTasks.map(taskHtml).join('')}</div>`;
   if (isToday && hour >= 18) {
-    html += `
-      <div class="section" style="margin-top:32px; border-top:1px solid var(--line); padding-top:16px;">
-        <div class="section-title" style="color:var(--pink)">📝 Journal du soir</div>
-        <div class="card" style="border-color:var(--pink);">
-          <div class="card-text" style="margin-bottom:12px;">Comment te sens-tu après cette journée ${state.settings.name} ?</div>
-          <div class="mood-grid">
-            <button class="mood-btn ${moodData.emoji==='😭'?'selected':''}" onclick="setMood('😭')">😭</button>
-            <button class="mood-btn ${moodData.emoji==='😞'?'selected':''}" onclick="setMood('😞')">😞</button>
-            <button class="mood-btn ${moodData.emoji==='😐'?'selected':''}" onclick="setMood('😐')">😐</button>
-            <button class="mood-btn ${moodData.emoji==='🙂'?'selected':''}" onclick="setMood('🙂')">🙂</button>
-            <button class="mood-btn ${moodData.emoji==='🤩'?'selected':''}" onclick="setMood('🤩')">🤩</button>
-          </div>
-          <textarea id="mood-note-input" class="custom-input" rows="2" placeholder="Une petite phrase sur ta journée..." style="resize:none;">${esc(moodData.note)}</textarea>
-          <button class="btn full" style="background:var(--pink); color:#fff;" onclick="saveMoodNote()">Enregistrer</button>
-        </div>
-      </div>
-    `;
+    html += `<div class="section" style="margin-top:32px; border-top:1px solid var(--line); padding-top:16px;"> <div class="section-title" style="color:var(--pink)">📝 Journal du soir</div> <div class="card" style="border-color:var(--pink);"> <div class="card-text" style="margin-bottom:12px;">Comment te sens-tu après cette journée ${state.settings.name} ?</div> <div class="mood-grid"> <button class="mood-btn ${moodData.emoji==='😭'?'selected':''}" onclick="setMood('😭')">😭</button> <button class="mood-btn ${moodData.emoji==='😞'?'selected':''}" onclick="setMood('😞')">😞</button> <button class="mood-btn ${moodData.emoji==='😐'?'selected':''}" onclick="setMood('😐')">😐</button> <button class="mood-btn ${moodData.emoji==='🙂'?'selected':''}" onclick="setMood('🙂')">🙂</button> <button class="mood-btn ${moodData.emoji==='🤩'?'selected':''}" onclick="setMood('🤩')">🤩</button> </div> <textarea id="mood-note-input" class="custom-input" rows="2" placeholder="Une petite phrase sur ta journée..." style="resize:none;">${esc(moodData.note)}</textarea> <button class="btn full" style="background:var(--pink); color:#fff;" onclick="saveMoodNote()">Enregistrer</button> </div> <div class="section-title" style="color:var(--pink); margin-top:16px;">🙏 Journal de gratitude</div> <div class="card" style="border-color:var(--pink);"> <div class="card-text" style="margin-bottom:8px;">3 choses pour lesquelles tu es reconnaissante aujourd'hui ?</div> <textarea id="gratitude-input" class="custom-input" rows="3" placeholder="1. ...&#10;2. ...&#10;3. ..." style="resize:none;"></textarea> <button class="btn full" style="background:var(--pink); color:#fff;" onclick="saveGratitude()">Enregistrer</button> </div> </div>`;
   }
-
-  html += `
-    <div class="section">
-      <div class="add-row">
-        <input id="newTaskInput" placeholder="Ajouter une tâche…" onkeydown="if(event.key==='Enter')addTask()">
-        <button class="btn orange" onclick="addTask()">+</button>
-      </div>
-    </div>`;
-    
+  html += `<div class="section"><div class="add-row"> <input id="newTaskInput" placeholder="Ajouter une tâche…" onkeydown="if(event.key==='Enter')addTask()"> <button class="btn orange" onclick="addTask()">+</button> </div></div>`;
   app.innerHTML = html;
+}
+
+function saveGratitude() {
+  const val = document.getElementById('gratitude-input').value.trim();
+  if (!val) return;
+  if (!state.gratitude) state.gratitude = [];
+  state.gratitude.unshift({ date: todayKey(), text: val });
+  if (state.gratitude.length > 100) state.gratitude = state.gratitude.slice(0, 100);
+  save();
+  document.getElementById('gratitude-input').value = '';
+  showToast("Gratitude enregistrée 🙏");
 }
 
 function renderReport(app) {
   const weeklyStats = getWeeklyStats();
   const missed = getMissedTasksThisWeek();
-  const domainStats = getDomainStats();
   const review = getReflectiveReview();
-  
   const day = getDay(todayKey());
   const todayTasks = day.tasks.filter(t => t.type !== 'bonus');
   const todayDone = todayTasks.filter(t => t.done).length;
   const todayMin = day.tasks.reduce((sum, t) => sum + (t.minutes || 0), 0);
-  
-  let streaksHtml = '';
-  let hasStreaks = false;
+  let streaksHtml = '', hasStreaks = false;
   for (const code in state.streaks) {
     const s = state.streaks[code];
     if (s.count > 0) {
       hasStreaks = true;
-      let displayTitle = s.title;
-      let displayIcon = s.icon;
-      
-      streaksHtml += `
-        <div class="task" style="margin-bottom:8px;">
-          <div class="task-main">
-            <div class="task-title">${displayIcon} ${esc(displayTitle)}</div>
-            <div class="task-meta">Série : <span style="color:var(--orange); font-weight:bold;">${s.count} j</span> · Record : ${s.record || s.count} j</div>
-          </div>
-        </div>`;
+      streaksHtml += `<div class="task" style="margin-bottom:8px;"><div class="task-main"><div class="task-title">${s.icon || '⭐'} ${esc(s.title || code)}</div><div class="task-meta">Série : <span style="color:var(--orange); font-weight:bold;">${s.count} j</span> · Record : ${s.record || s.count} j</div></div></div>`;
     }
   }
-  
-  let statsHtml = '';
-  domainStats.list.forEach(d => {
-    const pct = Math.round((d.minutes / domainStats.max) * 100);
-    statsHtml += `
-      <div class="stat-bar-container">
-        <div class="stat-bar-label"><span>${d.icon} ${esc(d.title)}</span><span style="color:var(--orange); font-weight:bold;">${d.minutes} min</span></div>
-        <div class="stat-bar-bg"><div class="stat-bar-fill" style="width:${pct}%"></div></div>
-      </div>
-    `;
-  });
-
   let reviewHtml = '';
   if (review) {
-    reviewHtml = `
-      <div class="section" style="margin-top:32px;">
-        <div class="section-title">🧠 Bilan Réflexif du Week-end</div>
-        <div class="card" style="border-left: 4px solid var(--purple);">
-          <div class="card-text" style="margin-bottom:8px;"><strong>🏆 Ta réussite :</strong> ${review.success}</div>
-          <div class="card-text" style="margin-bottom:8px;"><strong>🚧 Ta difficulté :</strong> ${review.difficulty}</div>
-          <div class="card-text"><strong>💡 Conseil :</strong> ${review.advice}</div>
-        </div>
-      </div>
-    `;
+    reviewHtml = `<div class="section" style="margin-top:32px;"><div class="section-title">🧠 Bilan Réflexif du Week-end</div><div class="card" style="border-left: 4px solid var(--purple);"> <div class="card-text" style="margin-bottom:8px;"><strong>🏆 Ta réussite :</strong> ${review.success}</div> <div class="card-text" style="margin-bottom:8px;"><strong>🚧 Ta difficulté :</strong> ${review.difficulty}</div> <div class="card-text"><strong>💡 Conseil :</strong> ${review.advice}</div> </div></div>`;
   }
-  
   app.innerHTML = `
-    <header><div class="date-title"><div class="day">📊 Bilans</div><div class="sub">Aujourd'hui & Cette semaine</div></div></header>
-    
-    ${reviewHtml}
-
-    <div class="section-title">Aujourd'hui</div>
-    <div class="stats-card" style="flex-direction:column; gap:16px; padding:20px; border-color:var(--orange);">
-      <div style="display:flex; justify-content:space-around; width:100%;">
-        <div class="stat-item"><div class="stat-val">${todayMin} min</div><div class="stat-label">Temps mesuré</div></div>
-        <div class="stat-item"><div class="stat-val" style="color:var(--green)">${todayDone} / ${todayTasks.length}</div><div class="stat-label">Tâches faites</div></div>
-      </div>
-    </div>
-
-    <div class="section-title" style="margin-top:32px;">Statistiques par Domaine (7j)</div>
-    <div class="card">
-      ${domainStats.list.length === 0 ? '<div class="card-text">Aucune donnée pour l\'instant.</div>' : statsHtml}
-    </div>
-
-    <div class="section-title" style="margin-top:32px;">Cette semaine</div>
-    <div class="stats-card" style="flex-direction:column; gap:16px; padding:20px;">
-      <div style="display:flex; justify-content:space-around; width:100%;">
-        <div class="stat-item"><div class="stat-val">${weeklyStats.totalMin} min</div><div class="stat-label">Temps total</div></div>
-        <div class="stat-item"><div class="stat-val" style="color:var(--green)">${weeklyStats.doneCount}</div><div class="stat-label">Tâches faites</div></div>
-        <div class="stat-item"><div class="stat-val" style="color:var(--red)">${weeklyStats.missedCount}</div><div class="stat-label">Tâches ratées</div></div>
-      </div>
-    </div>
-
-    <div class="section" style="margin-top:32px;">
-      <div class="section-title">🔥 Mes Séries (Streaks)</div>
-      ${!hasStreaks ? '<div class="card-text" style="padding:16px;">Commence une activité aujourd\'hui pour lancer ta première série !</div>' : streaksHtml}
-    </div>
-
-    <div class="section">
-      <div class="section-title">Ce que tu as raté</div>
-      ${missed.length === 0 ? '<div class="card-text" style="padding:16px;">Aucune tâche ratée cette semaine. Bravo ' + state.settings.name + ' ! 🎉</div>' : 
-        missed.map(m => `
-          <div class="task" style="margin-bottom:8px;">
-            <div class="task-main">
-              <div class="task-title">${m.task.icon} ${esc(m.task.title)}</div>
-              <div class="task-meta">Raté le ${m.date}</div>
-            </div>
-            <button class="btn orange" onclick='rattraperTask(${JSON.stringify(m.task).replace(/'/g, "&#39;")})'>Rattraper</button>
-          </div>
-        `).join('')
-      }
-    </div>
-  `;
+<header><div class="date-title"><div class="day">📊 Bilans</div><div class="sub">Graphes & analyses</div></div></header>
+${reviewHtml}
+<div class="section-title">🥧 Répartition des activités (7j)</div>
+<div class="card" style="padding:12px;">${renderDonut(7)}</div>
+<div class="section-title" style="margin-top:24px;">🥧 Répartition (30j)</div>
+<div class="card" style="padding:12px;">${renderDonut(30)}</div>
+<div class="section-title">Aujourd'hui</div>
+<div class="stats-card" style="flex-direction:column; gap:16px; padding:20px; border-color:var(--orange);">
+  <div style="display:flex; justify-content:space-around; width:100%;">
+    <div class="stat-item"><div class="stat-val">${todayMin} min</div><div class="stat-label">Temps mesuré</div></div>
+    <div class="stat-item"><div class="stat-val" style="color:var(--green)">${todayDone} / ${todayTasks.length}</div><div class="stat-label">Tâches faites</div></div>
+  </div>
+</div>
+<div class="section-title" style="margin-top:32px;">Cette semaine</div>
+<div class="stats-card" style="flex-direction:column; gap:16px; padding:20px;">
+  <div style="display:flex; justify-content:space-around; width:100%;">
+    <div class="stat-item"><div class="stat-val">${weeklyStats.totalMin} min</div><div class="stat-label">Total</div></div>
+    <div class="stat-item"><div class="stat-val" style="color:var(--green)">${weeklyStats.doneCount}</div><div class="stat-label">Faites</div></div>
+    <div class="stat-item"><div class="stat-val" style="color:var(--red)">${weeklyStats.missedCount}</div><div class="stat-label">Ratées</div></div>
+  </div>
+</div>
+<div class="section" style="margin-top:32px;">
+  <div class="section-title">🔥 Mes Séries (Streaks)</div>
+  ${!hasStreaks ? '<div class="card-text" style="padding:16px;">Commence une activité aujourd\'hui !</div>' : streaksHtml}
+</div>
+<div class="section">
+  <div class="section-title">Ce que tu as raté</div>
+  ${missed.length === 0 ? '<div class="card-text" style="padding:16px;">Aucune tâche ratée cette semaine. Bravo ' + state.settings.name + ' ! 🎉</div>' :
+    missed.map(m => `<div class="task" style="margin-bottom:8px;"><div class="task-main"><div class="task-title">${m.task.icon} ${esc(m.task.title)}</div><div class="task-meta">Raté le ${m.date}</div></div><button class="btn orange" onclick='rattraperTask(${JSON.stringify(m.task).replace(/'/g, "&#39;")})'>Rattraper</button></div>`).join('')}
+</div>
+<button class="btn orange full" style="margin-top:24px;" onclick="exportPDF()">📄 Exporter le bilan hebdo</button>
+`;
 }
 
 function renderVictories(app) {
   let listHtml = '';
   if (!state.victories || state.victories.length === 0) {
-    listHtml = '<div class="card-text" style="padding:16px;">Ton musée est vide pour l\'instant. Accomplis une quête, mange une grenouille ou atteins un nouveau niveau !</div>';
+    listHtml = '<div class="card-text" style="padding:16px;">Ton musée est vide pour l\'instant.</div>';
   } else {
     state.victories.forEach(v => {
-      listHtml += `
-        <div class="task" style="margin-bottom:8px; align-items:center;">
-          <div style="font-size:24px; margin-right:12px;">${v.icon}</div>
-          <div class="task-main">
-            <div class="task-title">${esc(v.title)}</div>
-            <div class="task-meta">${esc(v.desc)} · ${v.date}</div>
-          </div>
-        </div>
-      `;
+      listHtml += `<div class="task" style="margin-bottom:8px; align-items:center;"><div style="font-size:24px; margin-right:12px;">${v.icon}</div><div class="task-main"><div class="task-title">${esc(v.title)}</div><div class="task-meta">${esc(v.desc)} · ${v.date}</div></div></div>`;
     });
   }
-
-  app.innerHTML = `
-    <header><div class="date-title"><div class="day">🏆 Musée des Victoires</div><div class="sub">Tes plus beaux exploits</div></div></header>
-    
-    <div style="margin-top:16px; margin-bottom:24px;">
-      <button class="btn orange full" onclick="promptNewVictory()">+ Ajouter une victoire manuellement</button>
-    </div>
-
-    ${listHtml}
-  `;
+  app.innerHTML = `<header><div class="date-title"><div class="day">🏆 Musée des Victoires</div><div class="sub">Tes plus beaux exploits</div></div></header> <div style="margin-top:16px; margin-bottom:24px;"><button class="btn orange full" onclick="promptNewVictory()">+ Ajouter une victoire manuellement</button></div> ${listHtml} ${state.gratitude && state.gratitude.length > 0 ? `<div class="section"><div class="section-title">🙏 Journal de gratitude</div>${state.gratitude.slice(0, 20).map(g => `<div class="gratitude-entry"><div class="gratitude-date">${g.date}</div><div>${esc(g.text).replace(/\n/g, '<br>')}</div></div>`).join('')}</div>` : ''}`;
 }
-
 function promptNewVictory() {
-  const title = prompt("Quel est le titre de ta victoire ? (ex: J'ai fini mon croquis)");
+  const title = prompt("Titre de ta victoire ?");
   if (!title) return;
-  const desc = prompt("Une petite description ? (ex: Le design du personnage principal)") || "";
+  const desc = prompt("Description ?") || "";
   addVictory(title, desc, "⭐");
   render();
   showToast("Victoire ajoutée !");
@@ -2058,128 +1904,141 @@ function promptNewVictory() {
 
 function renderSettings(app) {
   const age = calculateAge(state.settings.dob);
+  const daysToBday = daysUntilBirthday(state.settings.dob);
   app.innerHTML = `
-    <header><div class="date-title"><div class="day">⚙️ Réglages</div><div class="sub">Profil et alarmes</div></div></header>
-    
-    <div class="section">
-      <div class="section-title">Mon Profil</div>
-      <div class="card">
-        <div class="card-text">Prénom :</div>
-        <div style="display:flex; gap:8px; margin:8px 0 16px 0;">
-          <input type="text" id="name-input" class="custom-input" value="${esc(state.settings.name)}" style="margin-bottom:0;">
-          <button class="btn orange" onclick="saveName()">OK</button>
-        </div>
-        <div class="card-text">Date de naissance (${age} ans) :</div>
-        <div style="display:flex; gap:8px; margin:8px 0 16px 0;">
-          <input type="date" id="dob-input" class="custom-input" value="${state.settings.dob}" style="margin-bottom:0;">
-          <button class="btn orange" onclick="saveDob()">OK</button>
-        </div>
-        <div class="card-text">Heure de lever habituelle :</div>
-        <div style="display:flex; gap:8px; margin:8px 0 16px 0;">
-          <input type="time" id="wake-input" class="custom-input" value="${state.settings.wakeTime}" style="margin-bottom:0;">
-          <button class="btn orange" onclick="saveWake()">OK</button>
-        </div>
-        <div class="card-text">Formation / École :</div>
-        <div style="display:flex; gap:8px; margin-top:8px;">
-          <input type="text" id="school-input" class="custom-input" value="${esc(state.settings.school || '')}" placeholder="Ex: Bachelor 2..." style="margin-bottom:0;">
-          <button class="btn orange" onclick="saveSchool()">OK</button>
-        </div>
-      </div>
+<header><div class="date-title"><div class="day">⚙️ Réglages</div><div class="sub">Profil et alarmes</div></div></header>
+<div class="section">
+  <div class="section-title">Mon Profil</div>
+  <div class="card">
+    <div class="card-text">Prénom :</div>
+    <div style="display:flex; gap:8px; margin:8px 0 16px 0;">
+      <input type="text" id="name-input" class="custom-input" value="${esc(state.settings.name)}" style="margin-bottom:0;">
+      <button class="btn orange" onclick="saveName()">OK</button>
     </div>
-
-    <div class="section">
-      <div class="section-title">Alarmes & Calendrier</div>
-      <div class="card">
-        <div class="card-text">Exporte tes tâches planifiées (avec l'heure 🕒) vers l'application Calendrier de ton iPhone.</div>
-        <button class="btn ghost full" onclick="exportCalendar()">📅 Exporter vers iPhone (.ics)</button>
-      </div>
+    <div class="card-text">Date de naissance (<strong>${age} ans</strong>, anniversaire dans ${daysToBday} j) :</div>
+    <div style="display:flex; gap:8px; margin:8px 0 16px 0;">
+      <input type="date" id="dob-input" class="custom-input" value="${state.settings.dob}" style="margin-bottom:0;">
+      <button class="btn orange" onclick="saveDob()">OK</button>
     </div>
-
-    <div class="section">
-      <div class="section-title">Synchronisation (PC ↔ Téléphone)</div>
-      <div class="card">
-        <div class="card-text">Sauvegarde tes données depuis cet appareil, puis charge le fichier sur l'autre appareil.</div>
-        <button class="btn orange full" onclick="exportData()">💾 Sauvegarder mes données</button>
-        <label class="btn ghost full" style="margin-top:8px; cursor:pointer;">
-          📂 Charger une sauvegarde
-          <input type="file" accept=".json" onchange="importData(event)" style="display:none;">
-        </label>
-      </div>
+    <div class="card-text">Heure de lever habituelle :</div>
+    <div style="display:flex; gap:8px; margin:8px 0 16px 0;">
+      <input type="time" id="wake-input" class="custom-input" value="${state.settings.wakeTime}" style="margin-bottom:0;">
+      <button class="btn orange" onclick="saveWake()">OK</button>
     </div>
-
-    <div class="section">
-      <div class="section-title">Notifications (PC)</div>
-      <div class="card">
-        <div class="card-text">L'application te relance si tu ne fais rien pendant un certain temps.</div>
-        <div style="display:flex; gap:8px; margin-bottom:12px;">
-          <select id="notif-select" class="custom-input" style="margin-bottom:0; border-color:var(--orange);">
-            <option value="30" ${state.settings.notifInterval==30?'selected':''}>Toutes les 30 min</option>
-            <option value="60" ${state.settings.notifInterval==60?'selected':''}>Toutes les 1h</option>
-            <option value="90" ${state.settings.notifInterval==90?'selected':''}>Toutes les 1h30</option>
-          </select>
-          <button class="btn ghost" onclick="saveNotifSettings()">OK</button>
-        </div>
-        <button class="btn ghost full" onclick="requestNotif()">🔔 Activer les notifications</button>
-      </div>
+    <div class="card-text">Formation / École :</div>
+    <div style="display:flex; gap:8px; margin-top:8px;">
+      <input type="text" id="school-input" class="custom-input" value="${esc(state.settings.school || '')}" style="margin-bottom:0;">
+      <button class="btn orange" onclick="saveSchool()">OK</button>
     </div>
-  `;
+  </div>
+</div>
+<div class="section">
+  <div class="section-title">🔁 Tâches récurrentes</div>
+  <div class="card">
+    <div class="card-text">Ex: appeler maman le dimanche, faire le linge le samedi…</div>
+    <button class="btn orange full" onclick="openRecurringModal()">Gérer mes tâches récurrentes</button>
+  </div>
+</div>
+<div class="section">
+  <div class="section-title">Alarmes & Calendrier</div>
+  <div class="card">
+    <div class="card-text">Exporte tes tâches planifiées vers l'app Calendrier de ton iPhone.</div>
+    <button class="btn ghost full" onclick="exportCalendar()">📅 Exporter vers iPhone (.ics)</button>
+  </div>
+</div>
+<div class="section">
+  <div class="section-title">Synchronisation (PC ↔ Téléphone)</div>
+  <div class="card">
+    <div class="card-text">Sauvegarde tes données depuis cet appareil, puis charge le fichier sur l'autre.</div>
+    <button class="btn orange full" onclick="exportData()">💾 Sauvegarder mes données</button>
+    <label class="btn ghost full" style="margin-top:8px; cursor:pointer;">📂 Charger une sauvegarde<input type="file" accept=".json" onchange="importData(event)" style="display:none;"></label>
+  </div>
+</div>
+<div class="section">
+  <div class="section-title">Notifications</div>
+  <div class="card">
+    <div class="card-text">L'application te relance si tu ne fais rien pendant un moment.</div>
+    <div style="display:flex; gap:8px; margin-bottom:12px;">
+      <select id="notif-select" class="custom-input" style="margin-bottom:0; border-color:var(--orange);">
+        <option value="30" ${state.settings.notifInterval==30?'selected':''}>Toutes les 30 min</option>
+        <option value="60" ${state.settings.notifInterval==60?'selected':''}>Toutes les 1h</option>
+        <option value="90" ${state.settings.notifInterval==90?'selected':''}>Toutes les 1h30</option>
+      </select>
+      <button class="btn ghost" onclick="saveNotifSettings()">OK</button>
+    </div>
+    <button class="btn ghost full" onclick="requestNotif()">🔔 Activer les notifications</button>
+    <button class="btn ghost full" style="margin-top:8px;" onclick="openNotifHelpModal()">ℹ️ Comment notifier sur iPhone app fermée ?</button>
+  </div>
+</div>
+<div class="section">
+  <div class="section-title">À propos</div>
+  <div class="card">
+    <div class="card-text">Version 3 · Hors ligne ✅ · IndexedDB ✅</div>
+    <div class="card-text" style="margin-top:8px;">Sauvegarde locale automatique + IndexedDB.</div>
+  </div>
+</div>
+`;
 }
 
 function saveName() {
   const val = document.getElementById('name-input').value.trim();
   if (!val) return;
-  state.settings.name = val;
-  save();
-  showToast("C'est noté " + val + " !");
-  render();
+  state.settings.name = val; save();
+  showToast("C'est noté " + val + " !"); render();
 }
-
 function saveDob() {
   const val = document.getElementById('dob-input').value;
   if (!val) return;
-  state.settings.dob = val;
-  save();
-  showToast("Anniversaire enregistré !");
-  render();
+  state.settings.dob = val; save();
+  showToast("Anniversaire enregistré !"); render();
 }
-
 function saveWake() {
   const val = document.getElementById('wake-input').value;
   if (!val) return;
-  state.settings.wakeTime = val;
-  save();
-  showToast("Heure de lever enregistrée !");
-  render();
+  state.settings.wakeTime = val; save();
+  showToast("Heure enregistrée !"); render();
 }
-
 function saveSchool() {
   const val = document.getElementById('school-input').value.trim();
-  state.settings.school = val;
-  save();
-  showToast("Formation enregistrée !");
-  render();
+  state.settings.school = val; save();
+  showToast("Formation enregistrée !"); render();
 }
-
 function saveNotifSettings() {
   const val = parseInt(document.getElementById('notif-select').value);
-  state.settings.notifInterval = val;
-  save();
+  state.settings.notifInterval = val; save();
   showToast("Fréquence mise à jour !");
 }
 
-function init(){
-  render();
-  if (state.active && tickHandle === null){
-    tickHandle = setInterval(tick, 250);
+function updateOfflineBanner() {
+  const banner = document.getElementById('offline-banner');
+  if (navigator.onLine) banner.classList.remove('show');
+  else banner.classList.add('show');
+}
+
+async function init(){
+  try { db = await openDB(); } catch(e) { db = null; }
+  // Récupère la dernière sauvegarde IndexedDB si localStorage vide
+  if (!localStorage.getItem(STORE)) {
+    const saved = await idbGet('state');
+    if (saved) { state = migrateState(saved); save(); }
   }
+  render();
+  if (state.active && tickHandle === null) tickHandle = setInterval(tick, 250);
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('sw.js');
+    try { await navigator.serviceWorker.register('sw.js'); } catch(e) { console.warn('SW failed', e); }
   }
   if (!notifInterval) {
-    notifInterval = setInterval(() => {
-      checkInactivity();
-      checkScheduledTasks();
-    }, 60000);
+    notifInterval = setInterval(() => { checkInactivity(); checkScheduledTasks(); }, 60000);
+  }
+  window.addEventListener('online', updateOfflineBanner);
+  window.addEventListener('offline', updateOfflineBanner);
+  updateOfflineBanner();
+  if (state.lastSyncReminder && (Date.now() - state.lastSyncReminder) > 14 * 86400000) {
+    setTimeout(() => {
+      if (confirm("Ça fait 2 semaines depuis ta dernière sauvegarde. Veux-tu exporter tes données maintenant ?")) {
+        exportData();
+      }
+    }, 2000);
   }
 }
 init();
